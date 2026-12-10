@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="허태규 성장일지" />
+  <meta name="theme-color" content="#101012" />
+  <title>허태규 성장일지</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='42' fill='%2317171C'/%3E%3Crect x='24' y='24' width='132' height='132' rx='30' fill='%233182F6' fill-opacity='0.14'/%3E%3Cpath d='M56 116 L80 86 L98 100 L124 64' stroke='%233182F6' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='124' cy='64' r='7' fill='%233182F6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #101012;
+      --surface: #17171C;
+      --surface-2: #202027;
+      --surface-3: #2B2B35;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.13);
+      --text: #F4F5F7;
+      --text-sub: #9EA4B0;
+      --text-muted: #6B7280;
+      --primary: #3182F6;
+      --primary-soft: rgba(49, 130, 246, 0.15);
+      --green: #00C896;
+      --green-soft: rgba(0, 200, 150, 0.14);
+      --red: #F04452;
+      --red-soft: rgba(240, 68, 82, 0.14);
+      --amber: #FFB800;
+      --amber-soft: rgba(255, 184, 0, 0.14);
+      --purple: #9B7BFF;
+      --purple-soft: rgba(155, 123, 255, 0.15);
+      --hero-bg: linear-gradient(145deg, #191B24 0%, #151926 55%, #13223D 100%);
+      --hero-border: rgba(49, 130, 246, 0.22);
+      --hero-title: #FFFFFF;
+      --hero-badge: #60A5FA;
+      --hero-glow: rgba(49, 130, 246, 0.28);
+      --topbar-bg: rgba(16, 16, 18, 0.85);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #F2F4F6;
+      --surface: #FFFFFF;
+      --surface-2: #F7F8FA;
+      --surface-3: #ECEFF3;
+      --border: rgba(25, 31, 40, 0.06);
+      --border-strong: rgba(25, 31, 40, 0.13);
+      --text: #191F28;
+      --text-sub: #4E5968;
+      --text-muted: #8B95A1;
+      --primary: #3182F6;
+      --primary-soft: rgba(49, 130, 246, 0.10);
+      --green: #03B26C;
+      --green-soft: rgba(3, 178, 108, 0.10);
+      --red: #F04452;
+      --red-soft: rgba(240, 68, 82, 0.10);
+      --amber: #E59400;
+      --amber-soft: rgba(229, 148, 0, 0.12);
+      --purple: #7B5CFA;
+      --purple-soft: rgba(123, 92, 250, 0.10);
+      --hero-bg: linear-gradient(145deg, #FFFFFF 0%, #F2F7FF 60%, #E8F2FF 100%);
+      --hero-border: rgba(49, 130, 246, 0.16);
+      --hero-title: #191F28;
+      --hero-badge: #3182F6;
+      --hero-glow: rgba(49, 130, 246, 0.14);
+      --topbar-bg: rgba(242, 244, 246, 0.88);
+      --shadow: 0 12px 30px rgba(25, 31, 40, 0.10);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.48;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num { font-variant-numeric: tabular-nums; letter-spacing: -0.025em; }
+    .hidden { display: none !important; }
+    svg.ic { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; display: block; }
+    svg.ic-sm { width: 15px; height: 15px; }
+    svg.ic-lg { width: 20px; height: 20px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .topbar-inner {
+      max-width: 660px;
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-title { font-size: 17px; font-weight: 800; letter-spacing: -0.03em; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .pill-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn.primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+    .pill-btn.soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .pill-btn.danger { background: var(--red-soft); border-color: transparent; color: var(--red); }
+    .pill-btn.green { background: var(--green-soft); border-color: transparent; color: var(--green); }
+    .pill-btn.sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 10px; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.54);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 268px;
+      max-width: 80vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 90;
+      transform: translateX(-100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: calc(env(safe-area-inset-top, 12px) + 18px) 16px calc(env(safe-area-inset-bottom, 16px) + 20px);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-brand { padding: 4px 10px 16px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .drawer-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+    .drawer-title { font-size: 20px; font-weight: 900; margin: 4px 0 0; letter-spacing: -0.03em; }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); }
+
+    /* Container */
+    .container {
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 18px 16px calc(env(safe-area-inset-bottom, 20px) + 90px);
+    }
+
+    /* Hero Card (Theme Adaptive) */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: 26px;
+      padding: 24px 22px;
+      margin-bottom: 20px;
+    }
+    .hero-glow {
+      position: absolute;
+      right: -30px;
+      top: -40px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hero-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--hero-badge);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .hero-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .hero-heading { font-size: 27px; font-weight: 900; letter-spacing: -0.035em; margin: 0 0 18px; color: var(--hero-title); }
+    .hero-cta {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .hero-cta:active { transform: scale(0.97); }
+
+    /* Headings & Cards */
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .sec-title { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+    .page-title { font-size: 24px; font-weight: 900; letter-spacing: -0.035em; margin: 0 0 12px; }
+    .empty-msg { font-size: 13px; color: var(--text-muted); text-align: center; padding: 20px 8px; margin: 0; }
+    .date-chip {
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 17px 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      text-align: left;
+    }
+    .stat-card:active { transform: scale(0.97); }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .stat-arrow { color: var(--text-muted); }
+    .stat-label { font-size: 13px; font-weight: 600; color: var(--text-sub); margin-bottom: 2px; }
+    .stat-val { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 2px; }
+    .stat-hint { font-size: 12px; color: var(--text-muted); }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .seg-tabs::-webkit-scrollbar { display: none; }
+    .seg-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+
+    .month-nav { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+    .month-label { font-size: 17px; font-weight: 800; min-width: 82px; text-align: center; }
+
+    /* Rows */
+    .feed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .feed-row:last-child { margin-bottom: 0; }
+    .feed-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .feed-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .feed-meta { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+    .feed-right { font-size: 14px; font-weight: 800; white-space: nowrap; }
+
+    .mini-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+    .mini-box { padding: 12px 11px; border-radius: 16px; background: var(--surface-2); }
+    .mini-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-sub); margin-bottom: 3px; }
+    .mini-val { font-size: 14.5px; font-weight: 800; }
+
+    .bar-track { height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+
+    /* Calendar Grid */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+    .cal-dow { text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted); padding: 5px 0; }
+    .cal-dow.sun { color: var(--red); }
+    .cal-dow.sat { color: var(--primary); }
+    .cal-day {
+      min-height: 64px;
+      padding: 5px 3px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .cal-num { width: 23px; height: 23px; border-radius: 7px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .cal-day.today .cal-num { background: var(--primary); color: #FFFFFF; }
+    .cal-tag { width: 100%; font-size: 9.5px; font-weight: 700; text-align: center; padding: 1px 2px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag-green { color: var(--green); background: var(--green-soft); }
+    .tag-red { color: var(--red); background: var(--red-soft); }
+    .tag-blue { color: var(--primary); background: var(--primary-soft); }
+
+    /* Chips & Pickers */
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin: 10px 0 12px; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-chip.active { background: var(--primary); color: #FFFFFF; }
+
+    .meal-pick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 10px 0; }
+    .meal-pick-btn {
+      padding: 11px 6px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .meal-pick-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+
+    /* Workout Live */
+    .set-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface-3);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .live-set-grid {
+      display: grid;
+      grid-template-columns: 30px 1fr 58px 54px 66px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .set-input {
+      width: 100%;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: center;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .set-check {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .set-check.done { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+    .up-tag {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      margin-left: 3px;
+    }
+
+    /* Forms */
+    .field { margin-bottom: 12px; }
+    .label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+    }
+    .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--primary); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .modal-backdrop.open { display: flex; pointer-events: auto; }
+    @media (min-width: 600px) { .modal-backdrop { align-items: center; padding: 20px; } }
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px calc(env(safe-area-inset-bottom, 20px) + 34px);
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 600px) { .modal-sheet { border-radius: 24px; padding-bottom: 22px; } }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-title { font-size: 18px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 16px) + 24px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #22252E;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn" data-action="open-drawer" aria-label="메뉴" id="menuIconSlot"></button>
+        <span class="topbar-title" id="topbarTitle">대시보드</span>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" data-action="toggle-theme" id="themeBtn" aria-label="테마"></button>
+        <button class="pill-btn" data-action="open-backup-modal" id="backupTopBtn"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" data-action="close-drawer"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-brand">
+      <div class="drawer-eyebrow"><span class="hero-badge-dot"></span> GROWTH JOURNAL</div>
+      <h2 class="drawer-title">허태규 성장일지</h2>
+    </div>
+    <nav class="nav-list" id="drawerNav"></nav>
+  </aside>
+
+  <main class="container" id="appMain"></main>
+
+  <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" />
+
+  <div class="modal-backdrop" id="modalBackdrop" data-action="close-modal-bg">
+    <div class="modal-sheet" id="modalSheet"></div>
+  </div>
+
+  <div class="toast" id="toast">저장됨</div>
+
+  <script>
+    // 1. SVG ICONS
+    const SVG_PATHS = {
+      menu: '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>',
+      moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      home: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+      wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M21 12a2 2 0 0 0-2-2h-5a2 2 0 0 0 0 4h5a2 2 0 0 0 2-2z"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+      dumbbell: '<path d="M6.5 6.5l11 11"/><path d="M21 21l-1-1"/><path d="M3 3l1 1"/><path d="M18 22l4-4"/><path d="M2 6l4-4"/><path d="M3 10l7-7"/><path d="M14 21l7-7"/>',
+      chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+      arrowUpRight: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+      arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+      chevLeft: '<polyline points="15 18 9 12 15 6"/>',
+      chevRight: '<polyline points="9 18 15 12 9 6"/>',
+      star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+      target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>',
+      pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+      play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+      note: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+      scale: '<path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 13l2-6 2 6a2 2 0 0 1-4 0z"/><path d="M17 13l2-6 2 6a2 2 0 0 1-4 0z"/>',
+      bank: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+      flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+      repeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
+    };
+
+    function ic(name, cls = '', fill = false) {
+      return `<svg class="ic ${cls}" viewBox="0 0 24 24"${fill ? ' style="fill:currentColor;"' : ''}>${SVG_PATHS[name] || ''}</svg>`;
+    }
+
+    // 2. DATABASES
+    const FOOD_DB = [{"id":"f1","cat":"밥·면·빵","name":"백미밥 1공기 (210g)","cal":313,"carbs":68.8,"protein":5.5,"fat":0.7,"sugar":0.1},{"id":"f2","cat":"밥·면·빵","name":"백미밥 반공기 (105g)","cal":157,"carbs":34.4,"protein":2.8,"fat":0.4,"sugar":0.0},{"id":"f3","cat":"밥·면·빵","name":"현미밥 1공기 (210g)","cal":304,"carbs":64.0,"protein":6.2,"fat":2.1,"sugar":0.4},{"id":"f4","cat":"밥·면·빵","name":"잡곡밥 1공기 (210g)","cal":300,"carbs":63.5,"protein":6.8,"fat":1.8,"sugar":0.5},{"id":"f5","cat":"밥·면·빵","name":"흑미밥 1공기 (210g)","cal":308,"carbs":65.5,"protein":6.3,"fat":1.5,"sugar":0.3},{"id":"f6","cat":"밥·면·빵","name":"귀리밥 1공기 (210g)","cal":295,"carbs":59.0,"protein":8.2,"fat":2.8,"sugar":0.5},{"id":"f7","cat":"밥·면·빵","name":"햇반 백미 210g","cal":315,"carbs":70.0,"protein":5.0,"fat":1.0,"sugar":0.0},{"id":"f8","cat":"밥·면·빵","name":"햇반 작은공기 130g","cal":195,"carbs":43.0,"protein":3.0,"fat":0.5,"sugar":0.0},{"id":"f9","cat":"밥·면·빵","name":"햇반 현미 210g","cal":300,"carbs":63.0,"protein":6.0,"fat":2.4,"sugar":0.0},{"id":"f10","cat":"밥·면·빵","name":"햇반 발아현미밥 210g","cal":305,"carbs":65.0,"protein":6.0,"fat":2.0,"sugar":0.0},{"id":"f11","cat":"밥·면·빵","name":"햇반 곤약현미밥 150g","cal":170,"carbs":37.0,"protein":3.5,"fat":1.0,"sugar":0.0},{"id":"f12","cat":"밥·면·빵","name":"오트밀 50g (건조)","cal":192,"carbs":33.5,"protein":6.8,"fat":3.5,"sugar":0.5},{"id":"f13","cat":"밥·면·빵","name":"오트밀 30g (건조)","cal":115,"carbs":20.1,"protein":4.1,"fat":2.1,"sugar":0.3},{"id":"f14","cat":"밥·면·빵","name":"군고구마 1개 (150g)","cal":195,"carbs":45.5,"protein":2.3,"fat":0.3,"sugar":11.5},{"id":"f15","cat":"밥·면·빵","name":"삶은 고구마 1개 (150g)","cal":178,"carbs":41.5,"protein":2.1,"fat":0.3,"sugar":8.2},{"id":"f16","cat":"밥·면·빵","name":"찐감자 1개 (150g)","cal":124,"carbs":28.0,"protein":3.0,"fat":0.2,"sugar":1.3},{"id":"f17","cat":"밥·면·빵","name":"단호박 찜 150g","cal":96,"carbs":21.5,"protein":2.2,"fat":0.4,"sugar":6.0},{"id":"f18","cat":"밥·면·빵","name":"찰옥수수 1개 (150g)","cal":198,"carbs":42.0,"protein":5.0,"fat":1.8,"sugar":4.2},{"id":"f19","cat":"밥·면·빵","name":"베이글 플레인 (100g)","cal":265,"carbs":53.0,"protein":9.5,"fat":1.5,"sugar":5.0},{"id":"f20","cat":"밥·면·빵","name":"통밀 베이글 (100g)","cal":250,"carbs":49.0,"protein":10.0,"fat":1.6,"sugar":4.0},{"id":"f21","cat":"밥·면·빵","name":"통밀식빵 1장 (40g)","cal":100,"carbs":18.0,"protein":4.0,"fat":1.2,"sugar":2.0},{"id":"f22","cat":"밥·면·빵","name":"통밀식빵 2장 (80g)","cal":200,"carbs":36.0,"protein":8.0,"fat":2.4,"sugar":4.0},{"id":"f23","cat":"밥·면·빵","name":"우유식빵 2장 (80g)","cal":224,"carbs":40.0,"protein":7.0,"fat":4.0,"sugar":5.5},{"id":"f24","cat":"밥·면·빵","name":"호밀빵 2조각 (80g)","cal":204,"carbs":39.0,"protein":7.0,"fat":1.6,"sugar":2.5},{"id":"f25","cat":"밥·면·빵","name":"바게트 3조각 (90g)","cal":246,"carbs":50.0,"protein":8.0,"fat":1.2,"sugar":2.5},{"id":"f26","cat":"밥·면·빵","name":"소금빵 1개 (65g)","cal":235,"carbs":31.0,"protein":5.8,"fat":9.6,"sugar":3.5},{"id":"f27","cat":"밥·면·빵","name":"크루아상 1개 (60g)","cal":244,"carbs":27.0,"protein":5.0,"fat":13.0,"sugar":5.5},{"id":"f28","cat":"밥·면·빵","name":"모닝빵 2개 (70g)","cal":218,"carbs":37.0,"protein":6.0,"fat":5.0,"sugar":6.5},{"id":"f29","cat":"밥·면·빵","name":"또띠아 통밀 1장 (45g)","cal":130,"carbs":23.0,"protein":4.0,"fat":2.5,"sugar":1.0},{"id":"f30","cat":"밥·면·빵","name":"물밀면 1그릇","cal":490,"carbs":96.0,"protein":16.0,"fat":4.0,"sugar":14.0},{"id":"f31","cat":"밥·면·빵","name":"비빔밀면 1그릇","cal":560,"carbs":102.0,"protein":17.0,"fat":9.0,"sugar":22.0},{"id":"f32","cat":"밥·면·빵","name":"물냉면 1그릇","cal":480,"carbs":95.0,"protein":15.0,"fat":3.5,"sugar":13.0},{"id":"f33","cat":"밥·면·빵","name":"비빔냉면 1그릇","cal":550,"carbs":104.0,"protein":15.0,"fat":8.0,"sugar":21.0},{"id":"f34","cat":"밥·면·빵","name":"잔치국수 1그릇","cal":430,"carbs":84.0,"protein":14.0,"fat":3.0,"sugar":4.0},{"id":"f35","cat":"밥·면·빵","name":"비빔국수 1그릇","cal":530,"carbs":95.0,"protein":14.0,"fat":10.0,"sugar":18.0},{"id":"f36","cat":"밥·면·빵","name":"칼국수 1그릇","cal":510,"carbs":94.0,"protein":16.0,"fat":6.0,"sugar":3.5},{"id":"f37","cat":"밥·면·빵","name":"우동 1그릇","cal":440,"carbs":82.0,"protein":14.0,"fat":5.0,"sugar":5.0},{"id":"f38","cat":"밥·면·빵","name":"토마토 파스타 1인분","cal":580,"carbs":86.0,"protein":21.0,"fat":16.0,"sugar":11.0},{"id":"f39","cat":"밥·면·빵","name":"알리오 올리오 1인분","cal":610,"carbs":82.0,"protein":16.0,"fat":24.0,"sugar":2.5},{"id":"f40","cat":"밥·면·빵","name":"크림 파스타 1인분","cal":760,"carbs":84.0,"protein":22.0,"fat":37.0,"sugar":6.5},{"id":"f41","cat":"밥·면·빵","name":"가래떡 1줄 (100g)","cal":224,"carbs":50.5,"protein":4.2,"fat":0.5,"sugar":0.5},{"id":"f42","cat":"단백질·육류","name":"닭가슴살 생/삶은 100g","cal":109,"carbs":0.0,"protein":23.1,"fat":1.2,"sugar":0.0},{"id":"f43","cat":"단백질·육류","name":"닭가슴살 조리 100g","cal":165,"carbs":0.0,"protein":31.0,"fat":3.6,"sugar":0.0},{"id":"f44","cat":"단백질·육류","name":"닭가슴살 조리 150g","cal":248,"carbs":0.0,"protein":46.5,"fat":5.4,"sugar":0.0},{"id":"f45","cat":"단백질·육류","name":"닭가슴살 조리 200g","cal":330,"carbs":0.0,"protein":62.0,"fat":7.2,"sugar":0.0},{"id":"f46","cat":"단백질·육류","name":"훈제 닭가슴살 1팩 (100g)","cal":120,"carbs":2.0,"protein":24.0,"fat":1.5,"sugar":1.0},{"id":"f47","cat":"단백질·육류","name":"스팀 닭가슴살 1팩 (100g)","cal":115,"carbs":3.0,"protein":23.0,"fat":1.2,"sugar":1.5},{"id":"f48","cat":"단백질·육류","name":"닭가슴살 스테이크 1팩 (100g)","cal":155,"carbs":7.0,"protein":22.0,"fat":4.5,"sugar":3.0},{"id":"f49","cat":"단백질·육류","name":"닭가슴살 볼 1팩 (100g)","cal":145,"carbs":6.0,"protein":21.0,"fat":4.0,"sugar":2.5},{"id":"f50","cat":"단백질·육류","name":"닭가슴살 소시지 1팩 (100g)","cal":140,"carbs":5.0,"protein":21.0,"fat":4.0,"sugar":2.0},{"id":"f51","cat":"단백질·육류","name":"닭가슴살 큐브 1팩 (100g)","cal":135,"carbs":4.0,"protein":23.0,"fat":2.8,"sugar":1.5},{"id":"f52","cat":"단백질·육류","name":"닭안심살 100g","cal":110,"carbs":0.0,"protein":23.8,"fat":1.1,"sugar":0.0},{"id":"f53","cat":"단백질·육류","name":"닭안심살 150g","cal":165,"carbs":0.0,"protein":35.7,"fat":1.7,"sugar":0.0},{"id":"f54","cat":"단백질·육류","name":"닭다리살 구이 150g (껍질제거)","cal":245,"carbs":0.0,"protein":34.0,"fat":11.0,"sugar":0.0},{"id":"f55","cat":"단백질·육류","name":"닭다리살 구이 150g (껍질포함)","cal":320,"carbs":0.0,"protein":32.0,"fat":20.5,"sugar":0.0},{"id":"f56","cat":"단백질·육류","name":"돼지 안심 구이 150g","cal":215,"carbs":0.0,"protein":36.0,"fat":6.5,"sugar":0.0},{"id":"f57","cat":"단백질·육류","name":"돼지 등심 구이 150g","cal":255,"carbs":0.0,"protein":34.5,"fat":12.0,"sugar":0.0},{"id":"f58","cat":"단백질·육류","name":"돼지 뒷다리살 150g","cal":240,"carbs":0.0,"protein":34.0,"fat":10.0,"sugar":0.0},{"id":"f59","cat":"단백질·육류","name":"돼지 앞다리살 150g","cal":330,"carbs":0.0,"protein":32.0,"fat":22.0,"sugar":0.0},{"id":"f60","cat":"단백질·육류","name":"돼지 목살 구이 150g","cal":390,"carbs":0.0,"protein":29.0,"fat":30.0,"sugar":0.0},{"id":"f61","cat":"단백질·육류","name":"삼겹살 구이 150g","cal":510,"carbs":0.0,"protein":25.0,"fat":45.0,"sugar":0.0},{"id":"f62","cat":"단백질·육류","name":"항정살 구이 150g","cal":545,"carbs":0.0,"protein":22.0,"fat":50.0,"sugar":0.0},{"id":"f63","cat":"단백질·육류","name":"보쌈 수육 150g","cal":380,"carbs":0.0,"protein":31.0,"fat":28.0,"sugar":0.0},{"id":"f64","cat":"단백질·육류","name":"족발 살코기 150g","cal":360,"carbs":1.0,"protein":35.0,"fat":23.0,"sugar":1.0},{"id":"f65","cat":"단백질·육류","name":"소고기 우둔살 150g","cal":210,"carbs":0.0,"protein":34.0,"fat":7.0,"sugar":0.0},{"id":"f66","cat":"단백질·육류","name":"소고기 설도·홍두깨살 150g","cal":205,"carbs":0.0,"protein":35.0,"fat":6.0,"sugar":0.0},{"id":"f67","cat":"단백질·육류","name":"소고기 안심 스테이크 150g","cal":270,"carbs":0.0,"protein":33.0,"fat":14.5,"sugar":0.0},{"id":"f68","cat":"단백질·육류","name":"소고기 부채살 150g","cal":315,"carbs":0.0,"protein":30.0,"fat":21.0,"sugar":0.0},{"id":"f69","cat":"단백질·육류","name":"소고기 등심 150g","cal":375,"carbs":0.0,"protein":28.0,"fat":29.0,"sugar":0.0},{"id":"f70","cat":"단백질·육류","name":"소고기 채끝살 150g","cal":330,"carbs":0.0,"protein":30.5,"fat":22.5,"sugar":0.0},{"id":"f71","cat":"단백질·육류","name":"소고기 차돌박이 150g","cal":490,"carbs":0.0,"protein":23.0,"fat":44.0,"sugar":0.0},{"id":"f72","cat":"단백질·육류","name":"오리고기 훈제 150g","cal":395,"carbs":3.0,"protein":26.0,"fat":31.0,"sugar":1.5},{"id":"f73","cat":"단백질·육류","name":"오리 로스 150g","cal":360,"carbs":0.0,"protein":28.0,"fat":27.0,"sugar":0.0},{"id":"f74","cat":"단백질·육류","name":"프로틴 WPC 1스쿱 (물)","cal":125,"carbs":3.5,"protein":23.0,"fat":1.8,"sugar":1.5},{"id":"f75","cat":"단백질·육류","name":"프로틴 WPI 1스쿱 (물)","cal":112,"carbs":1.0,"protein":26.0,"fat":0.5,"sugar":0.5},{"id":"f76","cat":"단백질·육류","name":"프로틴 1스쿱 + 저지방우유","cal":215,"carbs":13.5,"protein":29.5,"fat":4.3,"sugar":11.0},{"id":"f77","cat":"단백질·육류","name":"식물성 프로틴 1스쿱 (물)","cal":120,"carbs":4.0,"protein":21.0,"fat":2.0,"sugar":1.0},{"id":"f78","cat":"단백질·육류","name":"편의점 단백질 음료 250ml","cal":145,"carbs":9.0,"protein":20.0,"fat":3.0,"sugar":3.0},{"id":"f79","cat":"단백질·육류","name":"저당 단백질 음료 250ml","cal":125,"carbs":6.0,"protein":20.0,"fat":2.5,"sugar":0.5},{"id":"f80","cat":"단백질·육류","name":"소고기 육포 1봉 (30g)","cal":95,"carbs":5.0,"protein":15.0,"fat":1.5,"sugar":4.0},{"id":"f81","cat":"수산·해산물","name":"연어 스테이크 150g","cal":312,"carbs":0.0,"protein":30.0,"fat":20.4,"sugar":0.0},{"id":"f82","cat":"수산·해산물","name":"생연어회 150g","cal":285,"carbs":0.0,"protein":30.0,"fat":18.0,"sugar":0.0},{"id":"f83","cat":"수산·해산물","name":"훈제 연어 100g","cal":175,"carbs":0.5,"protein":22.0,"fat":9.5,"sugar":0.5},{"id":"f84","cat":"수산·해산물","name":"광어회 150g","cal":174,"carbs":0.0,"protein":34.5,"fat":3.2,"sugar":0.0},{"id":"f85","cat":"수산·해산물","name":"우럭회 150g","cal":180,"carbs":0.0,"protein":33.0,"fat":4.5,"sugar":0.0},{"id":"f86","cat":"수산·해산물","name":"참치회 적신 150g","cal":195,"carbs":0.0,"protein":38.0,"fat":3.8,"sugar":0.0},{"id":"f87","cat":"수산·해산물","name":"고등어 구이 1토막 (120g)","cal":252,"carbs":0.0,"protein":24.0,"fat":17.0,"sugar":0.0},{"id":"f88","cat":"수산·해산물","name":"삼치 구이 1토막 (120g)","cal":215,"carbs":0.0,"protein":25.5,"fat":12.0,"sugar":0.0},{"id":"f89","cat":"수산·해산물","name":"갈치 구이 1토막 (100g)","cal":185,"carbs":0.0,"protein":20.5,"fat":11.0,"sugar":0.0},{"id":"f90","cat":"수산·해산물","name":"임연수 구이 1마리 (150g)","cal":225,"carbs":0.0,"protein":28.0,"fat":12.0,"sugar":0.0},{"id":"f91","cat":"수산·해산물","name":"참치캔 라이트 100g (기름제거)","cal":105,"carbs":1.0,"protein":21.0,"fat":1.8,"sugar":0.0},{"id":"f92","cat":"수산·해산물","name":"참치캔 살코기 100g (기름포함)","cal":185,"carbs":1.0,"protein":19.0,"fat":11.5,"sugar":0.0},{"id":"f93","cat":"수산·해산물","name":"고추참치 1캔 (100g)","cal":155,"carbs":10.0,"protein":14.0,"fat":6.5,"sugar":5.5},{"id":"f94","cat":"수산·해산물","name":"오징어 숙회 150g","cal":138,"carbs":2.0,"protein":28.5,"fat":1.5,"sugar":0.0},{"id":"f95","cat":"수산·해산물","name":"문어 숙회 150g","cal":123,"carbs":2.5,"protein":25.5,"fat":1.2,"sugar":0.0},{"id":"f96","cat":"수산·해산물","name":"새우살 데침 150g","cal":148,"carbs":1.0,"protein":31.5,"fat":1.5,"sugar":0.0},{"id":"f97","cat":"수산·해산물","name":"관자 구이 150g","cal":165,"carbs":4.5,"protein":30.0,"fat":1.8,"sugar":0.0},{"id":"f98","cat":"수산·해산물","name":"꼬막 삶은살 100g","cal":81,"carbs":2.5,"protein":14.2,"fat":1.2,"sugar":0.0},{"id":"f99","cat":"수산·해산물","name":"전복 찜 100g","cal":105,"carbs":5.5,"protein":17.5,"fat":1.0,"sugar":0.0},{"id":"f100","cat":"수산·해산물","name":"장어 구이 150g","cal":410,"carbs":4.0,"protein":31.0,"fat":30.0,"sugar":3.0},{"id":"f101","cat":"계란·유제품","name":"삶은 계란 1개 (55g)","cal":75,"carbs":0.6,"protein":6.3,"fat":5.0,"sugar":0.4},{"id":"f102","cat":"계란·유제품","name":"삶은 계란 2개","cal":150,"carbs":1.2,"protein":12.6,"fat":10.0,"sugar":0.8},{"id":"f103","cat":"계란·유제품","name":"삶은 계란 3개","cal":225,"carbs":1.8,"protein":18.9,"fat":15.0,"sugar":1.2},{"id":"f104","cat":"계란·유제품","name":"구운란 / 훈제란 2개","cal":145,"carbs":1.4,"protein":12.6,"fat":9.5,"sugar":0.8},{"id":"f105","cat":"계란·유제품","name":"계란 프라이 1개","cal":105,"carbs":0.6,"protein":6.3,"fat":8.5,"sugar":0.4},{"id":"f106","cat":"계란·유제품","name":"스크램블 에그 (2알)","cal":185,"carbs":2.0,"protein":13.0,"fat":13.5,"sugar":1.0},{"id":"f107","cat":"계란·유제품","name":"계란 흰자 3개 (100g)","cal":52,"carbs":0.7,"protein":10.9,"fat":0.2,"sugar":0.7},{"id":"f108","cat":"계란·유제품","name":"계란말이 4조각 (120g)","cal":215,"carbs":4.0,"protein":14.5,"fat":15.5,"sugar":1.5},{"id":"f109","cat":"계란·유제품","name":"계란찜 1뚝배기","cal":190,"carbs":4.0,"protein":16.0,"fat":12.0,"sugar":1.5},{"id":"f110","cat":"계란·유제품","name":"메추리알 장조림 10알","cal":160,"carbs":6.0,"protein":13.0,"fat":9.5,"sugar":3.5},{"id":"f111","cat":"계란·유제품","name":"두부 반모 (150g)","cal":126,"carbs":3.0,"protein":13.2,"fat":7.0,"sugar":0.8},{"id":"f112","cat":"계란·유제품","name":"두부 1모 (300g)","cal":252,"carbs":6.0,"protein":26.4,"fat":14.0,"sugar":1.6},{"id":"f113","cat":"계란·유제품","name":"연두부 1팩 (140g)","cal":78,"carbs":3.0,"protein":7.5,"fat":4.0,"sugar":0.8},{"id":"f114","cat":"계란·유제품","name":"순두부 1봉 (350g)","cal":165,"carbs":5.0,"protein":17.0,"fat":9.0,"sugar":1.2},{"id":"f115","cat":"계란·유제품","name":"두부면 1팩 (100g)","cal":165,"carbs":4.0,"protein":15.0,"fat":10.0,"sugar":1.0},{"id":"f116","cat":"계란·유제품","name":"그릭요거트 플레인 100g","cal":95,"carbs":4.0,"protein":10.0,"fat":4.5,"sugar":3.5},{"id":"f117","cat":"계란·유제품","name":"저지방 그릭요거트 100g","cal":68,"carbs":4.2,"protein":10.8,"fat":0.8,"sugar":3.5},{"id":"f118","cat":"계란·유제품","name":"무지방 그릭요거트 100g","cal":59,"carbs":3.6,"protein":10.3,"fat":0.2,"sugar":3.2},{"id":"f119","cat":"계란·유제품","name":"일반 우유 200ml","cal":130,"carbs":10.0,"protein":6.4,"fat":7.0,"sugar":9.5},{"id":"f120","cat":"계란·유제품","name":"저지방 우유 200ml","cal":90,"carbs":10.0,"protein":6.5,"fat":2.5,"sugar":9.5},{"id":"f121","cat":"계란·유제품","name":"무지방 우유 200ml","cal":70,"carbs":10.0,"protein":6.8,"fat":0.3,"sugar":9.5},{"id":"f122","cat":"계란·유제품","name":"무가당 두유 190ml","cal":75,"carbs":3.0,"protein":7.0,"fat":4.0,"sugar":1.0},{"id":"f123","cat":"계란·유제품","name":"아몬드 브리즈 언스위트 190ml","cal":35,"carbs":1.2,"protein":1.1,"fat":2.8,"sugar":0.2},{"id":"f124","cat":"계란·유제품","name":"체다 슬라이스 치즈 1장","cal":60,"carbs":1.0,"protein":3.5,"fat":4.8,"sugar":0.5},{"id":"f125","cat":"계란·유제품","name":"스트링 치즈 1개 (25g)","cal":75,"carbs":1.0,"protein":6.5,"fat":5.0,"sugar":0.5},{"id":"f126","cat":"계란·유제품","name":"리코타 치즈 50g","cal":87,"carbs":2.5,"protein":5.5,"fat":6.5,"sugar":1.5},{"id":"f127","cat":"한식·국·찌개","name":"제육덮밥 1인분","cal":740,"carbs":98.0,"protein":32.0,"fat":24.0,"sugar":14.0},{"id":"f128","cat":"한식·국·찌개","name":"제육볶음 반찬 150g (밥 별도)","cal":320,"carbs":15.0,"protein":24.0,"fat":18.0,"sugar":10.0},{"id":"f129","cat":"한식·국·찌개","name":"불고기덮밥 1인분","cal":680,"carbs":92.0,"protein":28.0,"fat":21.0,"sugar":15.0},{"id":"f130","cat":"한식·국·찌개","name":"소불고기 반찬 150g (밥 별도)","cal":275,"carbs":16.0,"protein":24.0,"fat":13.0,"sugar":11.0},{"id":"f131","cat":"한식·국·찌개","name":"오징어덮밥 1인분","cal":620,"carbs":96.0,"protein":26.0,"fat":13.0,"sugar":14.0},{"id":"f132","cat":"한식·국·찌개","name":"김치볶음밥 1인분","cal":650,"carbs":94.0,"protein":18.0,"fat":21.0,"sugar":8.5},{"id":"f133","cat":"한식·국·찌개","name":"계란볶음밥 1인분","cal":590,"carbs":85.0,"protein":18.0,"fat":19.0,"sugar":3.0},{"id":"f134","cat":"한식·국·찌개","name":"간장계란버터밥 1그릇","cal":520,"carbs":71.0,"protein":18.0,"fat":18.0,"sugar":3.5},{"id":"f135","cat":"한식·국·찌개","name":"비빔밥 1그릇","cal":590,"carbs":88.0,"protein":21.0,"fat":16.0,"sugar":9.5},{"id":"f136","cat":"한식·국·찌개","name":"육회비빔밥 1그릇","cal":640,"carbs":84.0,"protein":32.0,"fat":18.0,"sugar":11.0},{"id":"f137","cat":"한식·국·찌개","name":"돌솥비빔밥 1그릇","cal":650,"carbs":92.0,"protein":22.0,"fat":20.0,"sugar":9.5},{"id":"f138","cat":"한식·국·찌개","name":"돼지국밥 1뚝배기 (밥 포함)","cal":720,"carbs":78.0,"protein":38.0,"fat":28.0,"sugar":3.0},{"id":"f139","cat":"한식·국·찌개","name":"돼지국밥 국물+고기 (밥 별도)","cal":410,"carbs":10.0,"protein":33.0,"fat":27.0,"sugar":2.5},{"id":"f140","cat":"한식·국·찌개","name":"순대국밥 1뚝배기 (밥 포함)","cal":750,"carbs":84.0,"protein":35.0,"fat":30.0,"sugar":3.5},{"id":"f141","cat":"한식·국·찌개","name":"소고기국밥 1뚝배기 (밥 포함)","cal":640,"carbs":76.0,"protein":34.0,"fat":20.0,"sugar":4.0},{"id":"f142","cat":"한식·국·찌개","name":"뼈해장국 1뚝배기 (밥 포함)","cal":780,"carbs":75.0,"protein":44.0,"fat":32.0,"sugar":4.5},{"id":"f143","cat":"한식·국·찌개","name":"설렁탕 1뚝배기 (밥 포함)","cal":630,"carbs":78.0,"protein":32.0,"fat":20.0,"sugar":2.0},{"id":"f144","cat":"한식·국·찌개","name":"갈비탕 1뚝배기 (밥 포함)","cal":690,"carbs":74.0,"protein":38.0,"fat":25.0,"sugar":4.0},{"id":"f145","cat":"한식·국·찌개","name":"육개장 1뚝배기 (밥 포함)","cal":650,"carbs":78.0,"protein":32.0,"fat":22.0,"sugar":5.0},{"id":"f146","cat":"한식·국·찌개","name":"삼계탕 1뚝배기","cal":860,"carbs":62.0,"protein":64.0,"fat":38.0,"sugar":3.0},{"id":"f147","cat":"한식·국·찌개","name":"닭곰탕 1그릇 (밥 포함)","cal":610,"carbs":74.0,"protein":38.0,"fat":16.0,"sugar":2.0},{"id":"f148","cat":"한식·국·찌개","name":"콩나물국밥 1뚝배기","cal":520,"carbs":84.0,"protein":18.0,"fat":11.0,"sugar":3.0},{"id":"f149","cat":"한식·국·찌개","name":"김치찌개 1인분 (밥 별도)","cal":280,"carbs":14.0,"protein":18.0,"fat":17.0,"sugar":5.5},{"id":"f150","cat":"한식·국·찌개","name":"참치김치찌개 1인분 (밥 별도)","cal":295,"carbs":13.0,"protein":22.0,"fat":17.0,"sugar":5.0},{"id":"f151","cat":"한식·국·찌개","name":"된장찌개 1인분 (밥 별도)","cal":190,"carbs":15.0,"protein":13.0,"fat":8.0,"sugar":4.0},{"id":"f152","cat":"한식·국·찌개","name":"차돌된장찌개 1인분 (밥 별도)","cal":320,"carbs":14.0,"protein":19.0,"fat":21.0,"sugar":4.0},{"id":"f153","cat":"한식·국·찌개","name":"순두부찌개 1인분 (밥 별도)","cal":240,"carbs":12.0,"protein":17.0,"fat":14.0,"sugar":3.5},{"id":"f154","cat":"한식·국·찌개","name":"부대찌개 1인분 (밥 별도)","cal":460,"carbs":28.0,"protein":22.0,"fat":29.0,"sugar":6.0},{"id":"f155","cat":"한식·국·찌개","name":"청국장 1인분 (밥 별도)","cal":220,"carbs":16.0,"protein":17.0,"fat":10.0,"sugar":3.0},{"id":"f156","cat":"한식·국·찌개","name":"소고기 미역국 1그릇","cal":145,"carbs":8.0,"protein":11.0,"fat":7.0,"sugar":1.5},{"id":"f157","cat":"한식·국·찌개","name":"북엇국 1그릇","cal":115,"carbs":5.0,"protein":16.0,"fat":3.5,"sugar":1.0},{"id":"f158","cat":"한식·국·찌개","name":"참치김밥 1줄","cal":540,"carbs":76.0,"protein":19.0,"fat":17.0,"sugar":6.0},{"id":"f159","cat":"한식·국·찌개","name":"야채김밥 1줄","cal":460,"carbs":78.0,"protein":12.0,"fat":11.0,"sugar":6.5},{"id":"f160","cat":"한식·국·찌개","name":"계란(키토)김밥 1줄","cal":340,"carbs":18.0,"protein":22.0,"fat":20.0,"sugar":4.0},{"id":"f161","cat":"한식·국·찌개","name":"카레라이스 1인분","cal":620,"carbs":98.0,"protein":16.0,"fat":18.0,"sugar":11.0},{"id":"f162","cat":"한식·국·찌개","name":"닭갈비 1인분 (밥 별도)","cal":480,"carbs":26.0,"protein":42.0,"fat":22.0,"sugar":14.0},{"id":"f163","cat":"한식·국·찌개","name":"찜닭 1인분 (밥 별도)","cal":520,"carbs":42.0,"protein":44.0,"fat":18.0,"sugar":18.0},{"id":"f164","cat":"한식·국·찌개","name":"배추김치 1접시 (60g)","cal":22,"carbs":4.0,"protein":1.2,"fat":0.3,"sugar":1.5},{"id":"f165","cat":"한식·국·찌개","name":"멸치볶음 1접시 (30g)","cal":95,"carbs":8.0,"protein":10.0,"fat":2.8,"sugar":5.5},{"id":"f166","cat":"한식·국·찌개","name":"시금치나물 1접시 (70g)","cal":48,"carbs":4.0,"protein":2.5,"fat":2.5,"sugar":0.5},{"id":"f167","cat":"외식·배달","name":"후라이드 치킨 반마리","cal":950,"carbs":48.0,"protein":62.0,"fat":56.0,"sugar":3.0},{"id":"f168","cat":"외식·배달","name":"양념 치킨 반마리","cal":1080,"carbs":82.0,"protein":58.0,"fat":56.0,"sugar":28.0},{"id":"f169","cat":"외식·배달","name":"간장 치킨 반마리","cal":990,"carbs":56.0,"protein":60.0,"fat":58.0,"sugar":16.0},{"id":"f170","cat":"외식·배달","name":"구운 치킨(굽네 등) 반마리","cal":620,"carbs":14.0,"protein":68.0,"fat":32.0,"sugar":4.5},{"id":"f171","cat":"외식·배달","name":"페퍼로니 피자 2조각","cal":620,"carbs":66.0,"protein":24.0,"fat":28.0,"sugar":8.0},{"id":"f172","cat":"외식·배달","name":"콤비네이션 피자 2조각","cal":590,"carbs":64.0,"protein":25.0,"fat":25.0,"sugar":7.5},{"id":"f173","cat":"외식·배달","name":"불고기버거 단품","cal":460,"carbs":46.0,"protein":21.0,"fat":21.0,"sugar":11.0},{"id":"f174","cat":"외식·배달","name":"빅맥 단품","cal":583,"carbs":46.0,"protein":27.0,"fat":32.0,"sugar":8.0},{"id":"f175","cat":"외식·배달","name":"와퍼 단품","cal":660,"carbs":49.0,"protein":28.0,"fat":39.0,"sugar":11.0},{"id":"f176","cat":"외식·배달","name":"치킨버거 (싸이버거 등)","cal":594,"carbs":52.0,"protein":28.0,"fat":30.0,"sugar":9.0},{"id":"f177","cat":"외식·배달","name":"감자튀김 미디엄 1개","cal":330,"carbs":42.0,"protein":4.0,"fat":16.0,"sugar":0.5},{"id":"f178","cat":"외식·배달","name":"돈까스 정식 1인분","cal":840,"carbs":86.0,"protein":32.0,"fat":40.0,"sugar":12.0},{"id":"f179","cat":"외식·배달","name":"치즈돈까스 1인분","cal":920,"carbs":82.0,"protein":36.0,"fat":48.0,"sugar":11.0},{"id":"f180","cat":"외식·배달","name":"짜장면 1그릇","cal":780,"carbs":122.0,"protein":22.0,"fat":22.0,"sugar":16.0},{"id":"f181","cat":"외식·배달","name":"짬뽕 1그릇","cal":680,"carbs":92.0,"protein":28.0,"fat":22.0,"sugar":8.0},{"id":"f182","cat":"외식·배달","name":"볶음밥(중식) 1그릇","cal":760,"carbs":104.0,"protein":20.0,"fat":28.0,"sugar":4.0},{"id":"f183","cat":"외식·배달","name":"탕수육 소 (1인분 기준)","cal":560,"carbs":64.0,"protein":22.0,"fat":24.0,"sugar":19.0},{"id":"f184","cat":"외식·배달","name":"마라탕 1그릇 (기본)","cal":690,"carbs":52.0,"protein":32.0,"fat":39.0,"sugar":8.0},{"id":"f185","cat":"외식·배달","name":"쌀국수 (소고기) 1그릇","cal":480,"carbs":76.0,"protein":24.0,"fat":8.0,"sugar":6.0},{"id":"f186","cat":"외식·배달","name":"초밥 모둠 10피스","cal":560,"carbs":82.0,"protein":30.0,"fat":12.0,"sugar":14.0},{"id":"f187","cat":"외식·배달","name":"연어덮밥 (사케동) 1그릇","cal":640,"carbs":76.0,"protein":34.0,"fat":22.0,"sugar":9.0},{"id":"f188","cat":"외식·배달","name":"규동 (소고기덮밥) 1그릇","cal":690,"carbs":88.0,"protein":26.0,"fat":25.0,"sugar":11.0},{"id":"f189","cat":"외식·배달","name":"떡볶이 1인분","cal":480,"carbs":96.0,"protein":11.0,"fat":6.0,"sugar":24.0},{"id":"f190","cat":"외식·배달","name":"순대 1인분 (200g)","cal":440,"carbs":64.0,"protein":16.0,"fat":13.0,"sugar":1.5},{"id":"f191","cat":"외식·배달","name":"고기만두 5개 (175g)","cal":365,"carbs":42.0,"protein":14.0,"fat":15.5,"sugar":3.5},{"id":"f192","cat":"외식·배달","name":"서브웨이 로스트치킨 15cm","cal":320,"carbs":45.0,"protein":26.0,"fat":4.5,"sugar":7.0},{"id":"f193","cat":"외식·배달","name":"서브웨이 터키 15cm","cal":280,"carbs":44.0,"protein":19.0,"fat":3.5,"sugar":7.0},{"id":"f194","cat":"외식·배달","name":"서브웨이 에그마요 15cm","cal":480,"carbs":46.0,"protein":18.0,"fat":24.0,"sugar":7.0},{"id":"f195","cat":"외식·배달","name":"서브웨이 스테이크&치즈 15cm","cal":380,"carbs":46.0,"protein":25.0,"fat":10.5,"sugar":8.0},{"id":"f196","cat":"외식·배달","name":"연어 포케 볼 1그릇","cal":540,"carbs":62.0,"protein":32.0,"fat":18.0,"sugar":9.0},{"id":"f197","cat":"외식·배달","name":"닭가슴살 샐러드 볼","cal":310,"carbs":22.0,"protein":32.0,"fat":10.0,"sugar":6.0},{"id":"f198","cat":"편의점·간편","name":"편의점 닭가슴살 도시락","cal":480,"carbs":64.0,"protein":34.0,"fat":9.0,"sugar":6.0},{"id":"f199","cat":"편의점·간편","name":"편의점 제육·불고기 도시락","cal":760,"carbs":96.0,"protein":28.0,"fat":28.0,"sugar":13.0},{"id":"f200","cat":"편의점·간편","name":"편의점 백반 도시락","cal":720,"carbs":98.0,"protein":24.0,"fat":25.0,"sugar":11.0},{"id":"f201","cat":"편의점·간편","name":"삼각김밥 참치마요 1개","cal":215,"carbs":34.0,"protein":5.5,"fat":6.0,"sugar":2.0},{"id":"f202","cat":"편의점·간편","name":"삼각김밥 전주비빔 1개","cal":195,"carbs":36.0,"protein":4.5,"fat":3.5,"sugar":3.0},{"id":"f203","cat":"편의점·간편","name":"삼각김밥 제육 1개","cal":205,"carbs":35.0,"protein":6.0,"fat":4.5,"sugar":3.5},{"id":"f204","cat":"편의점·간편","name":"편의점 햄치즈 샌드위치","cal":350,"carbs":38.0,"protein":14.0,"fat":16.0,"sugar":7.0},{"id":"f205","cat":"편의점·간편","name":"편의점 에그 샌드위치","cal":390,"carbs":34.0,"protein":13.0,"fat":22.0,"sugar":8.0},{"id":"f206","cat":"편의점·간편","name":"편의점 닭가슴살 샌드위치","cal":310,"carbs":36.0,"protein":20.0,"fat":9.5,"sugar":6.0},{"id":"f207","cat":"편의점·간편","name":"신라면 봉지 1개","cal":500,"carbs":79.0,"protein":10.0,"fat":16.0,"sugar":4.0},{"id":"f208","cat":"편의점·간편","name":"진라면 순한맛 봉지 1개","cal":500,"carbs":80.0,"protein":11.0,"fat":15.0,"sugar":4.5},{"id":"f209","cat":"편의점·간편","name":"신라면 소컵 1개","cal":300,"carbs":47.0,"protein":6.0,"fat":10.0,"sugar":3.0},{"id":"f210","cat":"편의점·간편","name":"불닭볶음면 봉지 1개","cal":530,"carbs":85.0,"protein":12.0,"fat":16.0,"sugar":7.0},{"id":"f211","cat":"편의점·간편","name":"짜파게티 봉지 1개","cal":610,"carbs":96.0,"protein":11.0,"fat":20.0,"sugar":7.0},{"id":"f212","cat":"편의점·간편","name":"컵누들 매콤한맛 1개","cal":120,"carbs":25.0,"protein":3.0,"fat":1.0,"sugar":3.0},{"id":"f213","cat":"편의점·간편","name":"컵누들 우동맛 1개","cal":120,"carbs":26.0,"protein":2.5,"fat":0.8,"sugar":3.0},{"id":"f214","cat":"편의점·간편","name":"오뚜기 컵밥 (제육·김치참치)","cal":460,"carbs":78.0,"protein":16.0,"fat":9.0,"sugar":8.0},{"id":"f215","cat":"편의점·간편","name":"냉동 닭가슴살 볶음밥 250g","cal":395,"carbs":62.0,"protein":22.0,"fat":6.0,"sugar":4.0},{"id":"f216","cat":"편의점·간편","name":"냉동 곤약 볶음밥 200g","cal":285,"carbs":46.0,"protein":14.0,"fat":5.0,"sugar":3.5},{"id":"f217","cat":"편의점·간편","name":"프로틴바 1개 (50g)","cal":195,"carbs":19.0,"protein":15.0,"fat":6.5,"sugar":5.0},{"id":"f218","cat":"편의점·간편","name":"저당 프로틴바 1개 (50g)","cal":175,"carbs":17.0,"protein":15.0,"fat":6.0,"sugar":1.5},{"id":"f219","cat":"편의점·간편","name":"편의점 어묵바 1개 (80g)","cal":145,"carbs":14.0,"protein":10.0,"fat":5.5,"sugar":3.0},{"id":"f220","cat":"편의점·간편","name":"편의점 핫바 1개 (90g)","cal":210,"carbs":11.0,"protein":11.0,"fat":14.0,"sugar":3.5},{"id":"f221","cat":"편의점·간편","name":"그래놀라 40g","cal":175,"carbs":27.0,"protein":4.0,"fat":5.5,"sugar":9.0},{"id":"f222","cat":"채소·과일·견과","name":"바나나 1개 (120g)","cal":105,"carbs":27.0,"protein":1.3,"fat":0.4,"sugar":14.4},{"id":"f223","cat":"채소·과일·견과","name":"사과 1개 (250g)","cal":130,"carbs":34.0,"protein":0.6,"fat":0.4,"sugar":26.0},{"id":"f224","cat":"채소·과일·견과","name":"사과 반개 (125g)","cal":65,"carbs":17.0,"protein":0.3,"fat":0.2,"sugar":13.0},{"id":"f225","cat":"채소·과일·견과","name":"방울토마토 15개 (200g)","cal":36,"carbs":7.8,"protein":1.8,"fat":0.4,"sugar":5.2},{"id":"f226","cat":"채소·과일·견과","name":"토마토 1개 (200g)","cal":36,"carbs":7.8,"protein":1.8,"fat":0.4,"sugar":5.2},{"id":"f227","cat":"채소·과일·견과","name":"블루베리 100g","cal":57,"carbs":14.5,"protein":0.7,"fat":0.3,"sugar":10.0},{"id":"f228","cat":"채소·과일·견과","name":"딸기 10개 (150g)","cal":48,"carbs":11.5,"protein":1.0,"fat":0.4,"sugar":7.3},{"id":"f229","cat":"채소·과일·견과","name":"키위 1개 (100g)","cal":61,"carbs":14.7,"protein":1.1,"fat":0.5,"sugar":9.0},{"id":"f230","cat":"채소·과일·견과","name":"귤 2개 (160g)","cal":72,"carbs":18.0,"protein":1.2,"fat":0.3,"sugar":14.5},{"id":"f231","cat":"채소·과일·견과","name":"오렌지 1개 (180g)","cal":85,"carbs":21.0,"protein":1.7,"fat":0.2,"sugar":16.8},{"id":"f232","cat":"채소·과일·견과","name":"포도 1송이 반 (150g)","cal":104,"carbs":27.0,"protein":1.0,"fat":0.2,"sugar":23.0},{"id":"f233","cat":"채소·과일·견과","name":"수박 2조각 (300g)","cal":90,"carbs":22.5,"protein":1.8,"fat":0.5,"sugar":18.6},{"id":"f234","cat":"채소·과일·견과","name":"아보카도 반개 (75g)","cal":120,"carbs":6.4,"protein":1.5,"fat":11.0,"sugar":0.5},{"id":"f235","cat":"채소·과일·견과","name":"양배추 채 100g","cal":25,"carbs":5.8,"protein":1.3,"fat":0.1,"sugar":3.2},{"id":"f236","cat":"채소·과일·견과","name":"브로콜리 데침 100g","cal":34,"carbs":6.6,"protein":2.8,"fat":0.4,"sugar":1.7},{"id":"f237","cat":"채소·과일·견과","name":"오이 1개 (150g)","cal":22,"carbs":5.4,"protein":1.0,"fat":0.2,"sugar":2.5},{"id":"f238","cat":"채소·과일·견과","name":"양상추·믹스샐러드 100g","cal":18,"carbs":3.2,"protein":1.2,"fat":0.2,"sugar":1.5},{"id":"f239","cat":"채소·과일·견과","name":"아몬드 15알 (18g)","cal":105,"carbs":3.8,"protein":3.8,"fat":9.0,"sugar":0.8},{"id":"f240","cat":"채소·과일·견과","name":"호두 5알 (20g)","cal":131,"carbs":2.7,"protein":3.0,"fat":13.0,"sugar":0.5},{"id":"f241","cat":"채소·과일·견과","name":"캐슈넛 15알 (20g)","cal":111,"carbs":6.0,"protein":3.6,"fat":8.8,"sugar":1.2},{"id":"f242","cat":"채소·과일·견과","name":"하루견과 1봉 (20g)","cal":115,"carbs":5.0,"protein":3.5,"fat":9.0,"sugar":2.5},{"id":"f243","cat":"채소·과일·견과","name":"땅콩버터 100% 1큰술 (15g)","cal":94,"carbs":3.0,"protein":4.0,"fat":8.0,"sugar":1.0},{"id":"f244","cat":"채소·과일·견과","name":"다크초콜릿 70% 20g","cal":115,"carbs":9.0,"protein":1.5,"fat":8.5,"sugar":5.0},{"id":"f245","cat":"음료·카페·소스","name":"아메리카노 (아이스/핫)","cal":10,"carbs":2.0,"protein":0.3,"fat":0.0,"sugar":0.0},{"id":"f246","cat":"음료·카페·소스","name":"카페라떼 무설탕 (톨)","cal":140,"carbs":11.0,"protein":7.0,"fat":7.5,"sugar":10.0},{"id":"f247","cat":"음료·카페·소스","name":"저지방 카페라떼 (톨)","cal":100,"carbs":11.0,"protein":7.0,"fat":3.0,"sugar":10.0},{"id":"f248","cat":"음료·카페·소스","name":"바닐라라떼 (톨)","cal":245,"carbs":35.0,"protein":7.0,"fat":8.5,"sugar":30.0},{"id":"f249","cat":"음료·카페·소스","name":"카라멜 마키아또 (톨)","cal":255,"carbs":37.0,"protein":7.0,"fat":8.5,"sugar":32.0},{"id":"f250","cat":"음료·카페·소스","name":"카페모카 (톨)","cal":290,"carbs":42.0,"protein":8.0,"fat":10.0,"sugar":34.0},{"id":"f251","cat":"음료·카페·소스","name":"아이스티 복숭아 1잔","cal":135,"carbs":34.0,"protein":0.0,"fat":0.0,"sugar":32.0},{"id":"f252","cat":"음료·카페·소스","name":"제로 아이스티 1잔","cal":10,"carbs":2.5,"protein":0.0,"fat":0.0,"sugar":0.0},{"id":"f253","cat":"음료·카페·소스","name":"제로 콜라 / 제로 사이다","cal":0,"carbs":0.0,"protein":0.0,"fat":0.0,"sugar":0.0},{"id":"f254","cat":"음료·카페·소스","name":"일반 콜라 1캔 (355ml)","cal":150,"carbs":39.0,"protein":0.0,"fat":0.0,"sugar":39.0},{"id":"f255","cat":"음료·카페·소스","name":"몬스터 에너지 울트라 (제로)","cal":12,"carbs":3.0,"protein":0.0,"fat":0.0,"sugar":0.0},{"id":"f256","cat":"음료·카페·소스","name":"포카리스웨트 500ml","cal":125,"carbs":31.0,"protein":0.0,"fat":0.0,"sugar":30.0},{"id":"f257","cat":"음료·카페·소스","name":"오렌지 주스 200ml","cal":92,"carbs":22.0,"protein":1.2,"fat":0.2,"sugar":19.0},{"id":"f258","cat":"음료·카페·소스","name":"생맥주 500cc 1잔","cal":215,"carbs":18.0,"protein":2.0,"fat":0.0,"sugar":1.0},{"id":"f259","cat":"음료·카페·소스","name":"소주 1병 (360ml)","cal":408,"carbs":0.5,"protein":0.0,"fat":0.0,"sugar":0.2},{"id":"f260","cat":"음료·카페·소스","name":"하이볼 1잔","cal":155,"carbs":14.0,"protein":0.0,"fat":0.0,"sugar":12.0},{"id":"f261","cat":"음료·카페·소스","name":"올리브유 1큰술 (14g)","cal":119,"carbs":0.0,"protein":0.0,"fat":13.5,"sugar":0.0},{"id":"f262","cat":"음료·카페·소스","name":"참기름 1큰술 (14g)","cal":120,"carbs":0.0,"protein":0.0,"fat":13.6,"sugar":0.0},{"id":"f263","cat":"음료·카페·소스","name":"스리라차 소스 1큰술 (15g)","cal":15,"carbs":3.0,"protein":0.2,"fat":0.1,"sugar":2.0},{"id":"f264","cat":"음료·카페·소스","name":"저당 케첩 1큰술 (15g)","cal":10,"carbs":2.0,"protein":0.2,"fat":0.0,"sugar":0.5},{"id":"f265","cat":"음료·카페·소스","name":"일반 케첩 1큰술 (15g)","cal":20,"carbs":4.5,"protein":0.2,"fat":0.0,"sugar":3.5},{"id":"f266","cat":"음료·카페·소스","name":"마요네즈 1큰술 (15g)","cal":100,"carbs":0.3,"protein":0.2,"fat":11.0,"sugar":0.2},{"id":"f267","cat":"음료·카페·소스","name":"오리엔탈 드레싱 1큰술 (15g)","cal":35,"carbs":3.0,"protein":0.5,"fat":2.3,"sugar":2.5},{"id":"f268","cat":"음료·카페·소스","name":"발사믹 드레싱 1큰술 (15g)","cal":25,"carbs":4.0,"protein":0.1,"fat":1.0,"sugar":3.5},{"id":"f269","cat":"음료·카페·소스","name":"꿀 / 알룰로스 시럽 1큰술","cal":45,"carbs":12.0,"protein":0.0,"fat":0.0,"sugar":11.0}];
+    const EXERCISE_DB = [{"id":"e1","part":"가슴","name":"벤치 프레스 (바벨)","equip":"바벨","defW":60,"defR":10},{"id":"e2","part":"가슴","name":"인클라인 벤치 프레스 (바벨)","equip":"바벨","defW":50,"defR":10},{"id":"e3","part":"가슴","name":"디클라인 벤치 프레스 (바벨)","equip":"바벨","defW":55,"defR":10},{"id":"e4","part":"가슴","name":"벤치 프레스 (스미스 머신)","equip":"스미스","defW":55,"defR":10},{"id":"e5","part":"가슴","name":"인클라인 벤치 프레스 (스미스 머신)","equip":"스미스","defW":50,"defR":10},{"id":"e6","part":"가슴","name":"덤벨 벤치 프레스","equip":"덤벨","defW":22,"defR":10},{"id":"e7","part":"가슴","name":"인클라인 덤벨 프레스","equip":"덤벨","defW":20,"defR":10},{"id":"e8","part":"가슴","name":"체스트 프레스 머신","equip":"머신","defW":50,"defR":12},{"id":"e9","part":"가슴","name":"인클라인 체스트 프레스 머신","equip":"머신","defW":45,"defR":12},{"id":"e10","part":"가슴","name":"해머 스트렝스 체스트 프레스","equip":"플레이트","defW":40,"defR":10},{"id":"e11","part":"가슴","name":"펙 덱 플라이 (버터플라이)","equip":"머신","defW":40,"defR":12},{"id":"e12","part":"가슴","name":"덤벨 플라이","equip":"덤벨","defW":12,"defR":12},{"id":"e13","part":"가슴","name":"케이블 크로스오버 (하이)","equip":"케이블","defW":15,"defR":15},{"id":"e14","part":"가슴","name":"케이블 크로스오버 (로우)","equip":"케이블","defW":12.5,"defR":15},{"id":"e15","part":"가슴","name":"딥스 (가슴 타겟)","equip":"맨몸","defW":0,"defR":12},{"id":"e16","part":"가슴","name":"푸쉬업","equip":"맨몸","defW":0,"defR":20},{"id":"e17","part":"등","name":"랫 풀다운 (와이드 그립)","equip":"케이블","defW":50,"defR":12},{"id":"e18","part":"등","name":"랫 풀다운 (언더·맥그립)","equip":"케이블","defW":50,"defR":12},{"id":"e19","part":"등","name":"시티드 케이블 로우","equip":"케이블","defW":45,"defR":12},{"id":"e20","part":"등","name":"바벨 로우 (벤트오버)","equip":"바벨","defW":50,"defR":10},{"id":"e21","part":"등","name":"펜들레이 로우","equip":"바벨","defW":50,"defR":8},{"id":"e22","part":"등","name":"원암 덤벨 로우","equip":"덤벨","defW":22,"defR":12},{"id":"e23","part":"등","name":"체스트 서포티드 덤벨 로우","equip":"덤벨","defW":18,"defR":12},{"id":"e24","part":"등","name":"풀업 (턱걸이)","equip":"맨몸","defW":0,"defR":8},{"id":"e25","part":"등","name":"친업 (언더그립 턱걸이)","equip":"맨몸","defW":0,"defR":8},{"id":"e26","part":"등","name":"어시스트 풀업 머신","equip":"머신","defW":30,"defR":10},{"id":"e27","part":"등","name":"티바 로우 (T-Bar Row)","equip":"머신","defW":40,"defR":10},{"id":"e28","part":"등","name":"하이 로우 머신","equip":"머신","defW":45,"defR":12},{"id":"e29","part":"등","name":"로우 로우 머신","equip":"머신","defW":45,"defR":12},{"id":"e30","part":"등","name":"해머 스트렝스 랫 풀다운","equip":"플레이트","defW":40,"defR":10},{"id":"e31","part":"등","name":"암 풀다운 (스트레이트 암)","equip":"케이블","defW":20,"defR":15},{"id":"e32","part":"등","name":"덤벨 풀오버","equip":"덤벨","defW":20,"defR":12},{"id":"e33","part":"등","name":"백 익스텐션","equip":"맨몸","defW":0,"defR":15},{"id":"e34","part":"하체","name":"바벨 백 스쿼트","equip":"바벨","defW":80,"defR":8},{"id":"e35","part":"하체","name":"프론트 스쿼트","equip":"바벨","defW":60,"defR":8},{"id":"e36","part":"하체","name":"스미스 머신 스쿼트","equip":"스미스","defW":60,"defR":10},{"id":"e37","part":"하체","name":"고블릿 스쿼트","equip":"덤벨","defW":20,"defR":12},{"id":"e38","part":"하체","name":"레그 프레스 (45도)","equip":"머신","defW":120,"defR":12},{"id":"e39","part":"하체","name":"핵 스쿼트 (Hack Squat)","equip":"머신","defW":70,"defR":10},{"id":"e40","part":"하체","name":"브이 스쿼트 (V-Squat)","equip":"머신","defW":60,"defR":10},{"id":"e41","part":"하체","name":"레그 익스텐션","equip":"머신","defW":45,"defR":15},{"id":"e42","part":"하체","name":"라잉 레그 컬","equip":"머신","defW":35,"defR":12},{"id":"e43","part":"하체","name":"시티드 레그 컬","equip":"머신","defW":40,"defR":12},{"id":"e44","part":"하체","name":"컨벤셔널 데드리프트","equip":"바벨","defW":90,"defR":6},{"id":"e45","part":"하체","name":"루마니안 데드리프트 (바벨)","equip":"바벨","defW":70,"defR":10},{"id":"e46","part":"하체","name":"덤벨 루마니안 데드리프트","equip":"덤벨","defW":20,"defR":12},{"id":"e47","part":"하체","name":"불가리안 스플릿 스쿼트","equip":"덤벨","defW":14,"defR":10},{"id":"e48","part":"하체","name":"덤벨 워킹 런지","equip":"덤벨","defW":12,"defR":12},{"id":"e49","part":"하체","name":"힙 쓰러스트","equip":"바벨","defW":60,"defR":12},{"id":"e50","part":"하체","name":"이너 타이 / 아웃 타이 머신","equip":"머신","defW":45,"defR":15},{"id":"e51","part":"하체","name":"스탠딩 카프 레이즈","equip":"머신","defW":50,"defR":15},{"id":"e52","part":"하체","name":"시티드 카프 레이즈","equip":"머신","defW":35,"defR":15},{"id":"e53","part":"어깨","name":"오버헤드 프레스 (밀리터리)","equip":"바벨","defW":35,"defR":10},{"id":"e54","part":"어깨","name":"스미스 머신 숄더 프레스","equip":"스미스","defW":35,"defR":10},{"id":"e55","part":"어깨","name":"덤벨 숄더 프레스","equip":"덤벨","defW":16,"defR":10},{"id":"e56","part":"어깨","name":"아놀드 프레스","equip":"덤벨","defW":14,"defR":10},{"id":"e57","part":"어깨","name":"숄더 프레스 머신","equip":"머신","defW":35,"defR":12},{"id":"e58","part":"어깨","name":"사이드 레터럴 레이즈 (덤벨)","equip":"덤벨","defW":8,"defR":15},{"id":"e59","part":"어깨","name":"케이블 사이드 레터럴 레이즈","equip":"케이블","defW":7.5,"defR":15},{"id":"e60","part":"어깨","name":"사이드 레터럴 레이즈 머신","equip":"머신","defW":25,"defR":15},{"id":"e61","part":"어깨","name":"프론트 레이즈 (덤벨/원판)","equip":"덤벨","defW":8,"defR":12},{"id":"e62","part":"어깨","name":"리어 델트 플라이 (후면 머신)","equip":"머신","defW":30,"defR":15},{"id":"e63","part":"어깨","name":"벤트오버 덤벨 레터럴 레이즈","equip":"덤벨","defW":7,"defR":15},{"id":"e64","part":"어깨","name":"페이스 풀 (Face Pull)","equip":"케이블","defW":15,"defR":15},{"id":"e65","part":"어깨","name":"업라이트 로우","equip":"바벨","defW":25,"defR":12},{"id":"e66","part":"어깨","name":"덤벨 / 바벨 슈러그 (승모근)","equip":"덤벨","defW":24,"defR":12},{"id":"e67","part":"이두","name":"바벨 컬","equip":"바벨","defW":25,"defR":12},{"id":"e68","part":"이두","name":"EZ바 컬","equip":"EZ바","defW":25,"defR":12},{"id":"e69","part":"이두","name":"덤벨 바이셉 컬","equip":"덤벨","defW":12,"defR":12},{"id":"e70","part":"이두","name":"해머 컬 (Hammer Curl)","equip":"덤벨","defW":14,"defR":12},{"id":"e71","part":"이두","name":"인클라인 덤벨 컬","equip":"덤벨","defW":10,"defR":12},{"id":"e72","part":"이두","name":"컨센트레이션 컬","equip":"덤벨","defW":10,"defR":12},{"id":"e73","part":"이두","name":"프리처 컬 (머신/EZ바)","equip":"머신","defW":25,"defR":12},{"id":"e74","part":"이두","name":"케이블 바이셉 컬","equip":"케이블","defW":20,"defR":15},{"id":"e75","part":"이두","name":"케이블 해머 컬 (로프)","equip":"케이블","defW":20,"defR":15},{"id":"e76","part":"이두","name":"리버스 컬 (전완근)","equip":"EZ바","defW":20,"defR":12},{"id":"e77","part":"삼두","name":"트라이셉스 푸쉬 다운 (바)","equip":"케이블","defW":35,"defR":15},{"id":"e78","part":"삼두","name":"로프 푸쉬 다운","equip":"케이블","defW":25,"defR":15},{"id":"e79","part":"삼두","name":"라잉 트라이셉스 익스텐션 (스컬크러셔)","equip":"EZ바","defW":25,"defR":12},{"id":"e80","part":"삼두","name":"덤벨 오버헤드 익스텐션","equip":"덤벨","defW":16,"defR":12},{"id":"e81","part":"삼두","name":"케이블 오버헤드 익스텐션 (로프)","equip":"케이블","defW":25,"defR":12},{"id":"e82","part":"삼두","name":"원암 케이블 푸쉬 다운","equip":"케이블","defW":12.5,"defR":15},{"id":"e83","part":"삼두","name":"클로즈 그립 벤치 프레스","equip":"바벨","defW":50,"defR":10},{"id":"e84","part":"삼두","name":"벤치 딥스","equip":"맨몸","defW":0,"defR":15},{"id":"e85","part":"삼두","name":"어시스트 딥스 머신 (삼두)","equip":"머신","defW":25,"defR":12},{"id":"e86","part":"삼두","name":"덤벨 킥백","equip":"덤벨","defW":8,"defR":15},{"id":"e87","part":"복근·코어","name":"행잉 레그 레이즈","equip":"맨몸","defW":0,"defR":15},{"id":"e88","part":"복근·코어","name":"캡틴스 체어 레그 레이즈","equip":"기구","defW":0,"defR":15},{"id":"e89","part":"복근·코어","name":"케이블 크런치","equip":"케이블","defW":25,"defR":15},{"id":"e90","part":"복근·코어","name":"크런치 머신","equip":"머신","defW":30,"defR":15},{"id":"e91","part":"복근·코어","name":"바닥 크런치","equip":"맨몸","defW":0,"defR":20},{"id":"e92","part":"복근·코어","name":"리버스 크런치","equip":"맨몸","defW":0,"defR":15},{"id":"e93","part":"복근·코어","name":"러시안 트위스트","equip":"맨몸","defW":0,"defR":20},{"id":"e94","part":"복근·코어","name":"바이시클 크런치","equip":"맨몸","defW":0,"defR":20},{"id":"e95","part":"복근·코어","name":"앱 롤아웃 (AB 슬라이드)","equip":"기구","defW":0,"defR":12},{"id":"e96","part":"복근·코어","name":"플랭크 (초 기록)","equip":"맨몸","defW":0,"defR":60},{"id":"e97","part":"복근·코어","name":"사이드 플랭크 (초 기록)","equip":"맨몸","defW":0,"defR":45},{"id":"e98","part":"유산소","name":"트레드밀 인클라인 걷기 (분)","equip":"유산소","defW":0,"defR":30},{"id":"e99","part":"유산소","name":"트레드밀 러닝 (분)","equip":"유산소","defW":0,"defR":20},{"id":"e100","part":"유산소","name":"트레드밀 인터벌 러닝 (분)","equip":"유산소","defW":0,"defR":15},{"id":"e101","part":"유산소","name":"천국의 계단 / 스텝밀 (분)","equip":"유산소","defW":0,"defR":20},{"id":"e102","part":"유산소","name":"실내 사이클 (분)","equip":"유산소","defW":0,"defR":30},{"id":"e103","part":"유산소","name":"스피닝 사이클 고강도 (분)","equip":"유산소","defW":0,"defR":20},{"id":"e104","part":"유산소","name":"로잉 머신 (분)","equip":"유산소","defW":0,"defR":15},{"id":"e105","part":"유산소","name":"일립티컬 / 크로스트레이너 (분)","equip":"유산소","defW":0,"defR":25},{"id":"e106","part":"유산소","name":"줄넘기 (분)","equip":"유산소","defW":0,"defR":15}];
+
+    // 3. STORAGE & STATE
+    const STORAGE_KEY = 'heo_taegyu_growth_journal_v4';
+    const LEGACY_KEYS = ['heo_taegyu_growth_journal_v3', 'heo_taegyu_growth_journal_v2', 'heo_taegyu_growth_journal_v1'];
+
+    const safeStorage = (() => {
+      const mem = {};
+      return {
+        getItem(k) {
+          try { const v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+          return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+        },
+        setItem(k, v) {
+          mem[k] = String(v);
+          try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+        }
+      };
+    })();
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getSmartMealType() {
+      const h = new Date().getHours();
+      if (h < 10) return '아침';
+      if (h < 15) return '점심';
+      if (h < 21) return '저녁';
+      return '간식';
+    }
+
+    const TODAY = getTodayStr();
+    const CUR_YM = TODAY.slice(0, 7);
+
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      activeTab: 'overview',
+      subTabs: { budget: 'ledger', diet: 'meals', workout: 'log' },
+      meta: { firstDataDate: null, lastBackupAt: null, backupBannerDismissedDate: null },
+      budget: {
+        currentMonth: CUR_YM,
+        selectedCalDate: TODAY,
+        filterCategory: '전체',
+        filterCostType: '전체',
+        searchQuery: '',
+        assetGoal: 20000000,
+        accounts: [],
+        transactions: [],
+        fixedTemplates: [],
+        netWorthSnapshots: []
+      },
+      schedule: { selectedDate: TODAY, calendarMonth: CUR_YM, events: [], todos: [] },
+      diet: {
+        selectedDate: TODAY,
+        selectedMealTypeForPreset: getSmartMealType(),
+        recipeSearch: '',
+        weightChartDays: 14,
+        goals: { cal: 2000, carbs: 250, protein: 120, fat: 60 },
+        presets: [],
+        combos: [],
+        recipes: [],
+        logs: {},
+        bodyLogs: []
+      },
+      workout: { selectedDate: TODAY, selectedPrExercise: '', routines: [], logs: {} },
+      review: { currentMonth: CUR_YM, notes: {} }
+    };
+
+    const ui = {
+      flowTab: 'expense',
+      foodSearch: '',
+      foodCat: '전체',
+      exSearch: '',
+      exPart: '전체',
+      liveSession: null,
+      editingWorkoutId: null,
+      pickFoodItem: null,
+      pickFoodMeal: getSmartMealType(),
+      pickFoodMult: 1,
+      pickComboId: null,
+      comboDraftName: '',
+      comboDraftItems: [],
+      comboFoodSearch: '',
+      routineDraftName: '',
+      routineDraftExercises: [],
+      routineExSearch: ''
+    };
+
+    function mergeState(parsed) {
+      const base = structuredClone(DEFAULT_STATE);
+      if (!parsed || typeof parsed !== 'object') return base;
+      const s = { ...base, ...parsed };
+      s.subTabs = { ...base.subTabs, ...(parsed.subTabs || {}) };
+      s.meta = { ...base.meta, ...(parsed.meta || {}) };
+      s.budget = {
+        ...base.budget,
+        ...(parsed.budget || {}),
+        selectedCalDate: parsed.budget?.selectedCalDate || TODAY,
+        assetGoal: Number(parsed.budget?.assetGoal) || base.budget.assetGoal,
+        accounts: Array.isArray(parsed.budget?.accounts) ? parsed.budget.accounts : [],
+        transactions: Array.isArray(parsed.budget?.transactions) ? parsed.budget.transactions : [],
+        fixedTemplates: Array.isArray(parsed.budget?.fixedTemplates) ? parsed.budget.fixedTemplates : [],
+        netWorthSnapshots: Array.isArray(parsed.budget?.netWorthSnapshots) ? parsed.budget.netWorthSnapshots : []
+      };
+      s.schedule = {
+        ...base.schedule,
+        ...(parsed.schedule || {}),
+        events: Array.isArray(parsed.schedule?.events) ? parsed.schedule.events : [],
+        todos: Array.isArray(parsed.schedule?.todos) ? parsed.schedule.todos : []
+      };
+      s.diet = {
+        ...base.diet,
+        ...(parsed.diet || {}),
+        goals: { ...base.diet.goals, ...(parsed.diet?.goals || {}) },
+        presets: Array.isArray(parsed.diet?.presets) ? parsed.diet.presets : [],
+        combos: Array.isArray(parsed.diet?.combos) ? parsed.diet.combos : [],
+        recipes: Array.isArray(parsed.diet?.recipes) ? parsed.diet.recipes : [],
+        logs: (parsed.diet?.logs && typeof parsed.diet.logs === 'object') ? parsed.diet.logs : {},
+        bodyLogs: Array.isArray(parsed.diet?.bodyLogs) ? parsed.diet.bodyLogs : []
+      };
+      s.workout = {
+        ...base.workout,
+        ...(parsed.workout || {}),
+        routines: Array.isArray(parsed.workout?.routines) ? parsed.workout.routines : [],
+        logs: (parsed.workout?.logs && typeof parsed.workout.logs === 'object') ? parsed.workout.logs : {}
+      };
+      s.review = {
+        ...base.review,
+        ...(parsed.review || {}),
+        notes: (parsed.review?.notes && typeof parsed.review.notes === 'object') ? parsed.review.notes : {}
+      };
+      return s;
+    }
+
+    function loadState() {
+      let raw = safeStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        for (const lk of LEGACY_KEYS) { raw = safeStorage.getItem(lk); if (raw) break; }
+      }
+      if (!raw) return structuredClone(DEFAULT_STATE);
+      try { return mergeState(JSON.parse(raw)); } catch (e) { return structuredClone(DEFAULT_STATE); }
+    }
+
+    let state = loadState();
+
+    function applyTheme() {
+      const t = state.theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.innerHTML = ic(t === 'dark' ? 'moon' : 'sun');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#101012' : '#F2F4F6');
+    }
+
+    function saveState(msg = '') {
+      safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (msg) showToast(msg);
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function won(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+
+    function shiftMonth(ym, delta) {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatKoShort(dateStr) {
+      if (!dateStr) return '';
+      const [, m, d] = dateStr.split('-').map(Number);
+      return `${m}월 ${d}일`;
+    }
+
+    function formatDotDate(dateStr) {
+      if (!dateStr) return '';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${y}. ${m}. ${d}.`;
+    }
+
+    function calcSessionVolume(session) {
+      let vol = 0;
+      (session.exercises || []).forEach(ex => {
+        (ex.sets || []).forEach(s => { vol += (Number(s.w) || 0) * (Number(s.r) || 0); });
+      });
+      return Math.round(vol);
+    }
+
+    function calcSessionSets(session) {
+      return (session.exercises || []).reduce((acc, ex) => acc + (ex.sets || []).length, 0);
+    }
+
+    function calcStreak() {
+      const loggedDates = new Set();
+      state.budget.transactions.forEach(t => { if (t.date) loggedDates.add(t.date); });
+      state.schedule.events.forEach(e => { if (e.date) loggedDates.add(e.date); });
+      state.schedule.todos.forEach(t => { if (t.date) loggedDates.add(t.date); });
+      Object.entries(state.diet.logs || {}).forEach(([d, arr]) => { if (arr && arr.length) loggedDates.add(d); });
+      Object.entries(state.workout.logs || {}).forEach(([d, arr]) => { if (arr && arr.length) loggedDates.add(d); });
+      state.diet.bodyLogs.forEach(b => { if (b.date) loggedDates.add(b.date); });
+
+      const dt = new Date(TODAY + 'T00:00:00');
+      const toStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (!loggedDates.has(TODAY)) dt.setDate(dt.getDate() - 1);
+      let streak = 0;
+      while (loggedDates.has(toStr(dt))) {
+        streak++;
+        dt.setDate(dt.getDate() - 1);
+      }
+      return streak;
+    }
+
+    // 4. NAVIGATION
+    const NAV_ITEMS = [
+      { id: 'overview', label: '대시보드', icon: 'home' },
+      { id: 'budget',   label: '가계부 · 자산', icon: 'wallet' },
+      { id: 'schedule', label: '일정 · 할 일', icon: 'calendar' },
+      { id: 'diet',     label: '식단 · 체중', icon: 'utensils' },
+      { id: 'workout',  label: '운동 기록', icon: 'dumbbell' },
+      { id: 'review',   label: '월간 결산', icon: 'chart' }
+    ];
+
+    function openDrawer() {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    function renderNavigation() {
+      const active = NAV_ITEMS.find(n => n.id === state.activeTab) || NAV_ITEMS[0];
+      document.getElementById('topbarTitle').textContent = active.label;
+      document.getElementById('menuIconSlot').innerHTML = ic('menu');
+      document.getElementById('backupTopBtn').innerHTML = `${ic('upload', 'ic-sm')} <span>백업</span>`;
+      document.getElementById('drawerNav').innerHTML = NAV_ITEMS.map(item => `
+        <button class="nav-item ${item.id === state.activeTab ? 'active' : ''}" data-action="nav-tab" data-tab="${item.id}">
+          ${ic(item.icon)}<span>${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    // 5. TAB 1: DASHBOARD
+    function renderOverview() {
+      const curYM = state.budget.currentMonth || CUR_YM;
+      const monthTx = state.budget.transactions.filter(t => (t.date || '').startsWith(curYM));
+      const monthExpense = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+      const selDate = state.schedule.selectedDate || TODAY;
+      const todayEvents = state.schedule.events.filter(e => e.date === selDate);
+      const todayTodos = state.schedule.todos.filter(t => t.date === selDate && !t.done);
+      const todayScheduleCount = todayEvents.length + todayTodos.length;
+
+      const todayMeals = state.diet.logs[selDate] || [];
+      const todayKcal = todayMeals.reduce((s, m) => s + (Number(m.cal) || 0), 0);
+      const todayPro = todayMeals.reduce((s, m) => s + (Number(m.protein) || 0), 0);
+
+      const allWoDates = Object.keys(state.workout.logs || {}).sort().reverse();
+      let latestWo = null, latestWoDate = '';
+      for (const d of allWoDates) {
+        const list = state.workout.logs[d] || [];
+        if (list.length > 0) { latestWo = list[0]; latestWoDate = d; break; }
+      }
+
+      const feed = [];
+      allWoDates.forEach(d => {
+        (state.workout.logs[d] || []).forEach(w => {
+          const firstEx = (w.exercises && w.exercises[0]) ? w.exercises[0].name : '운동 세션';
+          const extraCnt = Math.max(0, (w.exercises || []).length - 1);
+          feed.push({
+            date: d, icon: 'dumbbell', iconBg: 'var(--purple-soft)', iconColor: 'var(--purple)',
+            title: extraCnt > 0 ? `${firstEx} 외 ${extraCnt}종목` : firstEx,
+            meta: `${formatKoShort(d)} · ${w.durationMin || 0}분`,
+            right: `${(w.exercises || []).length}종목`, tab: 'workout'
+          });
+        });
+      });
+      [...state.budget.transactions].slice(-6).reverse().forEach(t => {
+        feed.push({
+          date: t.date, icon: 'wallet',
+          iconBg: t.type === 'income' ? 'var(--green-soft)' : 'var(--red-soft)',
+          iconColor: t.type === 'income' ? 'var(--green)' : 'var(--red)',
+          title: t.title || t.category,
+          meta: `${formatKoShort(t.date)} · ${t.category || ''}`,
+          right: (t.type === 'income' ? '+' : '-') + won(t.amount), tab: 'budget'
+        });
+      });
+      feed.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const baseDt = new Date(selDate + 'T00:00:00');
+      const days7 = [];
+      let sum7Exp = 0, peak7Exp = 0, sum7WoVol = 0, sum7WoCnt = 0, peak7Vol = 0;
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date(baseDt);
+        dt.setDate(baseDt.getDate() - i);
+        const dStr = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        const dayExp = state.budget.transactions
+          .filter(t => t.date === dStr && t.type === 'expense')
+          .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const dayWos = state.workout.logs[dStr] || [];
+        const dayVol = dayWos.reduce((s, w) => s + calcSessionVolume(w), 0);
+
+        sum7Exp += dayExp;
+        if (dayExp > peak7Exp) peak7Exp = dayExp;
+        sum7WoVol += dayVol;
+        sum7WoCnt += dayWos.length;
+        if (dayVol > peak7Vol) peak7Vol = dayVol;
+        days7.push({ label: dStr.slice(5), exp: dayExp, vol: dayVol });
+      }
+
+      const isExpMode = ui.flowTab === 'expense';
+      const vals = days7.map(d => isExpMode ? d.exp : d.vol);
+      const maxRaw = Math.max(...vals, isExpMode ? 50000 : 5000);
+      const scaleMax = isExpMode ? Math.ceil(maxRaw / 10000) * 10000 : Math.ceil(maxRaw / 1000) * 1000;
+
+      const svgW = 540, svgH = 204, padL = 44, padR = 14, padT = 22, padB = 26;
+      const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
+      const barColor = isExpMode ? '#F04452' : '#3182F6';
+      let svgHtml = '';
+
+      for (let step = 0; step <= 4; step++) {
+        const v = (scaleMax / 4) * step;
+        const yPos = padT + plotH - (v / scaleMax) * plotH;
+        const lbl = isExpMode
+          ? (v === 0 ? '0' : `${Math.round(v / 10000)}만`)
+          : (v === 0 ? '0' : `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)}t`);
+        svgHtml += `
+          <line x1="${padL}" y1="${yPos}" x2="${svgW - padR}" y2="${yPos}" stroke="var(--border)" stroke-width="1" />
+          <text x="${padL - 8}" y="${yPos + 4}" fill="var(--text-muted)" font-size="11" text-anchor="end">${lbl}</text>
+        `;
+      }
+
+      const slotW = plotW / 7;
+      days7.forEach((d, idx) => {
+        const cx = padL + slotW * idx + slotW / 2;
+        const val = isExpMode ? d.exp : d.vol;
+        if (val > 0) {
+          const h = Math.max(6, (val / scaleMax) * plotH);
+          const yTop = padT + plotH - h;
+          const topLbl = isExpMode
+            ? (val >= 10000 ? `${(val / 10000).toFixed(1).replace(/\.0$/, '')}만` : `${Math.round(val / 1000)}천`)
+            : `${val.toLocaleString()}`;
+          svgHtml += `
+            <rect x="${cx - 14}" y="${yTop}" width="28" height="${h}" rx="7" fill="${barColor}" />
+            <text x="${cx}" y="${yTop - 6}" fill="var(--text-sub)" font-size="10.5" font-weight="700" text-anchor="middle">${topLbl}</text>
+          `;
+        } else {
+          svgHtml += `<rect x="${cx - 14}" y="${padT + plotH - 3}" width="28" height="3" rx="1.5" fill="var(--surface-3)" />`;
+        }
+        svgHtml += `<text x="${cx}" y="${svgH - 6}" fill="var(--text-muted)" font-size="11" text-anchor="middle">${d.label}</text>`;
+      });
+
+      const streak = calcStreak();
+      const flowMiniHtml = isExpMode ? `
+        <div class="mini-3">
+          <div class="mini-box"><div class="mini-lbl">7일 지출</div><div class="mini-val num" style="color:var(--red);">${won(sum7Exp)}</div></div>
+          <div class="mini-box"><div class="mini-lbl">일평균</div><div class="mini-val num">${won(sum7Exp / 7)}</div></div>
+          <div class="mini-box"><div class="mini-lbl">최고 지출</div><div class="mini-val num">${won(peak7Exp)}</div></div>
+        </div>
+      ` : `
+        <div class="mini-3">
+          <div class="mini-box"><div class="mini-lbl">7일 볼륨</div><div class="mini-val num" style="color:var(--primary);">${sum7WoVol.toLocaleString()} kg</div></div>
+          <div class="mini-box"><div class="mini-lbl">운동 횟수</div><div class="mini-val num">${sum7WoCnt}회</div></div>
+          <div class="mini-box"><div class="mini-lbl">최고 볼륨</div><div class="mini-val num">${peak7Vol.toLocaleString()} kg</div></div>
+        </div>
+      `;
+
+      return `
+        <section class="hero-card">
+          <div class="hero-glow"></div>
+          <div class="hero-top">
+            <div class="hero-badge"><span class="hero-badge-dot"></span> GROWTH JOURNAL</div>
+            <span class="streak-pill num">${ic('flame', 'ic-sm')} ${streak}일 연속</span>
+          </div>
+          <h1 class="hero-heading">허태규 성장일지</h1>
+          <button class="hero-cta" data-action="open-quick-add">${ic('plus', 'ic-sm')} 새 기록 추가</button>
+        </section>
+
+        <div class="sec-head">
+          <h2 class="sec-title">한눈에 보기</h2>
+          <button class="date-chip num" data-action="nav-tab" data-tab="schedule">${ic('calendar', 'ic-sm')} ${formatKoShort(selDate)}</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="stat-card" data-action="nav-tab" data-tab="budget">
+            <div class="stat-top">
+              <span class="stat-icon" style="background:var(--green-soft);color:var(--green);">${ic('wallet', 'ic-lg')}</span>
+              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
+            </div>
+            <div class="stat-label">이번 달 지출</div>
+            <div class="stat-val num">${won(monthExpense)}</div>
+            <div class="stat-hint num">${monthTx.length}건</div>
+          </div>
+
+          <div class="stat-card" data-action="nav-tab" data-tab="schedule">
+            <div class="stat-top">
+              <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('calendar', 'ic-lg')}</span>
+              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
+            </div>
+            <div class="stat-label">오늘의 일정</div>
+            <div class="stat-val num">${todayScheduleCount}건</div>
+            <div class="stat-hint num">일정 ${todayEvents.length} · 할 일 ${todayTodos.length}</div>
+          </div>
+
+          <div class="stat-card" data-action="nav-tab" data-tab="diet">
+            <div class="stat-top">
+              <span class="stat-icon" style="background:var(--amber-soft);color:var(--amber);">${ic('utensils', 'ic-lg')}</span>
+              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
+            </div>
+            <div class="stat-label">오늘의 식단</div>
+            <div class="stat-val num">${Math.round(todayKcal).toLocaleString()} kcal</div>
+            <div class="stat-hint num">단백질 ${Math.round(todayPro)}g / ${state.diet.goals.protein}g</div>
+          </div>
+
+          <div class="stat-card" data-action="nav-tab" data-tab="workout">
+            <div class="stat-top">
+              <span class="stat-icon" style="background:var(--purple-soft);color:var(--purple);">${ic('dumbbell', 'ic-lg')}</span>
+              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
+            </div>
+            <div class="stat-label">최근 운동</div>
+            <div class="stat-val num" style="font-size:${latestWo ? '18px' : '20px'};">${latestWo ? `${calcSessionVolume(latestWo).toLocaleString()} kg` : '-'}</div>
+            <div class="stat-hint num">${latestWo ? `${formatKoShort(latestWoDate)} · ${calcSessionSets(latestWo)}세트` : '미기록'}</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="sec-head">
+            <h3 class="sec-title" style="font-size:17px;">최근 기록</h3>
+            <button class="pill-btn sm" style="border:none;background:transparent;color:var(--primary);padding:0;" data-action="nav-tab" data-tab="schedule">일정 ${ic('arrowRight', 'ic-sm')}</button>
+          </div>
+          ${feed.length ? feed.slice(0, 4).map(item => `
+            <div class="feed-row" data-action="nav-tab" data-tab="${item.tab}">
+              <div class="feed-left">
+                <span class="stat-icon" style="background:${item.iconBg};color:${item.iconColor};">${ic(item.icon)}</span>
+                <div style="min-width:0;">
+                  <div class="feed-title">${esc(item.title)}</div>
+                  <div class="feed-meta">${esc(item.meta)}</div>
+                </div>
+              </div>
+              <div class="feed-right num">${esc(item.right)}</div>
+            </div>
+          `).join('') : `<p class="empty-msg">기록 없음</p>`}
+        </section>
+
+        <section class="card">
+          <div class="sec-head" style="margin-bottom:8px;">
+            <h3 class="sec-title" style="font-size:17px;">최근 7일 흐름</h3>
+            <div class="seg-tabs" style="margin-bottom:0;">
+              <button class="seg-btn ${isExpMode ? 'active' : ''}" style="padding:6px 12px;font-size:12.5px;" data-action="flow-tab" data-mode="expense">지출</button>
+              <button class="seg-btn ${!isExpMode ? 'active' : ''}" style="padding:6px 12px;font-size:12.5px;" data-action="flow-tab" data-mode="workout">운동</button>
+            </div>
+          </div>
+          ${flowMiniHtml}
+          <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;height:auto;display:block;margin-top:4px;">${svgHtml}</svg>
+        </section>
+      `;
+    }
+
+    // 6. TAB 2: BUDGET & ASSETS (지출 캘린더 + 고정지출 일괄등록 + 자산 · 목표)
+    function renderBudget() {
+      const ym = state.budget.currentMonth || CUR_YM;
+      const sub = state.subTabs.budget || 'ledger';
+      const monthTx = state.budget.transactions.filter(t => (t.date || '').startsWith(ym));
+      const incomeSum = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const expTxs = monthTx.filter(t => t.type === 'expense');
+      const expSum = expTxs.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const net = incomeSum - expSum;
+
+      let bodyHtml = '';
+      if (sub === 'ledger') {
+        const catTotals = {};
+        expTxs.forEach(t => { const c = t.category || '기타'; catTotals[c] = (catTotals[c] || 0) + (Number(t.amount) || 0); });
+        const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+        const cats = ['전체', '식비·카페', '고정비·구독', '상환', '교통·데이트', '운동·건강', '생활·기타', '급여·수입'];
+        const q = (state.budget.searchQuery || '').toLowerCase();
+        const filtered = monthTx.filter(t => {
+          if (state.budget.filterCategory !== '전체' && t.category !== state.budget.filterCategory) return false;
+          if (q && !(t.title || '').toLowerCase().includes(q) && !(t.category || '').toLowerCase().includes(q)) return false;
+          return true;
+        }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        bodyHtml = `
+          <div class="mini-3" style="margin-top:0;margin-bottom:14px;">
+            <div class="card" style="margin-bottom:0;padding:14px 12px;">
+              <div class="mini-lbl">총 수입</div>
+              <div class="mini-val num" style="color:var(--green);">+${won(incomeSum)}</div>
+            </div>
+            <div class="card" style="margin-bottom:0;padding:14px 12px;">
+              <div class="mini-lbl">총 지출</div>
+              <div class="mini-val num" style="color:var(--red);">-${won(expSum)}</div>
+            </div>
+            <div class="card" style="margin-bottom:0;padding:14px 12px;">
+              <div class="mini-lbl">월 순수지</div>
+              <div class="mini-val num" style="color:var(--primary);">${net >= 0 ? '+' : '-'}${won(Math.abs(net))}</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+            <button class="pill-btn primary" style="height:44px;" data-action="open-tx-modal">${ic('plus', 'ic-sm')} 내역 기록</button>
+            <button class="pill-btn soft" style="height:44px;" data-action="open-fixed-modal">${ic('repeat', 'ic-sm')} 고정지출 일괄등록</button>
+          </div>
+
+          ${sortedCats.length ? `
+            <section class="card">
+              <div class="sec-head"><h3 class="sec-title" style="font-size:16px;">카테고리별 지출</h3></div>
+              ${sortedCats.slice(0, 5).map(([cat, amt]) => {
+                const pct = expSum > 0 ? Math.round((amt / expSum) * 100) : 0;
+                return `
+                  <div style="margin-bottom:10px;">
+                    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+                      <span>${esc(cat)}</span>
+                      <span class="num">${won(amt)} <span style="color:var(--text-muted);font-weight:600;">${pct}%</span></span>
+                    </div>
+                    <div class="bar-track" style="height:6px;margin-top:5px;">
+                      <div class="bar-fill" style="width:${pct}%;background:var(--primary);"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </section>
+          ` : ''}
+
+          <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-bottom:12px;">
+            <select class="select" style="padding:10px 9px;font-size:13px;" data-change="budget-cat">
+              ${cats.map(c => `<option value="${c}" ${state.budget.filterCategory === c ? 'selected' : ''}>${c === '전체' ? '전체 카테고리' : c}</option>`).join('')}
+            </select>
+            <input class="input" style="padding:10px 11px;font-size:13px;" placeholder="검색" value="${esc(state.budget.searchQuery)}" data-input="budget-search" />
+          </div>
+
+          <section class="card">
+            ${filtered.length ? filtered.map(t => `
+              <div class="feed-row" data-action="open-tx-modal" data-id="${t.id}">
+                <div class="feed-left">
+                  <span class="stat-icon" style="background:${t.type === 'income' ? 'var(--green-soft)' : 'var(--red-soft)'};color:${t.type === 'income' ? 'var(--green)' : 'var(--red)'};">
+                    ${ic(t.type === 'income' ? 'plus' : 'wallet')}
+                  </span>
+                  <div style="min-width:0;">
+                    <div class="feed-title">${esc(t.title)}</div>
+                    <div class="feed-meta">${esc(t.date)} · ${esc(t.category)}</div>
+                  </div>
+                </div>
+                <div class="feed-right num" style="color:${t.type === 'income' ? 'var(--green)' : 'var(--red)'};">
+                  ${t.type === 'income' ? '+' : '-'}${won(t.amount)}
+                </div>
+              </div>
+            `).join('') : `<p class="empty-msg">내역 없음</p>`}
+          </section>
+        `;
+      } else if (sub === 'calendar') {
+        const [y, m] = ym.split('-').map(Number);
+        const firstDow = new Date(y, m - 1, 1).getDay();
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const dows = ['일', '월', '화', '수', '목', '금', '토'];
+        let selCal = state.budget.selectedCalDate || TODAY;
+        if (!selCal.startsWith(ym)) selCal = `${ym}-01`;
+
+        let cells = dows.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join('');
+        for (let i = 0; i < firstDow; i++) cells += `<div class="cal-day empty"></div>`;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dStr = `${ym}-${String(d).padStart(2, '0')}`;
+          const dayTxs = monthTx.filter(t => t.date === dStr);
+          const dExp = dayTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          const dInc = dayTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+          let tags = '';
+          if (dInc > 0) tags += `<div class="cal-tag tag-green">+${dInc >= 10000 ? Math.round(dInc/10000)+'만' : Math.round(dInc/1000)+'천'}</div>`;
+          if (dExp > 0) tags += `<div class="cal-tag tag-red">-${dExp >= 10000 ? Math.round(dExp/10000)+'만' : Math.round(dExp/1000)+'천'}</div>`;
+
+          cells += `
+            <div class="cal-day ${dStr === selCal ? 'selected' : ''} ${dStr === TODAY ? 'today' : ''}" data-action="select-budget-cal" data-date="${dStr}">
+              <span class="cal-num num">${d}</span>
+              ${tags}
+            </div>
+          `;
+        }
+
+        const selTxs = monthTx.filter(t => t.date === selCal);
+        const selExp = selTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const selInc = selTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+        bodyHtml = `
+          <section class="card" style="padding:14px 10px;">
+            <div class="cal-grid">${cells}</div>
+          </section>
+
+          <section class="card">
+            <div class="sec-head">
+              <div>
+                <h3 class="sec-title num" style="font-size:16.5px;">${selCal}</h3>
+                <div class="num" style="font-size:12.5px;color:var(--text-sub);margin-top:2px;">
+                  수입 +${won(selInc)} · 지출 -${won(selExp)}
+                </div>
+              </div>
+              <button class="pill-btn sm primary" data-action="open-tx-modal" data-date="${selCal}">${ic('plus', 'ic-sm')} 추가</button>
+            </div>
+            ${selTxs.length ? selTxs.map(t => `
+              <div class="feed-row" data-action="open-tx-modal" data-id="${t.id}">
+                <div class="feed-left">
+                  <div style="min-width:0;">
+                    <div class="feed-title">${esc(t.title)}</div>
+                    <div class="feed-meta">${esc(t.category)}</div>
+                  </div>
+                </div>
+                <div class="feed-right num" style="color:${t.type === 'income' ? 'var(--green)' : 'var(--red)'};">
+                  ${t.type === 'income' ? '+' : '-'}${won(t.amount)}
+                </div>
+              </div>
+            `).join('') : `<p class="empty-msg">내역 없음</p>`}
+          </section>
+        `;
+      } else {
+        const totalAcc = state.budget.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
+        const assetGoal = Number(state.budget.assetGoal) || 20000000;
+        const goalPct = Math.min(100, Math.round((totalAcc / assetGoal) * 100));
+        const saveRate = incomeSum > 0 ? Math.max(0, Math.round((net / incomeSum) * 100)) : 0;
+
+        bodyHtml = `
+          <section class="card">
+            <div class="sec-head" style="margin-bottom:8px;">
+              <span style="font-size:13px;font-weight:700;color:var(--text-sub);display:inline-flex;align-items:center;gap:6px;">${ic('target', 'ic-sm')} 자산 목표</span>
+              <button class="pill-btn sm soft" data-action="open-asset-goal">목표 수정</button>
+            </div>
+            <div class="num" style="font-size:29px;font-weight:900;color:var(--primary);margin-bottom:4px;">${won(totalAcc)}</div>
+            <div class="num" style="font-size:13px;color:var(--text-sub);display:flex;justify-content:space-between;">
+              <span>목표 ${won(assetGoal)} (${goalPct}%)</span>
+              <span>잔여 ${won(Math.max(0, assetGoal - totalAcc))}</span>
+            </div>
+            <div class="bar-track" style="height:8px;margin-top:10px;">
+              <div class="bar-fill" style="width:${goalPct}%;background:var(--primary);"></div>
+            </div>
+            <div class="mini-3" style="margin-top:14px;margin-bottom:0;">
+              <div class="mini-box"><div class="mini-lbl">저축률</div><div class="mini-val num" style="color:var(--green);">${saveRate}%</div></div>
+              <div class="mini-box"><div class="mini-lbl">보유 계좌</div><div class="mini-val num">${state.budget.accounts.length}개</div></div>
+              <div class="mini-box"><div class="mini-lbl">월 순저축</div><div class="mini-val num">${won(Math.max(0, net))}</div></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="sec-head">
+              <h3 class="sec-title" style="font-size:17px;">보유 계좌</h3>
+              <button class="pill-btn sm primary" data-action="open-acc-modal">${ic('plus', 'ic-sm')} 계좌 추가</button>
+            </div>
+            ${state.budget.accounts.length ? state.budget.accounts.map(a => {
+              const share = totalAcc > 0 ? Math.round(((Number(a.balance) || 0) / totalAcc) * 100) : 0;
+              return `
+                <div class="feed-row" data-action="open-acc-modal" data-id="${a.id}">
+                  <div class="feed-left">
+                    <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('bank')}</span>
+                    <div style="min-width:0;">
+                      <div class="feed-title">${esc(a.name)}</div>
+                      <div class="feed-meta">${esc(a.type || '입출금')} · ${share}%${a.memo ? ' · ' + esc(a.memo) : ''}</div>
+                    </div>
+                  </div>
+                  <div class="feed-right num">${won(a.balance)}</div>
+                </div>
+              `;
+            }).join('') : `<p class="empty-msg">계좌 없음</p>`}
+          </section>
+        `;
+      }
+
+      return `
+        <h1 class="page-title">가계부 · 자산</h1>
+        <div class="month-nav">
+          <button class="icon-btn" data-action="budget-month" data-delta="-1">${ic('chevLeft')}</button>
+          <span class="month-label num">${ym}</span>
+          <button class="icon-btn" data-action="budget-month" data-delta="1">${ic('chevRight')}</button>
+        </div>
+        <div>
+          <div class="seg-tabs">
+            <button class="seg-btn ${sub === 'ledger' ? 'active' : ''}" data-action="sub-tab" data-main="budget" data-sub="ledger">내역</button>
+            <button class="seg-btn ${sub === 'calendar' ? 'active' : ''}" data-action="sub-tab" data-main="budget" data-sub="calendar">지출 캘린더</button>
+            <button class="seg-btn ${sub === 'accounts' ? 'active' : ''}" data-action="sub-tab" data-main="budget" data-sub="accounts">자산 · 목표</button>
+          </div>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    // 7. TAB 3: SCHEDULE
+    function renderSchedule() {
+      const ym = state.schedule.calendarMonth || CUR_YM;
+      const selDate = state.schedule.selectedDate || TODAY;
+      const [y, m] = ym.split('-').map(Number);
+
+      const firstDow = new Date(y, m - 1, 1).getDay();
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const dows = ['일', '월', '화', '수', '목', '금', '토'];
+
+      let cells = dows.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join('');
+      for (let i = 0; i < firstDow; i++) cells += `<div class="cal-day empty"></div>`;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${ym}-${String(d).padStart(2, '0')}`;
+        const wos = state.workout.logs[dStr] || [];
+        const dayExp = state.budget.transactions.filter(t => t.date === dStr && t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const evs = state.schedule.events.filter(e => e.date === dStr);
+
+        let tagHtml = '';
+        if (wos.length > 0) {
+          const firstPart = (wos[0].exercises && wos[0].exercises[0]) ? wos[0].exercises[0].part : '운동';
+          tagHtml += `<div class="cal-tag tag-green">${esc(firstPart)}</div>`;
+        } else if (evs.length > 0) {
+          tagHtml += `<div class="cal-tag tag-blue">${esc(evs[0].title)}</div>`;
+        }
+        if (dayExp > 0) {
+          tagHtml += `<div class="cal-tag tag-red">-${dayExp >= 10000 ? Math.round(dayExp / 10000) + '만' : Math.round(dayExp / 1000) + '천'}</div>`;
+        }
+
+        cells += `
+          <div class="cal-day ${dStr === selDate ? 'selected' : ''} ${dStr === TODAY ? 'today' : ''}" data-action="select-cal-date" data-date="${dStr}">
+            <span class="cal-num num">${d}</span>
+            ${tagHtml}
+          </div>
+        `;
+      }
+
+      const dayEvents = state.schedule.events.filter(e => e.date === selDate);
+      const dayWorkouts = state.workout.logs[selDate] || [];
+      const dayExpTotal = state.budget.transactions.filter(t => t.date === selDate && t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const dayTodos = state.schedule.todos.filter(t => t.date === selDate);
+
+      return `
+        <h1 class="page-title">일정 · 할 일</h1>
+        <div class="month-nav">
+          <button class="icon-btn" data-action="cal-month" data-delta="-1">${ic('chevLeft')}</button>
+          <span class="month-label num">${ym}</span>
+          <button class="icon-btn" data-action="cal-month" data-delta="1">${ic('chevRight')}</button>
+        </div>
+
+        <section class="card" style="padding:14px 10px;">
+          <div class="cal-grid">${cells}</div>
+        </section>
+
+        <section class="card">
+          <div class="sec-head">
+            <h3 class="sec-title num" style="font-size:17px;">${selDate}</h3>
+            <button class="pill-btn sm primary" data-action="open-event-modal">${ic('plus', 'ic-sm')} 일정</button>
+          </div>
+
+          ${dayWorkouts.map(w => {
+            const parts = [...new Set((w.exercises || []).map(e => e.part).filter(Boolean))].join(' · ') || '운동';
+            return `
+              <div class="feed-row" data-action="nav-tab" data-tab="workout">
+                <div>
+                  <div class="feed-meta">${esc(w.time || '')}</div>
+                  <div style="font-size:14px;font-weight:800;color:var(--green);">[운동] ${esc(parts)} · ${w.durationMin || 0}분</div>
+                </div>
+                <span class="badge badge-green">운동</span>
+              </div>
+            `;
+          }).join('')}
+
+          ${dayExpTotal > 0 ? `
+            <div class="feed-row" data-action="nav-tab" data-tab="budget">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:var(--red);">지출 -${won(dayExpTotal)}</div>
+              </div>
+              <span class="badge badge-red">가계부</span>
+            </div>
+          ` : ''}
+
+          ${dayEvents.map(ev => `
+            <div class="feed-row">
+              <div>
+                ${ev.time ? `<div class="feed-meta">${esc(ev.time)}</div>` : ''}
+                <div style="font-size:14px;font-weight:800;">${esc(ev.title)}</div>
+              </div>
+              <button class="pill-btn sm danger" data-action="del-event" data-id="${ev.id}">삭제</button>
+            </div>
+          `).join('')}
+
+          ${(!dayWorkouts.length && dayExpTotal <= 0 && !dayEvents.length) ? `<p class="empty-msg">일정 없음</p>` : ''}
+        </section>
+
+        <section class="card">
+          <h3 class="sec-title" style="font-size:17px;margin-bottom:12px;">할 일</h3>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input class="input" id="todoInput" placeholder="할 일 입력" />
+            <button class="pill-btn primary" style="height:44px;white-space:nowrap;" data-action="add-todo">추가</button>
+          </div>
+          ${dayTodos.map(td => `
+            <div class="feed-row" data-action="toggle-todo" data-id="${td.id}">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="set-check ${td.done ? 'done' : ''}" style="width:24px;height:24px;border-radius:7px;">${td.done ? ic('check', 'ic-sm') : ''}</span>
+                <span style="font-weight:700;${td.done ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${esc(td.text)}</span>
+              </div>
+              <button class="pill-btn sm danger" data-action="del-todo" data-id="${td.id}">삭제</button>
+            </div>
+          `).join('')}
+        </section>
+      `;
+    }
+
+    // 8. TAB 4: DIET (269종 DB + 당(g) + 원터치 식단 + 끼니/인분 선택)
+    function renderDiet() {
+      const dStr = state.diet.selectedDate || TODAY;
+      const sub = state.subTabs.diet || 'meals';
+      const goals = state.diet.goals;
+      const logs = state.diet.logs[dStr] || [];
+
+      const sumCal = logs.reduce((s, x) => s + (Number(x.cal) || 0), 0);
+      const sumCarb = logs.reduce((s, x) => s + (Number(x.carbs) || 0), 0);
+      const sumPro = logs.reduce((s, x) => s + (Number(x.protein) || 0), 0);
+      const sumFat = logs.reduce((s, x) => s + (Number(x.fat) || 0), 0);
+      const sumSugar = Math.round(logs.reduce((s, x) => s + (Number(x.sugar) || 0), 0) * 10) / 10;
+
+      const macroCards = [
+        { lbl: '칼로리', cur: Math.round(sumCal), tar: goals.cal, unit: 'kcal', color: 'var(--primary)' },
+        { lbl: '탄수화물', cur: Math.round(sumCarb), tar: goals.carbs, unit: 'g', color: 'var(--green)', extra: `당 ${sumSugar}g` },
+        { lbl: '단백질', cur: Math.round(sumPro), tar: goals.protein, unit: 'g', color: 'var(--purple)' },
+        { lbl: '지방', cur: Math.round(sumFat), tar: goals.fat, unit: 'g', color: 'var(--amber)' }
+      ];
+
+      let subContent = '';
+      if (sub === 'meals') {
+        const meals = ['아침', '점심', '저녁', '간식'];
+        const q = ui.foodSearch.trim().toLowerCase();
+        const foodCats = ['전체', '밥·면·빵', '단백질·육류', '수산·해산물', '계란·유제품', '한식·국·찌개', '외식·배달', '편의점·간편', '채소·과일·견과', '음료·카페·소스'];
+        const filteredFoods = FOOD_DB.filter(f => {
+          if (ui.foodCat !== '전체' && f.cat !== ui.foodCat) return false;
+          if (q && !f.name.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        subContent = `
+          <div class="grid-2">
+            ${macroCards.map(m => {
+              const pct = m.tar > 0 ? Math.round((m.cur / m.tar) * 100) : 0;
+              return `
+                <div class="card" style="margin-bottom:0;padding:15px;">
+                  <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-sub);margin-bottom:5px;">
+                    <span>${m.lbl}${m.extra ? ` <span class="num" style="font-size:11.5px;color:var(--text-muted);">(${m.extra})</span>` : ''}</span>
+                    <span class="num" style="font-weight:700;">${pct}%</span>
+                  </div>
+                  <div class="num" style="font-size:14px;font-weight:700;">
+                    <span style="font-size:20px;font-weight:900;">${m.cur.toLocaleString()}</span> / ${m.tar.toLocaleString()}${m.unit}
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, pct)}%;background:${m.color};"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <section class="card">
+            <div class="sec-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <h3 class="sec-title" style="font-size:17px;">오늘 식단</h3>
+                <span class="badge badge-amber num">당 ${sumSugar}g</span>
+              </div>
+              <button class="pill-btn sm primary" data-action="open-meal-modal">${ic('plus', 'ic-sm')} 직접 입력</button>
+            </div>
+
+            ${meals.map(mealType => {
+              const mLogs = logs.filter(x => x.mealType === mealType);
+              const mCal = mLogs.reduce((s, x) => s + (Number(x.cal) || 0), 0);
+              return `
+                <div style="padding:13px;border-radius:16px;background:var(--surface-2);margin-bottom:9px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:${mLogs.length ? '6px' : '0'};">
+                    <strong style="font-size:14.5px;">${mealType}</strong>
+                    <span class="num" style="font-size:13px;font-weight:800;color:var(--primary);">${Math.round(mCal)} kcal</span>
+                  </div>
+                  ${mLogs.map(item => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--border);font-size:13px;">
+                      <div style="min-width:0;flex:1;padding-right:8px;">
+                        <div style="font-weight:700;">${esc(item.name)}</div>
+                        <div class="num" style="font-size:11.5px;color:var(--text-sub);">${item.cal} kcal · 탄 ${item.carbs} · 단 ${item.protein} · 지 ${item.fat} · 당 ${item.sugar || 0}g</div>
+                      </div>
+                      <button class="pill-btn sm danger" data-action="del-meal" data-id="${item.id}">삭제</button>
+                    </div>
+                  `).join('')}
+                </div>
+              `;
+            }).join('')}
+          </section>
+
+          <section class="card">
+            <div class="sec-head">
+              <h3 class="sec-title" style="font-size:17px;">원터치 식단</h3>
+              <button class="pill-btn sm soft" data-action="open-combo-modal">${ic('plus', 'ic-sm')} 세트 만들기</button>
+            </div>
+            ${state.diet.combos.length ? state.diet.combos.map(cb => {
+              const cCal = (cb.items || []).reduce((s, x) => s + (Number(x.cal) || 0), 0);
+              const cPro = Math.round((cb.items || []).reduce((s, x) => s + (Number(x.protein) || 0), 0) * 10) / 10;
+              return `
+                <div class="feed-row" data-action="pick-combo" data-id="${cb.id}">
+                  <div class="feed-left">
+                    <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('layers')}</span>
+                    <div style="min-width:0;">
+                      <div class="feed-title">${esc(cb.name)}</div>
+                      <div class="feed-meta num">${(cb.items || []).length}개 · ${Math.round(cCal)} kcal · 단 ${cPro}g</div>
+                    </div>
+                  </div>
+                  <button class="pill-btn sm danger" data-action="del-combo" data-id="${cb.id}">삭제</button>
+                </div>
+              `;
+            }).join('') : `<p class="empty-msg">등록된 식단 세트 없음</p>`}
+          </section>
+
+          <section class="card">
+            <div class="sec-head">
+              <h3 class="sec-title" style="font-size:17px;">음식 DB <span class="num" style="font-size:13px;color:var(--text-muted);">${FOOD_DB.length}종</span></h3>
+            </div>
+            <input class="input" id="foodSearchBox" placeholder="음식 검색" value="${esc(ui.foodSearch)}" data-input="food-search" />
+            <div class="chip-row">
+              ${foodCats.map(c => `<button class="filter-chip ${ui.foodCat === c ? 'active' : ''}" data-action="food-cat" data-cat="${c}">${c}</button>`).join('')}
+            </div>
+            <div style="max-height:380px;overflow-y:auto;">
+              ${filteredFoods.map(f => {
+                const isFav = state.diet.presets.some(p => p.name === f.name);
+                return `
+                  <div class="feed-row" data-action="pick-db-food" data-fid="${f.id}">
+                    <div style="min-width:0;flex:1;">
+                      <div class="feed-title">${esc(f.name)}</div>
+                      <div class="feed-meta num">${f.cal} kcal · 탄 ${f.carbs} · 단 ${f.protein} · 지 ${f.fat} · 당 ${f.sugar}g</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-shrink:0;">
+                      <button class="pill-btn sm soft" data-action="pick-db-food" data-fid="${f.id}">선택</button>
+                      <button class="icon-btn" style="width:32px;height:32px;color:${isFav ? 'var(--amber)' : 'var(--text-muted)'};" data-action="fav-db-food" data-fid="${f.id}">${ic('star', 'ic-sm', isFav)}</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="sec-head">
+              <h3 class="sec-title" style="font-size:17px;">자주 먹는 음식</h3>
+              <button class="pill-btn sm" data-action="open-preset-modal">${ic('plus', 'ic-sm')} 등록</button>
+            </div>
+            ${state.diet.presets.length ? state.diet.presets.map(p => `
+              <div class="feed-row" data-action="pick-preset-food" data-pid="${p.id}">
+                <div style="min-width:0;flex:1;">
+                  <div class="feed-title">${esc(p.name)}</div>
+                  <div class="feed-meta num">${p.cal} kcal · 탄 ${p.carbs} · 단 ${p.protein} · 지 ${p.fat} · 당 ${p.sugar || 0}g</div>
+                </div>
+                <button class="pill-btn sm danger" data-action="del-preset" data-pid="${p.id}">삭제</button>
+              </div>
+            `).join('') : `<p class="empty-msg">등록 없음</p>`}
+          </section>
+        `;
+      } else if (sub === 'recipes') {
+        const rq = (state.diet.recipeSearch || '').toLowerCase();
+        const recs = state.diet.recipes.filter(r => !rq || (r.title || '').toLowerCase().includes(rq) || (r.ingredients || '').toLowerCase().includes(rq));
+        subContent = `
+          <section class="card">
+            <div class="sec-head">
+              <h3 class="sec-title" style="font-size:17px;">레시피 노트</h3>
+              <button class="pill-btn sm primary" data-action="open-recipe-modal">${ic('plus', 'ic-sm')} 추가</button>
+            </div>
+            <input class="input" style="margin-bottom:12px;" placeholder="레시피 검색" value="${esc(state.diet.recipeSearch)}" data-input="recipe-search" />
+            ${recs.length ? recs.map(r => `
+              <div style="padding:14px;border-radius:16px;background:var(--surface-2);margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+                  <div>
+                    <strong style="font-size:15.5px;">${esc(r.title)}</strong>
+                    <div class="num" style="font-size:12px;color:var(--primary);margin-top:2px;">${r.cal || 0} kcal · 탄 ${r.carbs || 0} · 단 ${r.protein || 0} · 지 ${r.fat || 0} · 당 ${r.sugar || 0}g</div>
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <button class="pill-btn sm soft" data-action="pick-recipe-food" data-id="${r.id}">추가</button>
+                    <button class="pill-btn sm danger" data-action="del-recipe" data-id="${r.id}">삭제</button>
+                  </div>
+                </div>
+                ${r.ingredients ? `<div style="font-size:12.5px;color:var(--text-sub);margin-bottom:5px;">${esc(r.ingredients)}</div>` : ''}
+                ${r.steps ? `<div style="font-size:13px;white-space:pre-line;">${esc(r.steps)}</div>` : ''}
+              </div>
+            `).join('') : `<p class="empty-msg">레시피 없음</p>`}
+          </section>
+        `;
+      } else {
+        const sortedBody = [...state.diet.bodyLogs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        subContent = `
+          <section class="card">
+            <div class="sec-head">
+              <h3 class="sec-title" style="font-size:17px;">체중 기록</h3>
+              <button class="pill-btn sm primary" data-action="open-body-modal">${ic('plus', 'ic-sm')} 추가</button>
+            </div>
+            ${sortedBody.length ? sortedBody.map(b => `
+              <div class="feed-row">
+                <div>
+                  <div class="feed-title num">${esc(b.date)} · ${b.weight} kg</div>
+                  <div class="feed-meta num">${b.muscle ? `골격근 ${b.muscle}kg` : ''}${b.muscle && b.fat ? ' · ' : ''}${b.fat ? `체지방 ${b.fat}%` : ''}</div>
+                </div>
+                <button class="pill-btn sm danger" data-action="del-body" data-id="${b.id}">삭제</button>
+              </div>
+            `).join('') : `<p class="empty-msg">기록 없음</p>`}
+          </section>
+        `;
+      }
+
+      return `
+        <h1 class="page-title">식단 · 체중</h1>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <button class="pill-btn num" data-action="open-diet-date">${ic('calendar', 'ic-sm')} ${formatDotDate(dStr)}</button>
+          <button class="pill-btn" data-action="open-diet-goals">${ic('target', 'ic-sm')} 목표</button>
+        </div>
+        <div>
+          <div class="seg-tabs">
+            <button class="seg-btn ${sub === 'meals' ? 'active' : ''}" data-action="sub-tab" data-main="diet" data-sub="meals">식단 · DB</button>
+            <button class="seg-btn ${sub === 'recipes' ? 'active' : ''}" data-action="sub-tab" data-main="diet" data-sub="recipes">레시피</button>
+            <button class="seg-btn ${sub === 'body' ? 'active' : ''}" data-action="sub-tab" data-main="diet" data-sub="body">체중</button>
+          </div>
+        </div>
+        ${subContent}
+      `;
+    }
+
+    // 9. TAB 5: WORKOUT (루틴 저장 + 실시간 증량 +UP)
+    function getPreviousSetsForExercise(exName) {
+      const dates = Object.keys(state.workout.logs || {}).sort().reverse();
+      for (const d of dates) {
+        const sessions = state.workout.logs[d] || [];
+        for (const sess of sessions) {
+          if (ui.editingWorkoutId && sess.id === ui.editingWorkoutId) continue;
+          const found = (sess.exercises || []).find(e => e.name === exName);
+          if (found && found.sets && found.sets.length > 0) return { date: d, sets: found.sets };
+        }
+      }
+      return null;
+    }
+
+    function isOverload(curSet, prevSet) {
+      if (!prevSet) return false;
+      const cw = Number(curSet.w) || 0, cr = Number(curSet.r) || 0;
+      const pw = Number(prevSet.w) || 0, pr = Number(prevSet.r) || 0;
+      if (cr <= 0) return false;
+      if (cw > pw && cr >= pr) return true;
+      if (cw >= pw && cr > pr) return true;
+      if (cw > 0 && pw > 0 && cw * cr > pw * pr) return true;
+      return false;
+    }
+
+    function formatDurationMMSS(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function renderWorkout() {
+      const dStr = state.workout.selectedDate || TODAY;
+      const sub = state.subTabs.workout || 'log';
+
+      if (ui.liveSession) {
+        const ls = ui.liveSession;
+        const liveVol = calcSessionVolume(ls);
+        const liveSets = calcSessionSets(ls);
+        const parts = ['전체', '가슴', '등', '하체', '어깨', '이두', '삼두', '복근·코어', '유산소'];
+        const eq = ui.exSearch.trim().toLowerCase();
+        const filteredEx = EXERCISE_DB.filter(e => {
+          if (ui.exPart !== '전체' && e.part !== ui.exPart) return false;
+          if (eq && !e.name.toLowerCase().includes(eq)) return false;
+          return true;
+        });
+
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span class="badge badge-blue" style="font-size:12.5px;padding:6px 11px;">실시간 세션</span>
+            <div style="display:flex;gap:6px;">
+              <button class="pill-btn sm soft" data-action="save-live-as-routine">${ic('bookmark', 'ic-sm')} 루틴 저장</button>
+              <button class="pill-btn sm danger" data-action="cancel-live">취소</button>
+            </div>
+          </div>
+
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:14px;">
+              <div style="display:flex;gap:6px;align-items:center;">
+                <button class="pill-btn sm" data-action="toggle-live-pause">${ic(ls.paused ? 'play' : 'pause', 'ic-sm')} ${ls.paused ? '재개' : '정지'}</button>
+                <button class="pill-btn sm num" data-action="adj-live-time" data-sec="-300">-5분</button>
+                <button class="pill-btn sm num" data-action="adj-live-time" data-sec="300">+5분</button>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                ${ls.restSec > 0 ? `<button class="pill-btn sm num" style="background:var(--amber-soft);color:var(--amber);border-color:transparent;" data-action="clear-rest">${ic('clock', 'ic-sm')} ${ls.restSec}s</button>` : ''}
+                <button class="pill-btn sm primary" data-action="finish-live-workout">마치기</button>
+              </div>
+            </div>
+
+            <div class="mini-3" style="text-align:center;">
+              <div><div class="mini-lbl">시간</div><div class="num" id="liveClockVal" style="font-size:20px;font-weight:900;color:var(--primary);">${formatDurationMMSS(ls.elapsedSec)}</div></div>
+              <div><div class="mini-lbl">볼륨</div><div class="num" id="liveVolVal" style="font-size:20px;font-weight:900;">${liveVol.toLocaleString()} kg</div></div>
+              <div><div class="mini-lbl">세트</div><div class="num" style="font-size:20px;font-weight:900;">${liveSets}</div></div>
+            </div>
+          </section>
+
+          ${ls.exercises.map((ex, exIdx) => {
+            const prev = getPreviousSetsForExercise(ex.name);
+            return `
+              <section class="card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;">${esc(ex.part)}</span>
+                    <div>
+                      <div style="font-size:15.5px;font-weight:800;color:var(--primary);">${esc(ex.name)}</div>
+                      <div style="font-size:12px;color:var(--text-sub);">${prev ? prev.date : '첫 기록'}</div>
+                    </div>
+                  </div>
+                  <button class="pill-btn sm danger" data-action="remove-live-ex" data-ex="${exIdx}">삭제</button>
+                </div>
+
+                <div style="display:flex;gap:8px;margin-bottom:12px;">
+                  <button class="pill-btn sm num" data-action="cycle-rest-target" data-ex="${exIdx}">${ic('clock', 'ic-sm')} ${ex.restTarget || 90}초</button>
+                  <button class="pill-btn sm" data-action="edit-ex-note" data-ex="${exIdx}">${ic('note', 'ic-sm')} ${ex.note ? esc(ex.note) : '메모'}</button>
+                </div>
+
+                <div class="live-set-grid" style="color:var(--text-muted);font-weight:700;text-align:center;">
+                  <span>세트</span><span>이전</span><span>KG</span><span>회</span><span>완료</span>
+                </div>
+
+                ${ex.sets.map((st, sIdx) => {
+                  const pSet = prev && prev.sets[sIdx] ? prev.sets[sIdx] : null;
+                  const prevText = pSet ? `${pSet.w}×${pSet.r}` : '-';
+                  const up = isOverload(st, pSet);
+                  return `
+                    <div class="live-set-grid">
+                      <span class="num" style="text-align:center;font-weight:800;">${sIdx + 1}</span>
+                      <span class="num" style="text-align:center;color:var(--text-sub);font-size:11.5px;">
+                        ${prevText}<span id="up_${exIdx}_${sIdx}">${up ? '<span class="up-tag">+UP</span>' : ''}</span>
+                      </span>
+                      <input type="number" step="0.5" class="set-input num" value="${st.w}" data-set-field="w" data-ex="${exIdx}" data-set="${sIdx}" />
+                      <input type="number" class="set-input num" value="${st.r}" data-set-field="r" data-ex="${exIdx}" data-set="${sIdx}" />
+                      <div style="display:flex;gap:4px;justify-content:center;">
+                        <button class="set-check ${st.done ? 'done' : ''}" data-action="toggle-set-done" data-ex="${exIdx}" data-set="${sIdx}">${ic('check', 'ic-sm')}</button>
+                        <button class="set-check" style="width:24px;border:none;background:transparent;" data-action="del-live-set" data-ex="${exIdx}" data-set="${sIdx}">${ic('x', 'ic-sm')}</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+
+                <button class="pill-btn" style="width:100%;margin-top:8px;" data-action="add-live-set" data-ex="${exIdx}">${ic('plus', 'ic-sm')} 세트 추가</button>
+              </section>
+            `;
+          }).join('')}
+
+          <section class="card">
+            <h3 class="sec-title" style="font-size:17px;margin-bottom:10px;">종목 추가 <span class="num" style="font-size:13px;color:var(--text-muted);">${EXERCISE_DB.length}종</span></h3>
+            <input class="input" id="exSearchBox" placeholder="종목 검색" value="${esc(ui.exSearch)}" data-input="ex-search" />
+            <div class="chip-row">
+              ${parts.map(p => `<button class="filter-chip ${ui.exPart === p ? 'active' : ''}" data-action="ex-part" data-part="${p}">${p}</button>`).join('')}
+            </div>
+            <div style="max-height:300px;overflow-y:auto;">
+              ${filteredEx.map(e => `
+                <div class="feed-row" data-action="add-ex-to-live" data-eid="${e.id}">
+                  <div>
+                    <div class="feed-title">${esc(e.name)}</div>
+                    <div class="feed-meta">${esc(e.part)} · ${esc(e.equip)}</div>
+                  </div>
+                  <button class="pill-btn sm soft">추가</button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      let subHtml = '';
+      if (sub === 'log') {
+        const daySessions = state.workout.logs[dStr] || [];
+        subHtml = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+            <button class="pill-btn primary" style="height:46px;font-size:14.5px;" data-action="start-live-workout">${ic('plus', 'ic-sm')} 운동 시작</button>
+            <button class="pill-btn soft" style="height:46px;font-size:14.5px;" data-action="open-routine-modal">${ic('bookmark', 'ic-sm')} 루틴 만들기</button>
+          </div>
+
+          ${state.workout.routines.length ? `
+            <section class="card">
+              <div class="sec-head"><h3 class="sec-title" style="font-size:17px;">저장된 루틴</h3></div>
+              ${state.workout.routines.map(rt => `
+                <div class="feed-row" data-action="start-from-routine" data-id="${rt.id}">
+                  <div class="feed-left">
+                    <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('play')}</span>
+                    <div style="min-width:0;">
+                      <div class="feed-title">${esc(rt.name)}</div>
+                      <div class="feed-meta">${(rt.exercises || []).map(x => x.name).slice(0, 3).join(', ')}${(rt.exercises || []).length > 3 ? ` 외 ${rt.exercises.length - 3}` : ''}</div>
+                    </div>
+                  </div>
+                  <button class="pill-btn sm danger" data-action="del-routine" data-id="${rt.id}">삭제</button>
+                </div>
+              `).join('')}
+            </section>
+          ` : ''}
+
+          <div class="sec-head">
+            <h3 class="sec-title num" style="font-size:17px;">${dStr} 기록 (${daySessions.length})</h3>
+          </div>
+
+          ${daySessions.length ? daySessions.map(sess => `
+            <section class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <strong class="num" style="font-size:16.5px;">${esc(sess.time || '')} 세션</strong>
+                    <span class="badge badge-green num">${sess.durationMin || 0}분</span>
+                  </div>
+                  <div class="num" style="font-size:13px;color:var(--text-sub);margin-top:2px;">${calcSessionVolume(sess).toLocaleString()} kg · ${calcSessionSets(sess)}세트</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button class="pill-btn sm soft" data-action="edit-workout-sess" data-id="${sess.id}">수정</button>
+                  <button class="pill-btn sm danger" data-action="del-workout-sess" data-id="${sess.id}">삭제</button>
+                </div>
+              </div>
+
+              ${(sess.exercises || []).map(ex => `
+                <div style="padding:13px;border-radius:16px;background:var(--surface-2);margin-bottom:9px;">
+                  <div style="margin-bottom:8px;">
+                    <strong style="font-size:15px;color:var(--primary);">${esc(ex.name)}</strong>
+                    <span style="font-size:12px;color:var(--text-sub);margin-left:6px;">${esc(ex.part || '')}</span>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    ${(ex.sets || []).map((st, idx) => `
+                      <span class="set-badge num">
+                        <span style="color:var(--text-muted);">${idx + 1}</span>
+                        <span>${st.w}kg × ${st.r}</span>
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </section>
+          `).join('') : `<section class="card"><p class="empty-msg">운동 기록 없음</p></section>`}
+        `;
+      } else {
+        const prMap = {};
+        Object.entries(state.workout.logs || {}).forEach(([d, list]) => {
+          list.forEach(sess => {
+            (sess.exercises || []).forEach(ex => {
+              const maxW = Math.max(0, ...(ex.sets || []).map(s => Number(s.w) || 0));
+              if (!prMap[ex.name] || maxW > prMap[ex.name].maxW) prMap[ex.name] = { maxW, date: d, part: ex.part };
+            });
+          });
+        });
+        const prEntries = Object.entries(prMap).sort((a, b) => b[1].maxW - a[1].maxW);
+
+        subHtml = `
+          <section class="card">
+            <h3 class="sec-title" style="font-size:17px;margin-bottom:12px;">최고 중량 (PR)</h3>
+            ${prEntries.length ? prEntries.map(([name, info]) => `
+              <div class="feed-row">
+                <div>
+                  <div class="feed-title">${esc(name)}</div>
+                  <div class="feed-meta">${esc(info.part || '')} · ${esc(info.date)}</div>
+                </div>
+                <div class="feed-right num" style="color:var(--primary);font-size:16px;">${info.maxW} kg</div>
+              </div>
+            `).join('') : `<p class="empty-msg">기록 없음</p>`}
+          </section>
+        `;
+      }
+
+      return `
+        <h1 class="page-title">운동 기록</h1>
+        <div style="margin-bottom:14px;">
+          <button class="pill-btn num" data-action="open-workout-date">${ic('calendar', 'ic-sm')} ${formatDotDate(dStr)}</button>
+        </div>
+        <div>
+          <div class="seg-tabs">
+            <button class="seg-btn ${sub === 'log' ? 'active' : ''}" data-action="sub-tab" data-main="workout" data-sub="log">운동 일지</button>
+            <button class="seg-btn ${sub === 'pr' ? 'active' : ''}" data-action="sub-tab" data-main="workout" data-sub="pr">PR</button>
+          </div>
+        </div>
+        ${subHtml}
+      `;
+    }
+
+    // 10. TAB 6: REVIEW (회고 노트에 자동저장 문구 제거)
+    function renderReview() {
+      const ym = state.review.currentMonth || CUR_YM;
+      const monthTx = state.budget.transactions.filter(t => (t.date || '').startsWith(ym));
+      const inc = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const exp = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const net = inc - exp;
+
+      const woDates = Object.keys(state.workout.logs || {}).filter(d => d.startsWith(ym) && (state.workout.logs[d] || []).length > 0);
+      let monthVol = 0;
+      woDates.forEach(d => { (state.workout.logs[d] || []).forEach(w => { monthVol += calcSessionVolume(w); }); });
+
+      const dietDates = Object.keys(state.diet.logs || {}).filter(d => d.startsWith(ym) && (state.diet.logs[d] || []).length > 0);
+      let totalPro = 0;
+      dietDates.forEach(d => { totalPro += (state.diet.logs[d] || []).reduce((s, m) => s + (Number(m.protein) || 0), 0); });
+      const avgPro = dietDates.length > 0 ? Math.round(totalPro / dietDates.length) : 0;
+
+      const noteObj = state.review.notes[ym] || { good: '', nextGoal: '' };
+
+      return `
+        <h1 class="page-title">월간 결산</h1>
+        <div class="month-nav">
+          <button class="icon-btn" data-action="review-month" data-delta="-1">${ic('chevLeft')}</button>
+          <span class="month-label num">${ym}</span>
+          <button class="icon-btn" data-action="review-month" data-delta="1">${ic('chevRight')}</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;"><div class="mini-lbl">월 지출</div><div class="stat-val num" style="color:var(--red);">-${won(exp)}</div></div>
+          <div class="card" style="margin-bottom:0;"><div class="mini-lbl">월 순수지</div><div class="stat-val num" style="color:var(--primary);">${net >= 0 ? '+' : '-'}${won(Math.abs(net))}</div></div>
+          <div class="card" style="margin-bottom:0;"><div class="mini-lbl">운동 일수</div><div class="stat-val num" style="color:var(--green);">${woDates.length}일</div><div class="stat-hint num">${monthVol.toLocaleString()} kg</div></div>
+          <div class="card" style="margin-bottom:0;"><div class="mini-lbl">평균 단백질</div><div class="stat-val num">${avgPro}g</div><div class="stat-hint num">${dietDates.length}일 기준</div></div>
+        </div>
+
+        <section class="card">
+          <h3 class="sec-title num" style="font-size:17px;margin-bottom:14px;">${ym} 회고 노트</h3>
+          <div class="field">
+            <label class="label">잘한 점</label>
+            <textarea class="textarea" rows="4" data-review="good">${esc(noteObj.good || '')}</textarea>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="label">다음 달 목표</label>
+            <textarea class="textarea" rows="4" data-review="nextGoal">${esc(noteObj.nextGoal || '')}</textarea>
+          </div>
+        </section>
+      `;
+    }
+
+    // 11. MODALS
+    function openModal(html) {
+      document.getElementById('modalSheet').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function openFoodPickModal() {
+      const f = ui.pickFoodItem;
+      if (!f) return;
+      const mult = ui.pickFoodMult || 1;
+      const meal = ui.pickFoodMeal || getSmartMealType();
+      const cal = Math.round(f.cal * mult);
+      const carbs = Math.round(f.carbs * mult * 10) / 10;
+      const protein = Math.round(f.protein * mult * 10) / 10;
+      const fat = Math.round(f.fat * mult * 10) / 10;
+      const sugar = Math.round((Number(f.sugar) || 0) * mult * 10) / 10;
+
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">식단 추가</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div style="padding:14px;border-radius:16px;background:var(--surface-2);margin-bottom:14px;">
+          <div style="font-size:15.5px;font-weight:800;margin-bottom:4px;">${esc(f.name)}</div>
+          <div class="num" style="font-size:13px;color:var(--primary);font-weight:800;">
+            ${cal} kcal <span style="color:var(--text-sub);font-weight:600;">· 탄 ${carbs} · 단 ${protein} · 지 ${fat} · 당 ${sugar}g</span>
+          </div>
+        </div>
+        <label class="label">끼니</label>
+        <div class="meal-pick-grid">
+          ${['아침', '점심', '저녁', '간식'].map(m => `<button class="meal-pick-btn ${meal === m ? 'active' : ''}" data-action="set-pick-meal" data-meal="${m}">${m}</button>`).join('')}
+        </div>
+        <label class="label" style="margin-top:10px;">섭취량</label>
+        <div class="meal-pick-grid">
+          ${[0.5, 1, 1.5, 2].map(x => `<button class="meal-pick-btn num ${mult === x ? 'active' : ''}" data-action="set-pick-mult" data-mult="${x}">${x}인분</button>`).join('')}
+        </div>
+        <button class="pill-btn primary" style="width:100%;height:46px;font-size:15px;margin-top:14px;" data-action="confirm-pick-food">${meal}에 추가</button>
+      `);
+    }
+
+    function openComboPickModal(comboId) {
+      const cb = state.diet.combos.find(x => x.id === comboId);
+      if (!cb) return;
+      ui.pickComboId = comboId;
+      const meal = ui.pickFoodMeal || getSmartMealType();
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">${esc(cb.name)}</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div style="padding:12px;border-radius:14px;background:var(--surface-2);margin-bottom:12px;">
+          ${(cb.items || []).map(it => `<div style="font-size:13px;font-weight:600;padding:3px 0;">· ${esc(it.name)} <span class="num" style="color:var(--text-sub);">${it.cal}kcal</span></div>`).join('')}
+        </div>
+        <label class="label">끼니 선택</label>
+        <div class="meal-pick-grid">
+          ${['아침', '점심', '저녁', '간식'].map(m => `<button class="meal-pick-btn ${meal === m ? 'active' : ''}" data-action="set-combo-meal" data-meal="${m}">${m}</button>`).join('')}
+        </div>
+        <button class="pill-btn primary" style="width:100%;height:46px;font-size:15px;margin-top:12px;" data-action="confirm-combo-log">${meal}에 일괄 추가</button>
+      `);
+    }
+
+    function openComboBuilderModal() {
+      const q = ui.comboFoodSearch.trim().toLowerCase();
+      const matches = FOOD_DB.filter(f => !q || f.name.toLowerCase().includes(q)).slice(0, 25);
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">원터치 식단 만들기</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field">
+          <label class="label">세트 이름</label>
+          <input class="input" id="comboNameInp" placeholder="예: 점심 닭가슴살 세트" value="${esc(ui.comboDraftName)}" data-input="combo-name" />
+        </div>
+        ${ui.comboDraftItems.length ? `
+          <div style="padding:10px 12px;border-radius:14px;background:var(--surface-2);margin-bottom:12px;">
+            ${ui.comboDraftItems.map((it, idx) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px;">
+                <span>${esc(it.name)}</span>
+                <button class="pill-btn sm danger" style="height:26px;padding:0 8px;" data-action="combo-rm-item" data-idx="${idx}">삭제</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        <div class="field">
+          <label class="label">음식 추가</label>
+          <input class="input" id="comboFoodSearchInp" placeholder="음식 검색" value="${esc(ui.comboFoodSearch)}" data-input="combo-food-search" />
+        </div>
+        <div style="max-height:200px;overflow-y:auto;margin-bottom:12px;">
+          ${matches.map(f => `
+            <div class="feed-row" style="padding:9px 11px;" data-action="combo-add-item" data-fid="${f.id}">
+              <div style="min-width:0;flex:1;">
+                <div class="feed-title" style="font-size:13.5px;">${esc(f.name)}</div>
+                <div class="feed-meta num">${f.cal}kcal · 단 ${f.protein}g</div>
+              </div>
+              <span class="badge badge-blue">추가</span>
+            </div>
+          `).join('')}
+        </div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-combo">세트 저장</button>
+      `);
+    }
+
+    function openRoutineBuilderModal() {
+      const q = ui.routineExSearch.trim().toLowerCase();
+      const matches = EXERCISE_DB.filter(e => !q || e.name.toLowerCase().includes(q) || e.part.includes(q)).slice(0, 25);
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">운동 루틴 만들기</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field">
+          <label class="label">루틴 이름</label>
+          <input class="input" id="routineNameInp" placeholder="예: 가슴 · 삼두" value="${esc(ui.routineDraftName)}" data-input="routine-name" />
+        </div>
+        ${ui.routineDraftExercises.length ? `
+          <div style="padding:10px 12px;border-radius:14px;background:var(--surface-2);margin-bottom:12px;">
+            ${ui.routineDraftExercises.map((ex, idx) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px;">
+                <span>${esc(ex.name)}</span>
+                <button class="pill-btn sm danger" style="height:26px;padding:0 8px;" data-action="routine-rm-ex" data-idx="${idx}">삭제</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        <div class="field">
+          <label class="label">종목 추가</label>
+          <input class="input" id="routineExSearchInp" placeholder="종목 검색" value="${esc(ui.routineExSearch)}" data-input="routine-ex-search" />
+        </div>
+        <div style="max-height:200px;overflow-y:auto;margin-bottom:12px;">
+          ${matches.map(e => `
+            <div class="feed-row" style="padding:9px 11px;" data-action="routine-add-ex" data-eid="${e.id}">
+              <div><div class="feed-title" style="font-size:13.5px;">${esc(e.name)}</div><div class="feed-meta">${esc(e.part)}</div></div>
+              <span class="badge badge-blue">추가</span>
+            </div>
+          `).join('')}
+        </div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-routine">루틴 저장</button>
+      `);
+    }
+
+    function openFixedModal() {
+      const ym = state.budget.currentMonth || CUR_YM;
+      const list = state.budget.fixedTemplates || [];
+      const totalFix = list.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">고정지출 일괄등록</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        ${list.length ? `
+          <div style="margin-bottom:14px;">
+            ${list.map(f => `
+              <div class="feed-row" style="cursor:default;">
+                <div>
+                  <div class="feed-title">${esc(f.title)}</div>
+                  <div class="feed-meta num">매월 ${f.day}일 · ${esc(f.category)}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="feed-right num" style="color:var(--red);">-${won(f.amount)}</span>
+                  <button class="pill-btn sm danger" style="height:28px;padding:0 8px;" data-action="del-fixed-tpl" data-id="${f.id}">삭제</button>
+                </div>
+              </div>
+            `).join('')}
+            <button class="pill-btn primary" style="width:100%;height:46px;margin-top:10px;" data-action="apply-fixed-bulk">
+              ${ym} 일괄 등록 (${won(totalFix)})
+            </button>
+          </div>
+        ` : `<p class="empty-msg" style="padding:10px 0 14px;">등록된 고정지출 항목 없음</p>`}
+
+        <div style="border-top:1px solid var(--border);padding-top:14px;">
+          <div class="label" style="margin-bottom:8px;">고정지출 항목 추가</div>
+          <div class="field"><input class="input" id="mFixTitle" placeholder="항목명 (예: 월세, 통신비, 헬스장)" /></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:7px;margin-bottom:10px;">
+            <input type="number" class="input num" id="mFixAmt" placeholder="금액" />
+            <select class="select" id="mFixCat">
+              ${['고정비·구독', '상환', '운동·건강', '교통·데이트', '생활·기타'].map(c => `<option value="${c}">${c}</option>`).join('')}
+            </select>
+            <input type="number" min="1" max="31" class="input num" id="mFixDay" value="5" placeholder="일" />
+          </div>
+          <button class="pill-btn soft" style="width:100%;height:42px;" data-action="add-fixed-tpl">항목 추가</button>
+        </div>
+      `);
+    }
+
+    function openQuickAddModal() {
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">새 기록</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="stat-card" style="margin:0;" data-action="open-tx-modal">
+            <span class="stat-icon" style="background:var(--green-soft);color:var(--green);margin-bottom:10px;">${ic('wallet', 'ic-lg')}</span>
+            <div style="font-weight:800;">지출 · 수입</div>
+          </button>
+          <button class="stat-card" style="margin:0;" data-action="start-live-workout">
+            <span class="stat-icon" style="background:var(--purple-soft);color:var(--purple);margin-bottom:10px;">${ic('dumbbell', 'ic-lg')}</span>
+            <div style="font-weight:800;">운동 시작</div>
+          </button>
+          <button class="stat-card" style="margin:0;" data-action="open-meal-modal">
+            <span class="stat-icon" style="background:var(--amber-soft);color:var(--amber);margin-bottom:10px;">${ic('utensils', 'ic-lg')}</span>
+            <div style="font-weight:800;">식단 입력</div>
+          </button>
+          <button class="stat-card" style="margin:0;" data-action="open-body-modal">
+            <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);margin-bottom:10px;">${ic('scale', 'ic-lg')}</span>
+            <div style="font-weight:800;">체중 기록</div>
+          </button>
+        </div>
+      `);
+    }
+
+    function openBackupModal() {
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">백업 · 불러오기</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="pill-btn primary" style="height:46px;" data-action="export-json">${ic('download', 'ic-sm')} JSON 백업 저장</button>
+          <button class="pill-btn" style="height:46px;" data-action="trigger-json-import">${ic('upload', 'ic-sm')} JSON 불러오기</button>
+        </div>
+      `);
+    }
+
+    function openTxModal(id, presetDate = '') {
+      const tx = id ? state.budget.transactions.find(x => x.id === id) : null;
+      const cats = ['식비·카페', '고정비·구독', '상환', '교통·데이트', '운동·건강', '생활·기타', '급여·수입'];
+      const dVal = tx ? tx.date : (presetDate || state.schedule.selectedDate);
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">${tx ? '내역 수정' : '내역 기록'}</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field">
+            <label class="label">구분</label>
+            <select class="select" id="mTxType">
+              <option value="expense" ${(!tx || tx.type === 'expense') ? 'selected' : ''}>지출</option>
+              <option value="income" ${(tx && tx.type === 'income') ? 'selected' : ''}>수입</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">날짜</label>
+            <input type="date" class="input num" id="mTxDate" value="${dVal}" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field">
+            <label class="label">카테고리</label>
+            <select class="select" id="mTxCat">
+              ${cats.map(c => `<option value="${c}" ${(tx && tx.category === c) ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">금액 (원)</label>
+            <input type="number" class="input num" id="mTxAmt" value="${tx ? tx.amount : ''}" />
+          </div>
+        </div>
+        <div class="field"><label class="label">내용</label><input class="input" id="mTxTitle" value="${esc(tx ? tx.title : '')}" /></div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          ${tx ? `<button class="pill-btn danger" style="flex:1;height:46px;" data-action="del-tx" data-id="${tx.id}">삭제</button>` : ''}
+          <button class="pill-btn primary" style="flex:2;height:46px;" data-action="save-tx" data-id="${id || ''}">저장</button>
+        </div>
+      `);
+    }
+
+    function openAssetGoalModal() {
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">자산 목표</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><label class="label">목표 금액 (원)</label><input type="number" class="input num" id="mAssetGoal" value="${state.budget.assetGoal || 20000000}" /></div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-asset-goal">저장</button>
+      `);
+    }
+
+    function openAccModal(id) {
+      const acc = id ? state.budget.accounts.find(x => x.id === id) : null;
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">${acc ? '계좌 수정' : '계좌 추가'}</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><label class="label">계좌명</label><input class="input" id="mAccName" value="${esc(acc ? acc.name : '')}" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field">
+            <label class="label">유형</label>
+            <select class="select" id="mAccType">
+              ${['입출금', '파킹', '적금', '예금', '기타'].map(t => `<option value="${t}" ${(acc && acc.type === t) ? 'selected' : ''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label class="label">잔액 (원)</label><input type="number" class="input num" id="mAccBal" value="${acc ? acc.balance : 0}" /></div>
+        </div>
+        <div class="field"><label class="label">메모</label><input class="input" id="mAccMemo" value="${esc(acc ? (acc.memo || '') : '')}" /></div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          ${acc ? `<button class="pill-btn danger" style="flex:1;height:46px;" data-action="del-acc" data-id="${acc.id}">삭제</button>` : ''}
+          <button class="pill-btn primary" style="flex:2;height:46px;" data-action="save-acc" data-id="${id || ''}">저장</button>
+        </div>
+      `);
+    }
+
+    function openEventModal() {
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">${state.schedule.selectedDate} 일정</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><label class="label">제목</label><input class="input" id="mEvTitle" /></div>
+        <div class="field"><label class="label">시간</label><input class="input" id="mEvTime" placeholder="예: 09:00" /></div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-event">저장</button>
+      `);
+    }
+
+    function openMealModal() {
+      const defMeal = state.diet.selectedMealTypeForPreset || getSmartMealType();
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">식단 직접 입력</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field">
+          <label class="label">끼니</label>
+          <select class="select" id="mMealType">
+            ${['아침', '점심', '저녁', '간식'].map(m => `<option value="${m}" ${defMeal === m ? 'selected' : ''}>${m}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label class="label">음식명</label><input class="input" id="mMealName" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="label">칼로리 (kcal)</label><input type="number" step="0.1" class="input num" id="mMealCal" /></div>
+          <div class="field"><label class="label">탄수화물 (g)</label><input type="number" step="0.1" class="input num" id="mMealCarb" /></div>
+          <div class="field"><label class="label">단백질 (g)</label><input type="number" step="0.1" class="input num" id="mMealPro" /></div>
+          <div class="field"><label class="label">지방 (g)</label><input type="number" step="0.1" class="input num" id="mMealFat" /></div>
+        </div>
+        <div class="field"><label class="label">당 (g)</label><input type="number" step="0.1" class="input num" id="mMealSugar" placeholder="0" /></div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-meal">저장</button>
+      `);
+    }
+
+    function openPresetModal() {
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">자주 먹는 음식</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><label class="label">음식명</label><input class="input" id="mPreName" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="label">칼로리 (kcal)</label><input type="number" step="0.1" class="input num" id="mPreCal" /></div>
+          <div class="field"><label class="label">탄수화물 (g)</label><input type="number" step="0.1" class="input num" id="mPreCarb" /></div>
+          <div class="field"><label class="label">단백질 (g)</label><input type="number" step="0.1" class="input num" id="mPrePro" /></div>
+          <div class="field"><label class="label">지방 (g)</label><input type="number" step="0.1" class="input num" id="mPreFat" /></div>
+        </div>
+        <div class="field"><label class="label">당 (g)</label><input type="number" step="0.1" class="input num" id="mPreSugar" placeholder="0" /></div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-preset">등록</button>
+      `);
+    }
+
+    function openRecipeModal() {
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">레시피</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><label class="label">요리명</label><input class="input" id="mRecTitle" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="label">칼로리</label><input type="number" class="input num" id="mRecCal" value="0" /></div>
+          <div class="field"><label class="label">탄수화물 (g)</label><input type="number" step="0.1" class="input num" id="mRecCarb" value="0" /></div>
+          <div class="field"><label class="label">단백질 (g)</label><input type="number" step="0.1" class="input num" id="mRecPro" value="0" /></div>
+          <div class="field"><label class="label">지방 (g)</label><input type="number" step="0.1" class="input num" id="mRecFat" value="0" /></div>
+        </div>
+        <div class="field"><label class="label">당 (g)</label><input type="number" step="0.1" class="input num" id="mRecSugar" value="0" /></div>
+        <div class="field"><label class="label">재료</label><input class="input" id="mRecIng" /></div>
+        <div class="field"><label class="label">순서</label><textarea class="textarea" rows="3" id="mRecSteps"></textarea></div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-recipe">저장</button>
+      `);
+    }
+
+    function openDietGoalsModal() {
+      const g = state.diet.goals;
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">식단 목표</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="label">칼로리 (kcal)</label><input type="number" class="input num" id="mGoalCal" value="${g.cal}" /></div>
+          <div class="field"><label class="label">탄수화물 (g)</label><input type="number" class="input num" id="mGoalCarb" value="${g.carbs}" /></div>
+          <div class="field"><label class="label">단백질 (g)</label><input type="number" class="input num" id="mGoalPro" value="${g.protein}" /></div>
+          <div class="field"><label class="label">지방 (g)</label><input type="number" class="input num" id="mGoalFat" value="${g.fat}" /></div>
+        </div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-diet-goals">저장</button>
+      `);
+    }
+
+    function openBodyModal() {
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">체중 기록</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="label">날짜</label><input type="date" class="input num" id="mBodyDate" value="${state.diet.selectedDate}" /></div>
+          <div class="field"><label class="label">체중 (kg)</label><input type="number" step="0.1" class="input num" id="mBodyWeight" /></div>
+          <div class="field"><label class="label">골격근 (kg)</label><input type="number" step="0.1" class="input num" id="mBodyMuscle" /></div>
+          <div class="field"><label class="label">체지방 (%)</label><input type="number" step="0.1" class="input num" id="mBodyFat" /></div>
+        </div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-body">저장</button>
+      `);
+    }
+
+    function openDatePickerModal(target) {
+      const cur = target === 'diet' ? state.diet.selectedDate : state.workout.selectedDate;
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">날짜 선택</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><input type="date" class="input num" id="mPickDate" value="${cur}" /></div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="apply-picked-date" data-target="${target}">적용</button>
+      `);
+    }
+
+    // 12. LIVE TIMER
+    setInterval(() => {
+      if (!ui.liveSession) return;
+      if (!ui.liveSession.paused) {
+        ui.liveSession.elapsedSec += 1;
+        const clockEl = document.getElementById('liveClockVal');
+        if (clockEl) clockEl.textContent = formatDurationMMSS(ui.liveSession.elapsedSec);
+      }
+      if (ui.liveSession.restSec > 0) {
+        ui.liveSession.restSec -= 1;
+        if (ui.liveSession.restSec === 0) {
+          showToast('휴식 종료');
+          render();
+        } else {
+          const restBtn = document.querySelector('[data-action="clear-rest"]');
+          if (restBtn) restBtn.innerHTML = `${ic('clock', 'ic-sm')} ${ui.liveSession.restSec}s`;
+        }
+      }
+    }, 1000);
+
+    // 13. CLICK DELEGATION
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+
+      if (action === 'open-drawer') return openDrawer();
+      if (action === 'close-drawer') return closeDrawer();
+      if (action === 'close-modal') return closeModal();
+      if (action === 'close-modal-bg') { if (e.target.id === 'modalBackdrop') closeModal(); return; }
+
+      if (action === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); return; }
+      if (action === 'nav-tab') { state.activeTab = target.dataset.tab; closeDrawer(); saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (action === 'sub-tab') { state.subTabs[target.dataset.main] = target.dataset.sub; saveState(); render(); return; }
+      if (action === 'flow-tab') { ui.flowTab = target.dataset.mode; render(); return; }
+      if (action === 'open-quick-add') return openQuickAddModal();
+      if (action === 'open-backup-modal') return openBackupModal();
+
+      // Budget
+      if (action === 'budget-month') { state.budget.currentMonth = shiftMonth(state.budget.currentMonth, Number(target.dataset.delta)); saveState(); render(); return; }
+      if (action === 'select-budget-cal') { state.budget.selectedCalDate = target.dataset.date; saveState(); render(); return; }
+      if (action === 'open-fixed-modal') return openFixedModal();
+      if (action === 'add-fixed-tpl') {
+        const title = document.getElementById('mFixTitle').value.trim();
+        const amount = Math.max(0, Number(document.getElementById('mFixAmt').value) || 0);
+        const category = document.getElementById('mFixCat').value;
+        const day = Math.min(31, Math.max(1, Number(document.getElementById('mFixDay').value) || 1));
+        if (!title || amount <= 0) return showToast('항목명과 금액 입력');
+        state.budget.fixedTemplates.push({ id: 'fx_' + Date.now(), title, amount, category, day });
+        saveState('추가됨');
+        return openFixedModal();
+      }
+      if (action === 'del-fixed-tpl') {
+        state.budget.fixedTemplates = state.budget.fixedTemplates.filter(x => x.id !== target.dataset.id);
+        saveState('삭제됨');
+        return openFixedModal();
+      }
+      if (action === 'apply-fixed-bulk') {
+        const ym = state.budget.currentMonth || CUR_YM;
+        const [y, m] = ym.split('-').map(Number);
+        const maxDay = new Date(y, m, 0).getDate();
+        let added = 0;
+        (state.budget.fixedTemplates || []).forEach(f => {
+          const dup = state.budget.transactions.some(t => t.fixedId === f.id && (t.date || '').startsWith(ym));
+          if (dup) return;
+          const dStr = `${ym}-${String(Math.min(f.day || 1, maxDay)).padStart(2, '0')}`;
+          state.budget.transactions.push({
+            id: 'tx_' + Date.now() + '_' + added,
+            fixedId: f.id,
+            type: 'expense',
+            costType: '고정',
+            date: dStr,
+            category: f.category,
+            amount: f.amount,
+            title: f.title
+          });
+          added++;
+        });
+        saveState(added ? `${added}건 등록됨` : '이미 등록됨');
+        closeModal(); render(); return;
+      }
+
+      if (action === 'open-asset-goal') return openAssetGoalModal();
+      if (action === 'save-asset-goal') {
+        state.budget.assetGoal = Math.max(100000, Number(document.getElementById('mAssetGoal').value) || 20000000);
+        saveState('저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'open-tx-modal') return openTxModal(target.dataset.id || '', target.dataset.date || '');
+      if (action === 'save-tx') {
+        const type = document.getElementById('mTxType').value;
+        const date = document.getElementById('mTxDate').value;
+        const category = document.getElementById('mTxCat').value;
+        const amount = Math.max(0, Number(document.getElementById('mTxAmt').value) || 0);
+        const title = document.getElementById('mTxTitle').value.trim();
+        if (!title || amount <= 0) return showToast('내용과 금액 입력');
+        const id = target.dataset.id;
+        if (id) {
+          const idx = state.budget.transactions.findIndex(x => x.id === id);
+          if (idx > -1) state.budget.transactions[idx] = { ...state.budget.transactions[idx], type, date, category, amount, title };
+        } else {
+          state.budget.transactions.push({ id: 'tx_' + Date.now(), type, costType: category === '고정비·구독' ? '고정' : '변동', date, category, amount, title });
+        }
+        state.budget.currentMonth = date.slice(0, 7);
+        state.budget.selectedCalDate = date;
+        saveState('저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-tx') {
+        state.budget.transactions = state.budget.transactions.filter(x => x.id !== target.dataset.id);
+        saveState('삭제됨'); closeModal(); render(); return;
+      }
+      if (action === 'open-acc-modal') return openAccModal(target.dataset.id || '');
+      if (action === 'save-acc') {
+        const name = document.getElementById('mAccName').value.trim();
+        const type = document.getElementById('mAccType').value;
+        const balance = Number(document.getElementById('mAccBal').value) || 0;
+        const memo = document.getElementById('mAccMemo').value.trim();
+        if (!name) return showToast('계좌명 입력');
+        const id = target.dataset.id;
+        if (id) {
+          const idx = state.budget.accounts.findIndex(x => x.id === id);
+          if (idx > -1) state.budget.accounts[idx] = { ...state.budget.accounts[idx], name, type, balance, memo };
+        } else {
+          state.budget.accounts.push({ id: 'acc_' + Date.now(), name, type, balance, memo });
+        }
+        saveState('저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-acc') {
+        state.budget.accounts = state.budget.accounts.filter(x => x.id !== target.dataset.id);
+        saveState('삭제됨'); closeModal(); render(); return;
+      }
+
+      // Schedule
+      if (action === 'cal-month') { state.schedule.calendarMonth = shiftMonth(state.schedule.calendarMonth, Number(target.dataset.delta)); saveState(); render(); return; }
+      if (action === 'select-cal-date') { state.schedule.selectedDate = target.dataset.date; saveState(); render(); return; }
+      if (action === 'open-event-modal') return openEventModal();
+      if (action === 'save-event') {
+        const title = document.getElementById('mEvTitle').value.trim();
+        const time = document.getElementById('mEvTime').value.trim();
+        if (!title) return showToast('제목 입력');
+        state.schedule.events.push({ id: 'ev_' + Date.now(), date: state.schedule.selectedDate, title, time });
+        saveState('저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-event') { e.stopPropagation(); state.schedule.events = state.schedule.events.filter(x => x.id !== target.dataset.id); saveState('삭제됨'); render(); return; }
+      if (action === 'add-todo') {
+        const inp = document.getElementById('todoInput');
+        const text = inp ? inp.value.trim() : '';
+        if (!text) return;
+        state.schedule.todos.push({ id: 'td_' + Date.now(), date: state.schedule.selectedDate, text, done: false });
+        saveState(); render(); return;
+      }
+      if (action === 'toggle-todo') {
+        const td = state.schedule.todos.find(x => x.id === target.dataset.id);
+        if (td) { td.done = !td.done; saveState(); render(); }
+        return;
+      }
+      if (action === 'del-todo') { e.stopPropagation(); state.schedule.todos = state.schedule.todos.filter(x => x.id !== target.dataset.id); saveState(); render(); return; }
+
+      // Diet
+      if (action === 'open-diet-date') return openDatePickerModal('diet');
+      if (action === 'open-workout-date') return openDatePickerModal('workout');
+      if (action === 'apply-picked-date') {
+        const val = document.getElementById('mPickDate').value;
+        if (val) {
+          if (target.dataset.target === 'diet') state.diet.selectedDate = val;
+          else state.workout.selectedDate = val;
+          saveState();
+        }
+        closeModal(); render(); return;
+      }
+      if (action === 'open-diet-goals') return openDietGoalsModal();
+      if (action === 'save-diet-goals') {
+        state.diet.goals = {
+          cal: Number(document.getElementById('mGoalCal').value) || 2000,
+          carbs: Number(document.getElementById('mGoalCarb').value) || 250,
+          protein: Number(document.getElementById('mGoalPro').value) || 120,
+          fat: Number(document.getElementById('mGoalFat').value) || 60
+        };
+        saveState('저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'open-meal-modal') return openMealModal();
+      if (action === 'save-meal') {
+        const mealType = document.getElementById('mMealType').value;
+        const name = document.getElementById('mMealName').value.trim();
+        const cal = Number(document.getElementById('mMealCal').value) || 0;
+        const carbs = Number(document.getElementById('mMealCarb').value) || 0;
+        const protein = Number(document.getElementById('mMealPro').value) || 0;
+        const fat = Number(document.getElementById('mMealFat').value) || 0;
+        const sugar = Number(document.getElementById('mMealSugar').value) || 0;
+        if (!name) return showToast('음식명 입력');
+        const dStr = state.diet.selectedDate;
+        if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
+        state.diet.logs[dStr].push({ id: 'ml_' + Date.now(), mealType, name, cal, carbs, protein, fat, sugar });
+        state.diet.selectedMealTypeForPreset = mealType;
+        saveState('추가됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-meal') {
+        const dStr = state.diet.selectedDate;
+        state.diet.logs[dStr] = (state.diet.logs[dStr] || []).filter(x => x.id !== target.dataset.id);
+        saveState('삭제됨'); render(); return;
+      }
+      if (action === 'food-cat') { ui.foodCat = target.dataset.cat; render(); return; }
+
+      if (action === 'pick-db-food') {
+        e.stopPropagation();
+        const f = FOOD_DB.find(x => x.id === target.dataset.fid);
+        if (!f) return;
+        ui.pickFoodItem = { name: f.name, cal: f.cal, carbs: f.carbs, protein: f.protein, fat: f.fat, sugar: f.sugar || 0 };
+        ui.pickFoodMeal = state.diet.selectedMealTypeForPreset || getSmartMealType();
+        ui.pickFoodMult = 1;
+        return openFoodPickModal();
+      }
+      if (action === 'pick-preset-food') {
+        const p = state.diet.presets.find(x => x.id === target.dataset.pid);
+        if (!p) return;
+        ui.pickFoodItem = { name: p.name, cal: p.cal, carbs: p.carbs, protein: p.protein, fat: p.fat, sugar: p.sugar || 0 };
+        ui.pickFoodMeal = state.diet.selectedMealTypeForPreset || getSmartMealType();
+        ui.pickFoodMult = 1;
+        return openFoodPickModal();
+      }
+      if (action === 'pick-recipe-food') {
+        const r = state.diet.recipes.find(x => x.id === target.dataset.id);
+        if (!r) return;
+        ui.pickFoodItem = { name: r.title, cal: r.cal, carbs: r.carbs, protein: r.protein, fat: r.fat, sugar: r.sugar || 0 };
+        ui.pickFoodMeal = state.diet.selectedMealTypeForPreset || getSmartMealType();
+        ui.pickFoodMult = 1;
+        return openFoodPickModal();
+      }
+      if (action === 'set-pick-meal') { ui.pickFoodMeal = target.dataset.meal; return openFoodPickModal(); }
+      if (action === 'set-pick-mult') { ui.pickFoodMult = Number(target.dataset.mult) || 1; return openFoodPickModal(); }
+      if (action === 'confirm-pick-food') {
+        const f = ui.pickFoodItem;
+        if (!f) return;
+        const mult = ui.pickFoodMult || 1;
+        const mealType = ui.pickFoodMeal || getSmartMealType();
+        const dStr = state.diet.selectedDate;
+        if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
+        state.diet.logs[dStr].push({
+          id: 'ml_' + Date.now(),
+          mealType,
+          name: mult === 1 ? f.name : `${f.name} (${mult}인분)`,
+          cal: Math.round(f.cal * mult),
+          carbs: Math.round(f.carbs * mult * 10) / 10,
+          protein: Math.round(f.protein * mult * 10) / 10,
+          fat: Math.round(f.fat * mult * 10) / 10,
+          sugar: Math.round((Number(f.sugar) || 0) * mult * 10) / 10
+        });
+        state.diet.selectedMealTypeForPreset = mealType;
+        ui.pickFoodItem = null;
+        saveState(`${mealType} 추가됨`); closeModal(); render(); return;
+      }
+
+      // One-Touch Meal Combos
+      if (action === 'open-combo-modal') {
+        ui.comboDraftName = ''; ui.comboDraftItems = []; ui.comboFoodSearch = '';
+        return openComboBuilderModal();
+      }
+      if (action === 'combo-add-item') {
+        const f = FOOD_DB.find(x => x.id === target.dataset.fid);
+        if (f) { ui.comboDraftItems.push({ name: f.name, cal: f.cal, carbs: f.carbs, protein: f.protein, fat: f.fat, sugar: f.sugar || 0 }); }
+        return openComboBuilderModal();
+      }
+      if (action === 'combo-rm-item') {
+        ui.comboDraftItems.splice(Number(target.dataset.idx), 1);
+        return openComboBuilderModal();
+      }
+      if (action === 'save-combo') {
+        const name = ui.comboDraftName.trim();
+        if (!name || !ui.comboDraftItems.length) return showToast('이름과 음식을 추가하세요');
+        state.diet.combos.push({ id: 'cb_' + Date.now(), name, items: structuredClone(ui.comboDraftItems) });
+        saveState('세트 저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'pick-combo') {
+        ui.pickFoodMeal = state.diet.selectedMealTypeForPreset || getSmartMealType();
+        return openComboPickModal(target.dataset.id);
+      }
+      if (action === 'set-combo-meal') { ui.pickFoodMeal = target.dataset.meal; return openComboPickModal(ui.pickComboId); }
+      if (action === 'confirm-combo-log') {
+        const cb = state.diet.combos.find(x => x.id === ui.pickComboId);
+        if (!cb) return;
+        const mealType = ui.pickFoodMeal || getSmartMealType();
+        const dStr = state.diet.selectedDate;
+        if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
+        (cb.items || []).forEach((it, idx) => {
+          state.diet.logs[dStr].push({ id: 'ml_' + Date.now() + '_' + idx, mealType, ...it });
+        });
+        state.diet.selectedMealTypeForPreset = mealType;
+        saveState(`${mealType} 일괄 추가됨`); closeModal(); render(); return;
+      }
+      if (action === 'del-combo') {
+        e.stopPropagation();
+        state.diet.combos = state.diet.combos.filter(x => x.id !== target.dataset.id);
+        saveState('삭제됨'); render(); return;
+      }
+
+      if (action === 'fav-db-food') {
+        e.stopPropagation();
+        const f = FOOD_DB.find(x => x.id === target.dataset.fid);
+        if (!f) return;
+        const idx = state.diet.presets.findIndex(p => p.name === f.name);
+        if (idx > -1) { state.diet.presets.splice(idx, 1); saveState('해제됨'); }
+        else { state.diet.presets.push({ id: 'pr_' + Date.now(), name: f.name, cal: f.cal, carbs: f.carbs, protein: f.protein, fat: f.fat, sugar: f.sugar || 0 }); saveState('등록됨'); }
+        render(); return;
+      }
+      if (action === 'open-preset-modal') return openPresetModal();
+      if (action === 'save-preset') {
+        const name = document.getElementById('mPreName').value.trim();
+        if (!name) return showToast('음식명 입력');
+        state.diet.presets.push({
+          id: 'pr_' + Date.now(), name,
+          cal: Number(document.getElementById('mPreCal').value) || 0,
+          carbs: Number(document.getElementById('mPreCarb').value) || 0,
+          protein: Number(document.getElementById('mPrePro').value) || 0,
+          fat: Number(document.getElementById('mPreFat').value) || 0,
+          sugar: Number(document.getElementById('mPreSugar').value) || 0
+        });
+        saveState('등록됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-preset') { e.stopPropagation(); state.diet.presets = state.diet.presets.filter(x => x.id !== target.dataset.pid); saveState('삭제됨'); render(); return; }
+      if (action === 'open-recipe-modal') return openRecipeModal();
+      if (action === 'save-recipe') {
+        const title = document.getElementById('mRecTitle').value.trim();
+        if (!title) return showToast('요리명 입력');
+        state.diet.recipes.unshift({
+          id: 'rc_' + Date.now(), title,
+          cal: Number(document.getElementById('mRecCal').value) || 0,
+          carbs: Number(document.getElementById('mRecCarb').value) || 0,
+          protein: Number(document.getElementById('mRecPro').value) || 0,
+          fat: Number(document.getElementById('mRecFat').value) || 0,
+          sugar: Number(document.getElementById('mRecSugar').value) || 0,
+          ingredients: document.getElementById('mRecIng').value.trim(),
+          steps: document.getElementById('mRecSteps').value.trim()
+        });
+        saveState('저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-recipe') { state.diet.recipes = state.diet.recipes.filter(x => x.id !== target.dataset.id); saveState('삭제됨'); render(); return; }
+      if (action === 'open-body-modal') return openBodyModal();
+      if (action === 'save-body') {
+        const date = document.getElementById('mBodyDate').value;
+        const weight = Number(document.getElementById('mBodyWeight').value) || 0;
+        if (!date || weight <= 0) return showToast('날짜와 체중 입력');
+        state.diet.bodyLogs.push({
+          id: 'bd_' + Date.now(), date, weight,
+          muscle: Number(document.getElementById('mBodyMuscle').value) || 0,
+          fat: Number(document.getElementById('mBodyFat').value) || 0
+        });
+        saveState('저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-body') { state.diet.bodyLogs = state.diet.bodyLogs.filter(x => x.id !== target.dataset.id); saveState('삭제됨'); render(); return; }
+
+      // Workout & Routines
+      if (action === 'open-routine-modal') {
+        ui.routineDraftName = ''; ui.routineDraftExercises = []; ui.routineExSearch = '';
+        return openRoutineBuilderModal();
+      }
+      if (action === 'routine-add-ex') {
+        const ex = EXERCISE_DB.find(x => x.id === target.dataset.eid);
+        if (ex) ui.routineDraftExercises.push({ name: ex.name, part: ex.part, defW: ex.defW, defR: ex.defR });
+        return openRoutineBuilderModal();
+      }
+      if (action === 'routine-rm-ex') {
+        ui.routineDraftExercises.splice(Number(target.dataset.idx), 1);
+        return openRoutineBuilderModal();
+      }
+      if (action === 'save-routine') {
+        const name = ui.routineDraftName.trim();
+        if (!name || !ui.routineDraftExercises.length) return showToast('이름과 종목을 추가하세요');
+        state.workout.routines.push({ id: 'rt_' + Date.now(), name, exercises: structuredClone(ui.routineDraftExercises) });
+        saveState('루틴 저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-routine') {
+        e.stopPropagation();
+        state.workout.routines = state.workout.routines.filter(x => x.id !== target.dataset.id);
+        saveState('삭제됨'); render(); return;
+      }
+      if (action === 'start-from-routine') {
+        const rt = state.workout.routines.find(x => x.id === target.dataset.id);
+        if (!rt) return;
+        ui.editingWorkoutId = null;
+        ui.liveSession = {
+          elapsedSec: 0, paused: false, restSec: 0,
+          exercises: (rt.exercises || []).map(ex => {
+            const prev = getPreviousSetsForExercise(ex.name);
+            const sets = prev ? prev.sets.map(s => ({ w: s.w, r: s.r, done: false })) : [{ w: ex.defW || 20, r: ex.defR || 10, done: false }];
+            return { name: ex.name, part: ex.part, restTarget: 90, note: '', sets };
+          })
+        };
+        render(); return;
+      }
+      if (action === 'save-live-as-routine' && ui.liveSession) {
+        if (!ui.liveSession.exercises.length) return showToast('종목이 없습니다');
+        const name = prompt('루틴 이름:');
+        if (name && name.trim()) {
+          state.workout.routines.push({
+            id: 'rt_' + Date.now(),
+            name: name.trim(),
+            exercises: ui.liveSession.exercises.map(ex => ({
+              name: ex.name, part: ex.part,
+              defW: ex.sets[0] ? ex.sets[0].w : 20,
+              defR: ex.sets[0] ? ex.sets[0].r : 10
+            }))
+          });
+          saveState('루틴 저장됨');
+        }
+        return;
+      }
+
+      if (action === 'start-live-workout') {
+        closeModal();
+        state.activeTab = 'workout';
+        state.subTabs.workout = 'log';
+        ui.editingWorkoutId = null;
+        const firstPrev = getPreviousSetsForExercise('벤치 프레스 (바벨)');
+        const firstSets = firstPrev ? firstPrev.sets.map(s => ({ w: s.w, r: s.r, done: false })) : [{ w: 60, r: 10, done: false }];
+        ui.liveSession = {
+          elapsedSec: 0, paused: false, restSec: 0,
+          exercises: [{ name: '벤치 프레스 (바벨)', part: '가슴', restTarget: 90, note: '', sets: firstSets }]
+        };
+        render(); return;
+      }
+      if (action === 'edit-workout-sess') {
+        const dStr = state.workout.selectedDate;
+        const sess = (state.workout.logs[dStr] || []).find(x => x.id === target.dataset.id);
+        if (!sess) return;
+        ui.editingWorkoutId = sess.id;
+        ui.liveSession = { elapsedSec: (sess.durationMin || 30) * 60, paused: true, restSec: 0, exercises: structuredClone(sess.exercises || []) };
+        render(); return;
+      }
+      if (action === 'del-workout-sess') {
+        const dStr = state.workout.selectedDate;
+        state.workout.logs[dStr] = (state.workout.logs[dStr] || []).filter(x => x.id !== target.dataset.id);
+        saveState('삭제됨'); render(); return;
+      }
+      if (action === 'cancel-live') { ui.liveSession = null; ui.editingWorkoutId = null; render(); return; }
+      if (action === 'toggle-live-pause' && ui.liveSession) { ui.liveSession.paused = !ui.liveSession.paused; render(); return; }
+      if (action === 'adj-live-time' && ui.liveSession) { ui.liveSession.elapsedSec = Math.max(0, ui.liveSession.elapsedSec + Number(target.dataset.sec)); render(); return; }
+      if (action === 'clear-rest' && ui.liveSession) { ui.liveSession.restSec = 0; render(); return; }
+      if (action === 'ex-part') { ui.exPart = target.dataset.part; render(); return; }
+      if (action === 'add-ex-to-live' && ui.liveSession) {
+        const ex = EXERCISE_DB.find(x => x.id === target.dataset.eid);
+        if (!ex) return;
+        const prev = getPreviousSetsForExercise(ex.name);
+        const initialSets = prev ? prev.sets.map(s => ({ w: s.w, r: s.r, done: false })) : [{ w: ex.defW, r: ex.defR, done: false }];
+        ui.liveSession.exercises.push({ name: ex.name, part: ex.part, restTarget: 90, note: '', sets: initialSets });
+        showToast(`${ex.name} 추가됨`);
+        render(); return;
+      }
+      if (action === 'remove-live-ex' && ui.liveSession) { ui.liveSession.exercises.splice(Number(target.dataset.ex), 1); render(); return; }
+      if (action === 'cycle-rest-target' && ui.liveSession) {
+        const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
+        const steps = [60, 90, 120, 180];
+        ex.restTarget = steps[(steps.indexOf(ex.restTarget || 90) + 1) % steps.length];
+        render(); return;
+      }
+      if (action === 'edit-ex-note' && ui.liveSession) {
+        const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
+        const val = prompt('메모:', ex.note || '');
+        if (val !== null) { ex.note = val.trim(); render(); }
+        return;
+      }
+      if (action === 'add-live-set' && ui.liveSession) {
+        const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
+        const last = ex.sets[ex.sets.length - 1] || { w: 20, r: 10 };
+        ex.sets.push({ w: last.w, r: last.r, done: false });
+        render(); return;
+      }
+      if (action === 'del-live-set' && ui.liveSession) {
+        const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
+        if (ex.sets.length > 1) { ex.sets.splice(Number(target.dataset.set), 1); render(); }
+        return;
+      }
+      if (action === 'toggle-set-done' && ui.liveSession) {
+        const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
+        const st = ex.sets[Number(target.dataset.set)];
+        st.done = !st.done;
+        if (st.done) ui.liveSession.restSec = ex.restTarget || 90;
+        render(); return;
+      }
+      if (action === 'finish-live-workout' && ui.liveSession) {
+        const dStr = state.workout.selectedDate;
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const durMin = Math.max(1, Math.round(ui.liveSession.elapsedSec / 60));
+        if (!state.workout.logs[dStr]) state.workout.logs[dStr] = [];
+        const sessionObj = { id: ui.editingWorkoutId || ('wo_' + Date.now()), time: timeStr, durationMin: durMin, exercises: ui.liveSession.exercises };
+        if (ui.editingWorkoutId) {
+          const idx = state.workout.logs[dStr].findIndex(x => x.id === ui.editingWorkoutId);
+          if (idx > -1) state.workout.logs[dStr][idx] = sessionObj;
+        } else {
+          state.workout.logs[dStr].unshift(sessionObj);
+        }
+        state.schedule.selectedDate = dStr;
+        state.schedule.calendarMonth = dStr.slice(0, 7);
+        ui.liveSession = null;
+        ui.editingWorkoutId = null;
+        saveState('운동 완료');
+        render(); return;
+      }
+
+      if (action === 'review-month') { state.review.currentMonth = shiftMonth(state.review.currentMonth, Number(target.dataset.delta)); saveState(); render(); return; }
+
+      if (action === 'export-json') {
+        state.meta.lastBackupAt = new Date().toISOString();
+        saveState();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `허태규_성장일지_백업_${TODAY}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('백업 저장됨');
+        return;
+      }
+      if (action === 'trigger-json-import') return document.getElementById('jsonImportInput').click();
+    });
+
+    // 14. INPUT / CHANGE LISTENERS
+    document.addEventListener('input', (e) => {
+      const inp = e.target;
+      if (inp.dataset.input === 'budget-search') {
+        state.budget.searchQuery = inp.value; render();
+        const el = document.querySelector('[data-input="budget-search"]');
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      }
+      if (inp.dataset.input === 'food-search') {
+        ui.foodSearch = inp.value; render();
+        const el = document.getElementById('foodSearchBox');
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      }
+      if (inp.dataset.input === 'recipe-search') {
+        state.diet.recipeSearch = inp.value; render();
+        const el = document.querySelector('[data-input="recipe-search"]');
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      }
+      if (inp.dataset.input === 'ex-search') {
+        ui.exSearch = inp.value; render();
+        const el = document.getElementById('exSearchBox');
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      }
+      if (inp.dataset.input === 'combo-name') { ui.comboDraftName = inp.value; }
+      if (inp.dataset.input === 'combo-food-search') {
+        ui.comboFoodSearch = inp.value; openComboBuilderModal();
+        const el = document.getElementById('comboFoodSearchInp');
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      }
+      if (inp.dataset.input === 'routine-name') { ui.routineDraftName = inp.value; }
+      if (inp.dataset.input === 'routine-ex-search') {
+        ui.routineExSearch = inp.value; openRoutineBuilderModal();
+        const el = document.getElementById('routineExSearchInp');
+        if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      }
+      if (inp.dataset.setField && ui.liveSession) {
+        const exIdx = Number(inp.dataset.ex), sIdx = Number(inp.dataset.set);
+        const ex = ui.liveSession.exercises[exIdx];
+        const st = ex.sets[sIdx];
+        st[inp.dataset.setField] = Number(inp.value) || 0;
+        const volEl = document.getElementById('liveVolVal');
+        if (volEl) volEl.textContent = calcSessionVolume(ui.liveSession).toLocaleString() + ' kg';
+        const prev = getPreviousSetsForExercise(ex.name);
+        const pSet = prev && prev.sets[sIdx] ? prev.sets[sIdx] : null;
+        const upEl = document.getElementById(`up_${exIdx}_${sIdx}`);
+        if (upEl) upEl.innerHTML = isOverload(st, pSet) ? '<span class="up-tag">+UP</span>' : '';
+      }
+      if (inp.dataset.review) {
+        const ym = state.review.currentMonth;
+        if (!state.review.notes[ym]) state.review.notes[ym] = { good: '', nextGoal: '' };
+        state.review.notes[ym][inp.dataset.review] = inp.value;
+        saveState();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.dataset.change === 'budget-cat') { state.budget.filterCategory = e.target.value; render(); }
+    });
+
+    document.getElementById('jsonImportInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          state = mergeState(JSON.parse(ev.target.result));
+          applyTheme();
+          saveState('불러오기 완료');
+          closeModal(); render();
+        } catch (err) {
+          showToast('JSON 오류');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // 15. RENDER
+    function render() {
+      renderNavigation();
+      const main = document.getElementById('appMain');
+      const tab = state.activeTab || 'overview';
+      if (tab === 'overview') main.innerHTML = renderOverview();
+      else if (tab === 'budget') main.innerHTML = renderBudget();
+      else if (tab === 'schedule') main.innerHTML = renderSchedule();
+      else if (tab === 'diet') main.innerHTML = renderDiet();
+      else if (tab === 'workout') main.innerHTML = renderWorkout();
+      else if (tab === 'review') main.innerHTML = renderReview();
+    }
+
+    applyTheme();
+    render();
+  </script>
+</body>
+</html>
