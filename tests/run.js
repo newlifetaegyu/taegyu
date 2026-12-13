@@ -1,0 +1,204 @@
+// 성장일지 자동 테스트
+// 실행: node tests/run.js            (스크린샷까지: node tests/run.js --shots 폴더)
+// 가짜 데이터(tests/fixture.json)를 넣고, 가짜 시계로 날짜를 바꿔 가며 기능을 확인한다.
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const APP = 'file://' + path.resolve(__dirname, '..', 'index.html');
+const FIXTURE = fs.readFileSync(path.join(__dirname, 'fixture.json'), 'utf8');
+const KEY = 'heo_taegyu_growth_journal_v4';
+const LIVE_KEY = 'heo_taegyu_live_session_v1';
+const shotsIdx = process.argv.indexOf('--shots');
+const SHOTS = shotsIdx > -1 ? process.argv[shotsIdx + 1] : null;
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+
+let passed = 0, failed = 0;
+function check(name, ok, detail = '') {
+  if (ok) { passed++; console.log(`  ✓ ${name}`); }
+  else { failed++; console.log(`  ✗ ${name}${detail ? '  → ' + detail : ''}`); }
+}
+
+// time: 시작 시각, seed: 가짜 데이터를 넣을지
+async function openApp(browser, time, { seed = true } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 400, height: 860 } });
+  if (seed) {
+    await ctx.addInitScript(([k, d]) => {
+      if (!localStorage.getItem('__seeded')) { localStorage.setItem(k, d); localStorage.setItem('__seeded', '1'); }
+    }, [KEY, FIXTURE]);
+  }
+  const page = await ctx.newPage();
+  page.errors = [];
+  page.on('pageerror', e => page.errors.push(e.message));
+  page.on('dialog', d => d.dismiss());
+  await page.route(/cdn\.jsdelivr\.net/, r => r.abort()); // 글꼴은 테스트에 필요 없음
+  await page.clock.install({ time: new Date(time) });
+  await page.goto(APP);
+  await page.clock.runFor(800);
+  return page;
+}
+const state = p => p.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
+const mainText = p => p.evaluate(() => document.getElementById('appMain').innerText);
+const click = async (p, sel) => { await p.locator(sel).first().dispatchEvent('click'); await p.clock.runFor(200); };
+const nav = (p, tab) => click(p, `[data-action="nav-tab"][data-tab="${tab}"]`);
+const liveClock = p => p.evaluate(() => document.getElementById('liveClockVal')?.textContent);
+const restText = p => p.evaluate(() => document.querySelector('[data-action="clear-rest"]')?.textContent.trim() || '');
+async function startWorkout(p) {
+  await nav(p, 'workout');
+  await click(p, '[data-action="sub-tab"][data-main="workout"][data-sub="log"]');
+  await click(p, '[data-action="start-live-workout"]');
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const allErrors = [];
+  const done = async p => { allErrors.push(...p.errors); await p.context().close(); };
+
+  console.log('\n[1] 모든 화면 열기');
+  {
+    const p = await openApp(browser, '2026-12-13T20:00:00');
+    const tabs = ['overview', 'budget', 'schedule', 'diet', 'workout', 'review'];
+    for (const t of tabs) {
+      await nav(p, t);
+      const subs = await p.$$eval('[data-action="sub-tab"]', els => els.map(e => [e.dataset.main, e.dataset.sub]));
+      for (const [m, s] of subs) {
+        await click(p, `[data-action="sub-tab"][data-main="${m}"][data-sub="${s}"]`);
+        const opens = await p.$$eval('#appMain [data-action^="open-"]', els => [...new Set(els.map(e => e.dataset.action))]);
+        for (const a of opens) {
+          await click(p, `#appMain [data-action="${a}"]`);
+          await p.evaluate(() => document.querySelector('[data-action="close-modal"]')?.click());
+          await p.clock.runFor(100);
+        }
+      }
+    }
+    check('탭·하위 탭·창을 열 때 오류 없음', p.errors.length === 0, p.errors.join(' | '));
+    if (SHOTS) { await nav(p, 'overview'); await p.screenshot({ path: path.join(SHOTS, 'overview.png'), fullPage: true }); }
+    await done(p);
+  }
+
+  console.log('\n[2] 운동 타이머');
+  {
+    const p = await openApp(browser, '2026-12-13T19:00:00');
+    await startWorkout(p);
+    await p.clock.runFor(5000);
+    const c1 = await liveClock(p);
+    check('5초 뒤 시간이 흐름', /^00:0[4-6]$/.test(c1), c1);
+    await p.clock.setSystemTime(new Date('2026-12-13T19:10:05')); // 화면 꺼짐 흉내: 타이머 없이 시간만 흐름
+    await p.clock.runFor(1000);
+    const c2 = await liveClock(p);
+    check('화면이 꺼져 있던 10분도 계산됨', /^10:0[4-7]$/.test(c2), c2);
+
+    await p.evaluate(() => { navigator.vibrate = v => { window.__vib = v; return true; }; });
+    await click(p, '[data-action="toggle-set-done"]');
+    await p.clock.runFor(2000);
+    const r1 = await restText(p);
+    check('세트 완료 → 휴식 카운트다운', /8[7-9]s/.test(r1), r1);
+    await p.clock.setSystemTime(new Date('2026-12-13T19:12:30'));
+    await p.clock.runFor(1000);
+    check('휴식 끝나면 진동', Array.isArray(await p.evaluate(() => window.__vib)));
+    check('휴식 끝나면 카운트다운 사라짐', (await restText(p)) === '');
+
+    await click(p, '[data-action="toggle-live-pause"]');
+    const before = await liveClock(p);
+    await p.clock.runFor(30000);
+    check('정지 중에는 시간이 멈춤', before === (await liveClock(p)), `${before} → ${await liveClock(p)}`);
+    await click(p, '[data-action="toggle-live-pause"]');
+
+    await p.reload(); await p.clock.runFor(1000);
+    check('새로고침해도 운동이 이어짐', !!(await liveClock(p)));
+    await click(p, '[data-action="finish-live-workout"]');
+    const s = await state(p);
+    const saved = (s.workout.logs['2026-12-13'] || [])[0];
+    check('마치면 기록 저장', saved && saved.durationMin >= 12, JSON.stringify(saved && saved.durationMin));
+    check('마치면 진행 중 저장 지워짐', (await p.evaluate(k => localStorage.getItem(k), LIVE_KEY)) === null);
+    await done(p);
+  }
+
+  console.log('\n[3] 자정을 넘긴 운동');
+  {
+    const p = await openApp(browser, '2026-12-13T23:40:00');
+    await startWorkout(p);
+    await p.clock.runFor(40 * 60 * 1000); // 00:20까지 (자정 넘김 확인도 같이 돈다)
+    await click(p, '[data-action="finish-live-workout"]');
+    const logs = (await state(p)).workout.logs;
+    check('시작한 날짜(12/13)로 저장', (logs['2026-12-13'] || []).length === 1 && !logs['2026-12-14'], Object.keys(logs).join(','));
+    await done(p);
+  }
+
+  console.log('\n[4] 고정지출 자동 등록');
+  {
+    const p = await openApp(browser, '2026-12-13T20:00:00');
+    let tx = (await state(p)).budget.transactions;
+    check('지난 등록일(12/6) 자동 등록', tx.length === 1 && tx[0].date === '2026-12-06' && tx[0].auto === true, JSON.stringify(tx));
+    await p.reload(); await p.clock.runFor(800);
+    tx = (await state(p)).budget.transactions;
+    check('다시 열어도 중복 없음', tx.length === 1, tx.length);
+    await done(p);
+
+    const q = await openApp(browser, '2027-01-05T23:59:30');
+    const jan = s => s.budget.transactions.filter(t => t.date.startsWith('2027-01'));
+    check('등록일 전(1/5)에는 안 들어감', jan(await state(q)).length === 0);
+    await q.clock.runFor(91000); // 자정 지나 30초 점검이 돌 때까지
+    check('자정 지나 1/6이 되면 들어감', jan(await state(q)).length === 1);
+    await done(q);
+  }
+
+  console.log('\n[5] 할 일 · 연속 기록');
+  {
+    const p = await openApp(browser, '2026-12-13T20:00:00');
+    await nav(p, 'schedule');
+    const t = await mainText(p);
+    check('못 한 지난 할 일이 오늘 보임', t.includes('테스트 할 일') && t.includes('미룬 할 일'));
+    await nav(p, 'overview');
+    check('12/13 연속 0일 (11일 이후 기록 없음)', /0일 연속/.test(await mainText(p)));
+    await done(p);
+
+    const q = await openApp(browser, '2026-12-12T10:00:00');
+    await nav(q, 'overview');
+    check('12/12 연속 2일 (10·11일 기록)', /2일 연속/.test(await mainText(q)), ((await mainText(q)).match(/\d+일 연속/) || [])[0]);
+    await done(q);
+  }
+
+  console.log('\n[6] 백업 알림');
+  {
+    const p = await openApp(browser, '2026-12-13T20:00:00');
+    check('백업 직후에는 안 뜸', !(await mainText(p)).includes('마지막 백업'));
+    await done(p);
+
+    const q = await openApp(browser, '2026-12-21T10:00:00');
+    check('8일 지나면 뜸', (await mainText(q)).includes('마지막 백업이 8일 전이에요'));
+    if (SHOTS) await q.screenshot({ path: path.join(SHOTS, 'backup-banner.png') });
+    await click(q, '[data-action="dismiss-backup-banner"]');
+    check('나중에 → 숨김', !(await mainText(q)).includes('마지막 백업'));
+    await q.clock.setSystemTime(new Date('2026-12-25T10:00:00'));
+    await q.reload(); await q.clock.runFor(500);
+    check('4일 뒤 다시 뜸', (await mainText(q)).includes('마지막 백업'));
+    await click(q, '#appMain [data-action="open-backup-modal"]');
+    await Promise.all([q.waitForEvent('download'), click(q, '[data-action="export-json"]')]);
+    check('백업하면 사라짐', !(await mainText(q)).includes('마지막 백업'));
+    await done(q);
+  }
+
+  console.log('\n[7] 새 기기 · 검색');
+  {
+    const p = await openApp(browser, '2026-12-13T10:00:00', { seed: false });
+    const s = await state(p);
+    check('처음 여는 기기는 빈 상태', !s || (Object.keys(s.diet.logs).length === 0 && Object.keys(s.workout.logs).length === 0));
+    await nav(p, 'diet');
+    for (const q of ['백설기', '닭가슴살', '마라샹궈']) {
+      await p.fill('#foodSearchBox', q); await p.clock.runFor(300);
+      check(`음식 검색: ${q}`, (await mainText(p)).includes(q));
+    }
+    await startWorkout(p);
+    for (const q of ['펜듈럼', '케틀벨']) {
+      await p.fill('#exSearchBox', q); await p.clock.runFor(300);
+      check(`운동 검색: ${q}`, (await mainText(p)).includes(q));
+    }
+    await done(p);
+  }
+
+  check('전체 테스트 중 페이지 오류 없음', allErrors.length === 0, allErrors.join(' | '));
+  await browser.close();
+  console.log(`\n결과: 통과 ${passed} / 실패 ${failed}`);
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

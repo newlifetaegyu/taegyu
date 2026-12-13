@@ -1,0 +1,35 @@
+{
+  "theme": "dark",
+  "activeTab": "overview",
+  "subTabs": { "budget": "ledger", "diet": "meals", "workout": "log" },
+  "meta": { "firstDataDate": null, "lastBackupAt": "2026-12-13T03:00:00.000Z", "backupBannerDismissedDate": null, "lastOpenedDate": "2026-12-13" },
+  "budget": {
+    "currentMonth": "2026-12", "selectedCalDate": "2026-12-13", "filterCategory": "전체", "filterCostType": "전체", "searchQuery": "",
+    "assetGoal": 10000000, "accounts": [], "transactions": [],
+    "fixedTemplates": [ { "id": "fx_test1", "title": "테스트 구독", "amount": 9900, "category": "고정비·구독", "day": 6 } ],
+    "netWorthSnapshots": []
+  },
+  "schedule": {
+    "selectedDate": "2026-12-13", "calendarMonth": "2026-12",
+    "events": [ { "id": "ev_test1", "date": "2026-12-18", "title": "테스트 일정", "time": "" } ],
+    "todos": [ { "id": "td_test1", "date": "2026-12-11", "text": "테스트 할 일", "done": false } ]
+  },
+  "diet": {
+    "selectedDate": "2026-12-13", "selectedMealTypeForPreset": "아침", "recipeSearch": "", "weightChartDays": 14,
+    "goals": { "cal": 2500, "carbs": 270, "protein": 130, "fat": 60 },
+    "presets": [], "combos": [], "recipes": [],
+    "logs": {
+      "2026-12-10": [ { "id": "ml_t1", "mealType": "점심", "name": "백미밥 1공기 (210g)", "cal": 313, "carbs": 68.8, "protein": 5.5, "fat": 0.7, "sugar": 0.1 } ],
+      "2026-12-11": [ { "id": "ml_t2", "mealType": "아침", "name": "삶은 계란 1개", "cal": 75, "carbs": 0.6, "protein": 6.3, "fat": 5, "sugar": 0.4 } ]
+    },
+    "bodyLogs": []
+  },
+  "workout": {
+    "selectedDate": "2026-12-13", "selectedPrExercise": "", "customExercises": [],
+    "routines": [ { "id": "rt_test1", "name": "테스트 루틴", "exercises": [ { "name": "벤치 프레스 (바벨)", "part": "가슴", "defW": 60, "defR": 10 } ] } ],
+    "logs": {
+      "2026-12-10": [ { "id": "wo_t1", "time": "20:00", "durationMin": 50, "exercises": [ { "name": "바벨 백 스쿼트", "part": "하체", "restTarget": 120, "note": "", "sets": [ { "w": 60, "r": 10, "done": true } ] } ] } ]
+    }
+  },
+  "review": { "currentMonth": "2026-12", "notes": {} }
+}
