@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="허태규 성장일지" />
@@ -50,15 +50,15 @@
       --border-strong: rgba(25, 31, 40, 0.13);
       --text: #191F28;
       --text-sub: #4E5968;
-      --text-muted: #8B95A1;
+      --text-muted: #6B7684;
       --primary: #3182F6;
       --primary-soft: rgba(49, 130, 246, 0.10);
-      --green: #03B26C;
-      --green-soft: rgba(3, 178, 108, 0.10);
+      --green: #00875A;
+      --green-soft: rgba(0, 135, 90, 0.10);
       --red: #F04452;
       --red-soft: rgba(240, 68, 82, 0.10);
-      --amber: #E59400;
-      --amber-soft: rgba(229, 148, 0, 0.12);
+      --amber: #A15F00;
+      --amber-soft: rgba(161, 95, 0, 0.12);
       --purple: #7B5CFA;
       --purple-soft: rgba(123, 92, 250, 0.10);
       --hero-bg: linear-gradient(145deg, #FFFFFF 0%, #F2F7FF 60%, #E8F2FF 100%);
@@ -159,6 +159,14 @@
     .pill-btn.primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
     .pill-btn.soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
     .pill-btn.danger { background: var(--red-soft); border-color: transparent; color: var(--red); }
+    .row-del {
+      position: relative; flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px;
+      border: none; background: transparent; color: var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .row-del::after { content: ''; position: absolute; inset: -5px; }
+    .row-del:active { background: var(--red-soft); color: var(--red); }
     .pill-btn.sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 10px; }
 
     /* Drawer */
@@ -226,19 +234,8 @@
       padding: 24px 22px;
       margin-bottom: 20px;
     }
-    .hero-glow {
-      position: absolute;
-      right: -30px;
-      top: -40px;
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
-      pointer-events: none;
-    }
     .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .hero-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--hero-badge); display: flex; align-items: center; gap: 7px; }
-    .hero-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+    .hero-date { font-size: 13.5px; font-weight: 700; color: var(--hero-badge); }
     .streak-pill {
       display: inline-flex;
       align-items: center;
@@ -412,7 +409,7 @@
     .cal-day.selected { border-color: var(--primary); background: var(--primary-soft); }
     .cal-num { width: 23px; height: 23px; border-radius: 7px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
     .cal-day.today .cal-num { background: var(--primary); color: #FFFFFF; }
-    .cal-tag { width: 100%; font-size: 9.5px; font-weight: 700; text-align: center; padding: 1px 2px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-tag { width: 100%; font-size: 10.5px; font-weight: 700; text-align: center; padding: 1px 2px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tag-green { color: var(--green); background: var(--green-soft); }
     .tag-red { color: var(--red); background: var(--red-soft); }
     .tag-blue { color: var(--primary); background: var(--primary-soft); }
@@ -571,6 +568,13 @@
     .modal-title { font-size: 18px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
 
     /* Toast */
+    body { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
     .toast {
       position: fixed;
       bottom: calc(env(safe-area-inset-bottom, 16px) + 24px);
@@ -590,6 +594,8 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.has-undo { pointer-events: auto; display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 18px; }
+    .toast-undo { height: 34px; padding: 0 12px; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -658,6 +664,7 @@
       flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
       repeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
       layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
       bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
     };
 
@@ -921,15 +928,27 @@
 
     function saveState(msg = '') {
       safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (msg) showToast(msg);
+      if (msg && undoSnap.pending) { undoSnap.ready = undoSnap.pending; showToast(msg, true); }
+      else if (msg) showToast(msg);
     }
 
-    function showToast(text) {
+    // 삭제 직전 상태를 잠깐 들고 있다가 '되돌리기'를 누르면 되살린다
+    const UNDO_ACTIONS = new Set(['del-recipe', 'del-custom-ex', 'del-event', 'del-todo', 'del-meal', 'del-combo', 'del-preset', 'del-body', 'del-routine', 'del-workout-sess', 'del-fixed-tpl', 'del-tx', 'del-acc']);
+    const undoSnap = { pending: null, ready: null };
+
+    function showToast(text, undoable = false) {
       const el = document.getElementById('toast');
-      el.textContent = text;
+      el.innerHTML = esc(text) + (undoable ? '<button class="toast-undo" data-action="undo-delete">되돌리기</button>' : '');
+      el.classList.toggle('has-undo', undoable);
+      if (!undoable) undoSnap.ready = null;
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      window.__toastTimer = setTimeout(() => { el.classList.remove('show'); undoSnap.ready = null; }, undoable ? 5000 : 1800);
+    }
+
+    function heroDateLabel(dStr) {
+      const d = new Date(dStr + 'T00:00:00');
+      return `${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
     }
 
     function esc(str) {
@@ -1195,7 +1214,7 @@
             </div>
             <div style="display:flex;gap:6px;">
               <button class="pill-btn sm soft" data-action="pick-recipe-food" data-id="${r.id}">추가</button>
-              <button class="pill-btn sm danger" data-action="del-recipe" data-id="${r.id}">삭제</button>
+              <button class="row-del" aria-label="삭제" data-action="del-recipe" data-id="${r.id}">${ic('trash', 'ic-sm')}</button>
             </div>
           </div>
           ${r.ingredients ? `<div style="font-size:12.5px;color:var(--text-sub);margin-bottom:5px;">${esc(r.ingredients)}</div>` : ''}
@@ -1219,7 +1238,7 @@
             <div class="feed-meta">${esc(e.part)}${e.equip ? ' · ' + esc(e.equip) : ''}</div>
           </div>
           <div style="display:flex;gap:6px;flex-shrink:0;">
-            ${e.custom ? `<button class="pill-btn sm danger" data-action="del-custom-ex" data-eid="${esc(e.id)}">삭제</button>` : ''}
+            ${e.custom ? `<button class="row-del" aria-label="삭제" data-action="del-custom-ex" data-eid="${esc(e.id)}">${ic('trash', 'ic-sm')}</button>` : ''}
             <button class="pill-btn sm soft">추가</button>
           </div>
         </div>
@@ -1342,7 +1361,7 @@
       const maxRaw = Math.max(...vals, isExpMode ? 50000 : 5000);
       const scaleMax = isExpMode ? Math.ceil(maxRaw / 10000) * 10000 : Math.ceil(maxRaw / 1000) * 1000;
 
-      const svgW = 540, svgH = 204, padL = 44, padR = 14, padT = 22, padB = 26;
+      const svgW = 540, svgH = 230, padL = 58, padR = 14, padT = 32, padB = 36;
       const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
       const barColor = isExpMode ? '#F04452' : '#3182F6';
       let svgHtml = '';
@@ -1353,7 +1372,7 @@
         const lbl = isExpMode ? (v === 0 ? '0' : `${Math.round(v / 10000)}만`) : (v === 0 ? '0' : `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)}t`);
         svgHtml += `
           <line x1="${padL}" y1="${yPos}" x2="${svgW - padR}" y2="${yPos}" stroke="var(--border)" stroke-width="1" />
-          <text x="${padL - 8}" y="${yPos + 4}" fill="var(--text-muted)" font-size="11" text-anchor="end">${lbl}</text>
+          <text x="${padL - 8}" y="${yPos + 4}" fill="var(--text-muted)" font-size="19" text-anchor="end">${lbl}</text>
         `;
       }
 
@@ -1369,12 +1388,12 @@
             : `${val.toLocaleString()}`;
           svgHtml += `
             <rect x="${cx - 14}" y="${yTop}" width="28" height="${h}" rx="7" fill="${barColor}" />
-            <text x="${cx}" y="${yTop - 6}" fill="var(--text-sub)" font-size="10.5" font-weight="700" text-anchor="middle">${topLbl}</text>
+            <text x="${cx}" y="${yTop - 6}" fill="var(--text-sub)" font-size="19" font-weight="700" text-anchor="middle">${topLbl}</text>
           `;
         } else {
           svgHtml += `<rect x="${cx - 14}" y="${padT + plotH - 3}" width="28" height="3" rx="1.5" fill="var(--surface-3)" />`;
         }
-        svgHtml += `<text x="${cx}" y="${svgH - 6}" fill="var(--text-muted)" font-size="11" text-anchor="middle">${d.label}</text>`;
+        svgHtml += `<text x="${cx}" y="${svgH - 6}" fill="var(--text-muted)" font-size="19" text-anchor="middle">${d.label}</text>`;
       });
 
       const streak = calcStreak();
@@ -1394,9 +1413,8 @@
 
       return `
         <section class="hero-card">
-          <div class="hero-glow"></div>
           <div class="hero-top">
-            <div class="hero-badge"><span class="hero-badge-dot"></span> GROWTH JOURNAL</div>
+            <div class="hero-date">${heroDateLabel(getTodayStr())}</div>
             <span class="streak-pill num">${ic('flame', 'ic-sm')} ${streak}일 연속</span>
           </div>
           <h1 class="hero-heading">허태규 성장일지</h1>
@@ -1412,7 +1430,6 @@
           <div class="stat-card" data-action="nav-tab" data-tab="budget">
             <div class="stat-top">
               <span class="stat-icon" style="background:var(--green-soft);color:var(--green);">${ic('wallet', 'ic-lg')}</span>
-              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
             </div>
             <div class="stat-label">이번 달 지출</div>
             <div class="stat-val num">${won(monthExpense)}</div>
@@ -1422,7 +1439,6 @@
           <div class="stat-card" data-action="nav-tab" data-tab="schedule">
             <div class="stat-top">
               <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('calendar', 'ic-lg')}</span>
-              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
             </div>
             <div class="stat-label">오늘의 일정</div>
             <div class="stat-val num">${todayScheduleCount}건</div>
@@ -1432,7 +1448,6 @@
           <div class="stat-card" data-action="nav-tab" data-tab="diet">
             <div class="stat-top">
               <span class="stat-icon" style="background:var(--amber-soft);color:var(--amber);">${ic('utensils', 'ic-lg')}</span>
-              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
             </div>
             <div class="stat-label">오늘의 식단</div>
             <div class="stat-val num">${Math.round(todayKcal).toLocaleString()} kcal</div>
@@ -1442,7 +1457,6 @@
           <div class="stat-card" data-action="nav-tab" data-tab="workout">
             <div class="stat-top">
               <span class="stat-icon" style="background:var(--purple-soft);color:var(--purple);">${ic('dumbbell', 'ic-lg')}</span>
-              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
             </div>
             <div class="stat-label">최근 운동</div>
             <div class="stat-val num" style="font-size:${latestWo ? '18px' : '20px'};">${latestWo ? `${calcSessionVolume(latestWo).toLocaleString()} kg` : '-'}</div>
@@ -1643,7 +1657,6 @@
       }
 
       return `
-        <h1 class="page-title">가계부 · 자산</h1>
         <div class="month-nav">
           <button class="icon-btn" data-action="budget-month" data-delta="-1">${ic('chevLeft')}</button>
           <span class="month-label num">${ym}</span>
@@ -1705,7 +1718,6 @@
       const dayTodos = todosForDate(selDate);
 
       return `
-        <h1 class="page-title">일정 · 할 일</h1>
         <div class="month-nav">
           <button class="icon-btn" data-action="cal-month" data-delta="-1">${ic('chevLeft')}</button>
           <span class="month-label num">${ym}</span>
@@ -1746,7 +1758,7 @@
                 ${ev.time ? `<div class="feed-meta">${esc(ev.time)}</div>` : ''}
                 <div style="font-size:14px;font-weight:800;">${esc(ev.title)}</div>
               </div>
-              <button class="pill-btn sm danger" data-action="del-event" data-id="${ev.id}">삭제</button>
+              <button class="row-del" aria-label="삭제" data-action="del-event" data-id="${ev.id}">${ic('trash', 'ic-sm')}</button>
             </div>
           `).join('')}
 
@@ -1768,7 +1780,7 @@
                   ${td.date !== selDate ? `<div class="feed-meta num" style="color:var(--amber);">${formatKoShort(td.date)}부터 미룬 할 일</div>` : ''}
                 </div>
               </div>
-              <button class="pill-btn sm danger" data-action="del-todo" data-id="${td.id}">삭제</button>
+              <button class="row-del" aria-label="삭제" data-action="del-todo" data-id="${td.id}">${ic('trash', 'ic-sm')}</button>
             </div>
           `).join('')}
         </section>
@@ -1843,7 +1855,7 @@
                         <div style="font-weight:700;">${esc(item.name)}</div>
                         <div class="num" style="font-size:11.5px;color:var(--text-sub);">${item.cal} kcal · 탄 ${item.carbs} · 단 ${item.protein} · 지 ${item.fat} · 당 ${item.sugar || 0}g</div>
                       </div>
-                      <button class="pill-btn sm danger" data-action="del-meal" data-id="${item.id}">삭제</button>
+                      <button class="row-del" aria-label="삭제" data-action="del-meal" data-id="${item.id}">${ic('trash', 'ic-sm')}</button>
                     </div>
                   `).join('')}
                 </div>
@@ -1868,7 +1880,7 @@
                       <div class="feed-meta num">${(cb.items || []).length}개 · ${Math.round(cCal)} kcal · 단 ${cPro}g</div>
                     </div>
                   </div>
-                  <button class="pill-btn sm danger" data-action="del-combo" data-id="${cb.id}">삭제</button>
+                  <button class="row-del" aria-label="삭제" data-action="del-combo" data-id="${cb.id}">${ic('trash', 'ic-sm')}</button>
                 </div>
               `;
             }).join('') : `<p class="empty-msg">등록된 식단 세트 없음</p>`}
@@ -1898,7 +1910,7 @@
                   <div class="feed-title">${esc(p.name)}</div>
                   <div class="feed-meta num">${p.cal} kcal · 탄 ${p.carbs} · 단 ${p.protein} · 지 ${p.fat} · 당 ${p.sugar || 0}g</div>
                 </div>
-                <button class="pill-btn sm danger" data-action="del-preset" data-pid="${p.id}">삭제</button>
+                <button class="row-del" aria-label="삭제" data-action="del-preset" data-pid="${p.id}">${ic('trash', 'ic-sm')}</button>
               </div>
             `).join('') : `<p class="empty-msg">등록 없음</p>`}
           </section>
@@ -1928,7 +1940,7 @@
                   <div class="feed-title num">${esc(b.date)} · ${b.weight} kg</div>
                   <div class="feed-meta num">${b.muscle ? `골격근 ${b.muscle}kg` : ''}${b.muscle && b.fat ? ' · ' : ''}${b.fat ? `체지방 ${b.fat}%` : ''}</div>
                 </div>
-                <button class="pill-btn sm danger" data-action="del-body" data-id="${b.id}">삭제</button>
+                <button class="row-del" aria-label="삭제" data-action="del-body" data-id="${b.id}">${ic('trash', 'ic-sm')}</button>
               </div>
             `).join('') : `<p class="empty-msg">기록 없음</p>`}
           </section>
@@ -1936,7 +1948,6 @@
       }
 
       return `
-        <h1 class="page-title">식단 · 체중</h1>
         <div style="display:flex;gap:8px;margin-bottom:14px;">
           <button class="pill-btn num" data-action="open-diet-date">${ic('calendar', 'ic-sm')} ${formatDotDate(dStr)}</button>
           <button class="pill-btn" data-action="open-diet-goals">${ic('target', 'ic-sm')} 목표</button>
@@ -2033,7 +2044,7 @@
                       <div style="font-size:12px;color:var(--text-sub);">${prev ? prev.date : '첫 기록'}</div>
                     </div>
                   </div>
-                  <button class="pill-btn sm danger" data-action="remove-live-ex" data-ex="${exIdx}">삭제</button>
+                  <button class="row-del" aria-label="삭제" data-action="remove-live-ex" data-ex="${exIdx}">${ic('trash', 'ic-sm')}</button>
                 </div>
 
                 <div style="display:flex;gap:8px;margin-bottom:12px;">
@@ -2107,7 +2118,7 @@
                       <div class="feed-meta">${(rt.exercises || []).map(x => x.name).slice(0, 3).join(', ')}${(rt.exercises || []).length > 3 ? ` 외 ${rt.exercises.length - 3}` : ''}</div>
                     </div>
                   </div>
-                  <button class="pill-btn sm danger" data-action="del-routine" data-id="${rt.id}">삭제</button>
+                  <button class="row-del" aria-label="삭제" data-action="del-routine" data-id="${rt.id}">${ic('trash', 'ic-sm')}</button>
                 </div>
               `).join('')}
             </section>
@@ -2127,7 +2138,7 @@
                 </div>
                 <div style="display:flex;gap:6px;">
                   <button class="pill-btn sm soft" data-action="edit-workout-sess" data-id="${sess.id}">수정</button>
-                  <button class="pill-btn sm danger" data-action="del-workout-sess" data-id="${sess.id}">삭제</button>
+                  <button class="row-del" aria-label="삭제" data-action="del-workout-sess" data-id="${sess.id}">${ic('trash', 'ic-sm')}</button>
                 </div>
               </div>
 
@@ -2211,7 +2222,6 @@
       }
 
       return `
-        <h1 class="page-title">운동 기록</h1>
         <div style="margin-bottom:14px;">
           <button class="pill-btn num" data-action="open-workout-date">${ic('calendar', 'ic-sm')} ${formatDotDate(dStr)}</button>
         </div>
@@ -2245,7 +2255,6 @@
       const noteObj = state.review.notes[ym] || { good: '' };
 
       return `
-        <h1 class="page-title">월간 결산</h1>
         <div class="month-nav">
           <button class="icon-btn" data-action="review-month" data-delta="-1">${ic('chevLeft')}</button>
           <span class="month-label num">${ym}</span>
@@ -2394,7 +2403,7 @@
                 <button class="pill-btn sm" style="width:28px;height:28px;padding:0;" data-action="combo-qty" data-idx="${idx}" data-delta="-1">-</button>
                 <span class="num" style="min-width:22px;text-align:center;font-weight:800;">${it.qty}</span>
                 <button class="pill-btn sm" style="width:28px;height:28px;padding:0;" data-action="combo-qty" data-idx="${idx}" data-delta="1">+</button>
-                <button class="pill-btn sm danger" style="height:28px;padding:0 8px;margin-left:2px;" data-action="combo-rm-item" data-idx="${idx}">삭제</button>
+                <button class="row-del" aria-label="삭제" data-action="combo-rm-item" data-idx="${idx}">${ic('trash', 'ic-sm')}</button>
               </div>
             </div>
           `).join('')}
@@ -2431,7 +2440,7 @@
           ${ui.routineDraftExercises.map((ex, idx) => `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px;">
               <span>${esc(ex.name)} <span style="color:var(--text-muted);font-size:11.5px;">${esc(ex.part)}</span></span>
-              <button class="pill-btn sm danger" style="height:26px;padding:0 8px;" data-action="routine-rm-ex" data-idx="${idx}">삭제</button>
+              <button class="row-del" aria-label="삭제" data-action="routine-rm-ex" data-idx="${idx}">${ic('trash', 'ic-sm')}</button>
             </div>
           `).join('')}
         </div>
@@ -2507,7 +2516,7 @@
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
                   <span class="feed-right num" style="color:var(--red);">-${won(f.amount)}</span>
-                  <button class="pill-btn sm danger" style="height:28px;padding:0 8px;" data-action="del-fixed-tpl" data-id="${f.id}">삭제</button>
+                  <button class="row-del" aria-label="삭제" data-action="del-fixed-tpl" data-id="${f.id}">${ic('trash', 'ic-sm')}</button>
                 </div>
               </div>
             `).join('')}
@@ -2792,9 +2801,25 @@
 
     // 15. CLICK DELEGATION
     document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-action]');
+      if (t && UNDO_ACTIONS.has(t.dataset.action)) {
+        undoSnap.pending = JSON.stringify(state);
+        setTimeout(() => { undoSnap.pending = null; }, 0);
+      }
+    }, true);
+
+    document.addEventListener('click', (e) => {
       const target = e.target.closest('[data-action]');
       if (!target) return;
       const action = target.dataset.action;
+
+      if (action === 'undo-delete') {
+        if (!undoSnap.ready) return;
+        state = mergeState(JSON.parse(undoSnap.ready));
+        undoSnap.ready = null;
+        clearTimeout(window.__toastTimer);
+        saveState('되돌렸어요'); closeModal(); render(); return;
+      }
 
       if (action === 'open-drawer') return openDrawer();
       if (action === 'close-drawer') return closeDrawer();
@@ -2919,7 +2944,7 @@
         if (td) { td.done = !td.done; saveState(); render(); }
         return;
       }
-      if (action === 'del-todo') { e.stopPropagation(); state.schedule.todos = state.schedule.todos.filter(x => x.id !== target.dataset.id); saveState(); render(); return; }
+      if (action === 'del-todo') { e.stopPropagation(); state.schedule.todos = state.schedule.todos.filter(x => x.id !== target.dataset.id); saveState('삭제됨'); render(); return; }
 
       // Diet
       if (action === 'open-diet-date') return openDatePickerModal('diet');

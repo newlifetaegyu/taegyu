@@ -197,6 +197,22 @@ async function startWorkout(p) {
     await done(p);
   }
 
+  console.log('\n[8] 삭제 되돌리기');
+  {
+    const p = await openApp(browser, '2026-12-11T21:00:00');
+    await nav(p, 'diet');
+    const meals = async () => ((await state(p)).diet.logs['2026-12-11'] || []).length;
+    const before = await meals();
+    await p.locator('[data-action="del-meal"]').first().click(); await p.clock.runFor(300);
+    check('식사 삭제', (await meals()) === before - 1);
+    check('되돌리기 버튼이 뜸', (await p.locator('#toast [data-action="undo-delete"]').count()) === 1);
+    await p.locator('[data-action="undo-delete"]').click(); await p.clock.runFor(300);
+    check('되돌리기 누르면 다시 살아남', (await meals()) === before);
+    await p.locator('[data-action="del-meal"]').first().click(); await p.clock.runFor(5500);
+    check('5초 뒤 알림이 사라짐', (await p.locator('#toast.show').count()) === 0);
+    await done(p);
+  }
+
   check('전체 테스트 중 페이지 오류 없음', allErrors.length === 0, allErrors.join(' | '));
   await browser.close();
   console.log(`\n결과: 통과 ${passed} / 실패 ${failed}`);
