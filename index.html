@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="허태규 성장일지" />
@@ -571,6 +571,13 @@
     .modal-title { font-size: 18px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
 
     /* Toast */
+    body { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
     .toast {
       position: fixed;
       bottom: calc(env(safe-area-inset-bottom, 16px) + 24px);
@@ -590,6 +597,8 @@
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.has-undo { pointer-events: auto; display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 18px; }
+    .toast-undo { height: 34px; padding: 0 12px; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -921,15 +930,22 @@
 
     function saveState(msg = '') {
       safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (msg) showToast(msg);
+      if (msg && undoSnap.pending) { undoSnap.ready = undoSnap.pending; showToast(msg, true); }
+      else if (msg) showToast(msg);
     }
 
-    function showToast(text) {
+    // 삭제 직전 상태를 잠깐 들고 있다가 '되돌리기'를 누르면 되살린다
+    const UNDO_ACTIONS = new Set(['del-recipe', 'del-custom-ex', 'del-event', 'del-todo', 'del-meal', 'del-combo', 'del-preset', 'del-body', 'del-routine', 'del-workout-sess', 'del-fixed-tpl', 'del-tx', 'del-acc']);
+    const undoSnap = { pending: null, ready: null };
+
+    function showToast(text, undoable = false) {
       const el = document.getElementById('toast');
-      el.textContent = text;
+      el.innerHTML = esc(text) + (undoable ? '<button class="toast-undo" data-action="undo-delete">되돌리기</button>' : '');
+      el.classList.toggle('has-undo', undoable);
+      if (!undoable) undoSnap.ready = null;
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      window.__toastTimer = setTimeout(() => { el.classList.remove('show'); undoSnap.ready = null; }, undoable ? 5000 : 1800);
     }
 
     function esc(str) {
@@ -2792,9 +2808,25 @@
 
     // 15. CLICK DELEGATION
     document.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-action]');
+      if (t && UNDO_ACTIONS.has(t.dataset.action)) {
+        undoSnap.pending = JSON.stringify(state);
+        setTimeout(() => { undoSnap.pending = null; }, 0);
+      }
+    }, true);
+
+    document.addEventListener('click', (e) => {
       const target = e.target.closest('[data-action]');
       if (!target) return;
       const action = target.dataset.action;
+
+      if (action === 'undo-delete') {
+        if (!undoSnap.ready) return;
+        state = mergeState(JSON.parse(undoSnap.ready));
+        undoSnap.ready = null;
+        clearTimeout(window.__toastTimer);
+        saveState('되돌렸어요'); closeModal(); render(); return;
+      }
 
       if (action === 'open-drawer') return openDrawer();
       if (action === 'close-drawer') return closeDrawer();
@@ -2919,7 +2951,7 @@
         if (td) { td.done = !td.done; saveState(); render(); }
         return;
       }
-      if (action === 'del-todo') { e.stopPropagation(); state.schedule.todos = state.schedule.todos.filter(x => x.id !== target.dataset.id); saveState(); render(); return; }
+      if (action === 'del-todo') { e.stopPropagation(); state.schedule.todos = state.schedule.todos.filter(x => x.id !== target.dataset.id); saveState('삭제됨'); render(); return; }
 
       // Diet
       if (action === 'open-diet-date') return openDatePickerModal('diet');
