@@ -213,7 +213,7 @@
     .container {
       max-width: 660px;
       margin: 0 auto;
-      padding: 18px 16px calc(env(safe-area-inset-bottom, 20px) + 90px);
+      padding: 18px 16px calc(env(safe-area-inset-bottom, 0px) + 110px);
     }
 
     /* Hero Card */
@@ -578,9 +578,78 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
 
+    /* 하단 탭바 */
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      max-width: 660px; margin: 0 auto;
+      padding: 6px 8px calc(env(safe-area-inset-bottom, 0px) + 6px);
+      background: var(--topbar-bg);
+      -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+      border-top: 1px solid var(--border);
+    }
+    .tab-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      min-height: 50px; border: none; background: none; cursor: pointer;
+      color: var(--text-muted); font: inherit; font-size: 11px; font-weight: 600;
+      transition: color .2s ease, transform .15s ease;
+    }
+    .tab-btn svg { width: 23px; height: 23px; }
+    .tab-btn.active { color: var(--text); }
+    .tab-btn:active { transform: scale(0.92); }
+
+    /* 대시보드 */
+    .ov-greet { padding: 6px 4px 22px; }
+    .ov-date { font-size: 14px; font-weight: 600; color: var(--text-sub); }
+    .ov-hello { font-size: 25px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.38; margin: 6px 0 12px; }
+    .ov-streak { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: var(--primary); }
+    .ov-hero { padding: 22px 20px 20px; cursor: pointer; }
+    .ov-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ov-label { font-size: 14px; font-weight: 600; color: var(--text-sub); }
+    .ov-more { display: inline-flex; align-items: center; gap: 2px; border: none; background: none; padding: 6px 0 6px 8px; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+    .ov-big { font-size: 38px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.15; margin-top: 10px; }
+    .ov-big small, .ov-mid small { font-size: 0.5em; font-weight: 700; color: var(--text-sub); margin-left: 3px; letter-spacing: -0.02em; }
+    .ov-sub { font-size: 14px; color: var(--text-sub); margin-top: 4px; }
+    .ov-sub b { color: var(--text); font-weight: 700; }
+    .ov-track { height: 10px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 16px; }
+    .ov-track.thin { height: 4px; margin-top: 8px; }
+    .ov-fill { height: 100%; border-radius: inherit; transform-origin: left center; }
+    .ov-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .ov-macro-name { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .ov-macro-val { font-size: 16px; font-weight: 700; margin-top: 3px; }
+    .ov-macro-val span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .ov-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 18px; }
+    .ov-quick-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0 4px; border: none; background: none; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-sub); }
+    .ov-quick-ic { width: 52px; height: 52px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--text); }
+    .ov-mini { margin-bottom: 0; padding: 18px; cursor: pointer; }
+    .ov-mid { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; margin-top: 8px; }
+    .ov-hint { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+    .ov-sec { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+    .ov-sec .num { color: var(--primary); margin-left: 2px; }
+    .ov-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 0; border: none; background: none; font: inherit; color: var(--text); text-align: left; }
+    .ov-item + .ov-item { border-top: 1px solid var(--border); }
+    .ov-todo { cursor: pointer; }
+    .ov-check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-strong); flex-shrink: 0; transition: background .15s ease, border-color .15s ease; }
+    .ov-todo:active .ov-check { background: var(--primary-soft); border-color: var(--primary); }
+    .ov-dot { width: 8px; height: 8px; border-radius: 50%; margin: 0 7px; flex-shrink: 0; }
+    .ov-item-text { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ov-item-meta { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .ov-empty { font-size: 14px; color: var(--text-muted); margin: 10px 0 4px; }
+    .ov-feed .feed-row { background: none; border-radius: 0; padding: 12px 0; margin: 0; }
+    .ov-feed .feed-row + .feed-row { border-top: 1px solid var(--border); }
+    .ov-feed .sec-head { margin-bottom: 4px; }
+    .tap { transition: transform .15s ease; }
+    .tap:active { transform: scale(0.97); }
+
+    /* 화면 들어올 때 */
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .enter .rise { animation: rise .55s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0) * 55ms); }
+    .enter .ov-fill { animation: grow .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: .2s; }
+
     .toast {
       position: fixed;
-      bottom: calc(env(safe-area-inset-bottom, 16px) + 24px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: #22252E;
@@ -626,6 +695,8 @@
   </aside>
 
   <main class="container" id="appMain"></main>
+
+  <nav class="tabbar" id="tabbar" aria-label="주요 화면"></nav>
 
   <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" />
 
@@ -948,6 +1019,37 @@
       window.__toastTimer = setTimeout(() => { el.classList.remove('show'); undoSnap.ready = null; }, undoable ? 5000 : 1800);
     }
 
+    function dateLabelKo(dStr) {
+      const d = new Date(dStr + 'T00:00:00');
+      return `${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
+    }
+    function greetingText() {
+      const h = new Date().getHours();
+      if (h < 5) return '늦은 밤이에요,<br>오늘 기록은 마쳤나요?';
+      if (h < 11) return '좋은 아침이에요,<br>오늘도 기록해 볼까요?';
+      if (h < 18) return '오늘 하루,<br>잘 쌓이고 있어요';
+      return '오늘 하루를<br>정리해 볼까요?';
+    }
+    function daysSince(dStr) {
+      const diff = Math.round((new Date(getTodayStr() + 'T00:00:00') - new Date(dStr + 'T00:00:00')) / 86400000);
+      return diff <= 0 ? '오늘' : diff === 1 ? '어제' : `${diff}일 전`;
+    }
+    // 화면에 처음 들어올 때만 숫자를 0에서 차오르게
+    function runCountUp(root) {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      root.querySelectorAll('[data-count]').forEach(el => {
+        const to = Number(el.dataset.count) || 0;
+        if (!to) return;
+        const t0 = performance.now(), dur = 700;
+        const step = now => {
+          const k = Math.min(1, (now - t0) / dur);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString();
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
     function esc(str) {
       return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
@@ -1138,6 +1240,11 @@
       document.getElementById('topbarTitle').textContent = active.label;
       document.getElementById('menuIconSlot').innerHTML = ic('menu');
       document.getElementById('backupTopBtn').innerHTML = `${ic('upload', 'ic-sm')} <span>백업</span>`;
+      const tabs = [['overview', 'home', '홈'], ['diet', 'utensils', '식단'], ['workout', 'dumbbell', '운동'], ['schedule', 'calendar', '일정']];
+      const inTabs = tabs.some(t => t[0] === state.activeTab);
+      document.getElementById('tabbar').innerHTML = tabs.map(([id, icon, label]) => `
+        <button class="tab-btn ${state.activeTab === id ? 'active' : ''}" data-action="nav-tab" data-tab="${id}">${ic(icon)}<span>${label}</span></button>
+      `).join('') + `<button class="tab-btn ${inTabs ? '' : 'active'}" data-action="open-drawer">${ic('menu')}<span>더보기</span></button>`;
       document.getElementById('drawerNav').innerHTML = NAV_ITEMS.map(item => `
         <button class="nav-item ${item.id === state.activeTab ? 'active' : ''}" data-action="nav-tab" data-tab="${item.id}">
           ${ic(item.icon)}<span>${item.label}</span>
@@ -1358,7 +1465,7 @@
       const maxRaw = Math.max(...vals, isExpMode ? 50000 : 5000);
       const scaleMax = isExpMode ? Math.ceil(maxRaw / 10000) * 10000 : Math.ceil(maxRaw / 1000) * 1000;
 
-      const svgW = 540, svgH = 204, padL = 44, padR = 14, padT = 22, padB = 26;
+      const svgW = 540, svgH = 230, padL = 58, padR = 14, padT = 32, padB = 36;
       const plotW = svgW - padL - padR, plotH = svgH - padT - padB;
       const barColor = isExpMode ? '#F04452' : '#3182F6';
       let svgHtml = '';
@@ -1369,7 +1476,7 @@
         const lbl = isExpMode ? (v === 0 ? '0' : `${Math.round(v / 10000)}만`) : (v === 0 ? '0' : `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)}t`);
         svgHtml += `
           <line x1="${padL}" y1="${yPos}" x2="${svgW - padR}" y2="${yPos}" stroke="var(--border)" stroke-width="1" />
-          <text x="${padL - 8}" y="${yPos + 4}" fill="var(--text-muted)" font-size="11" text-anchor="end">${lbl}</text>
+          <text x="${padL - 8}" y="${yPos + 4}" fill="var(--text-muted)" font-size="19" text-anchor="end">${lbl}</text>
         `;
       }
 
@@ -1385,15 +1492,29 @@
             : `${val.toLocaleString()}`;
           svgHtml += `
             <rect x="${cx - 14}" y="${yTop}" width="28" height="${h}" rx="7" fill="${barColor}" />
-            <text x="${cx}" y="${yTop - 6}" fill="var(--text-sub)" font-size="10.5" font-weight="700" text-anchor="middle">${topLbl}</text>
+            <text x="${cx}" y="${yTop - 6}" fill="var(--text-sub)" font-size="19" font-weight="700" text-anchor="middle">${topLbl}</text>
           `;
         } else {
           svgHtml += `<rect x="${cx - 14}" y="${padT + plotH - 3}" width="28" height="3" rx="1.5" fill="var(--surface-3)" />`;
         }
-        svgHtml += `<text x="${cx}" y="${svgH - 6}" fill="var(--text-muted)" font-size="11" text-anchor="middle">${d.label}</text>`;
+        svgHtml += `<text x="${cx}" y="${svgH - 6}" fill="var(--text-muted)" font-size="19" text-anchor="middle">${d.label}</text>`;
       });
 
       const streak = calcStreak();
+      const g = state.diet.goals || {};
+      const kcalGoal = Number(g.cal) || 0;
+      const kcalLeft = Math.round(kcalGoal - todayKcal);
+      const kcalPct = kcalGoal ? todayKcal / kcalGoal * 100 : 0;
+      const sumOf = k => Math.round(todayMeals.reduce((s, m) => s + (Number(m[k]) || 0), 0));
+      const macros = [
+        { name: '탄수화물', cur: sumOf('carbs'), goal: Number(g.carbs) || 0, color: 'var(--green)' },
+        { name: '단백질', cur: sumOf('protein'), goal: Number(g.protein) || 0, color: 'var(--purple)' },
+        { name: '지방', cur: sumOf('fat'), goal: Number(g.fat) || 0, color: 'var(--amber)' }
+      ];
+      const todayWos = state.workout.logs[getTodayStr()] || [];
+      const todayWoMin = todayWos.reduce((s, w) => s + (Number(w.durationMin) || 0), 0);
+      const todayWoVol = todayWos.reduce((s, w) => s + calcSessionVolume(w), 0);
+      const todayWoSets = todayWos.reduce((s, w) => s + calcSessionSets(w), 0);
       const flowMiniHtml = isExpMode ? `
         <div class="mini-3">
           <div class="mini-box"><div class="mini-lbl">7일 지출</div><div class="mini-val num" style="color:var(--red);">${won(sum7Exp)}</div></div>
@@ -1409,67 +1530,90 @@
       `;
 
       return `
-        <section class="hero-card">
-          <div class="hero-glow"></div>
-          <div class="hero-top">
-            <div class="hero-badge"><span class="hero-badge-dot"></span> GROWTH JOURNAL</div>
-            <span class="streak-pill num">${ic('flame', 'ic-sm')} ${streak}일 연속</span>
+        <div class="ov-greet rise" style="--d:0">
+          <div class="ov-date">${dateLabelKo(getTodayStr())}</div>
+          <h1 class="ov-hello">${greetingText()}</h1>
+          <div class="ov-streak num">${ic('flame', 'ic-sm')} ${streak}일 연속 기록 중</div>
+        </div>
+
+        <section class="card ov-hero tap rise" style="--d:1" data-action="nav-tab" data-tab="diet">
+          <div class="ov-row">
+            <span class="ov-label">오늘 먹은 칼로리</span>
+            <span class="ov-more">식단 ${ic('chevRight', 'ic-sm')}</span>
           </div>
-          <h1 class="hero-heading">허태규 성장일지</h1>
-          <button class="hero-cta" data-action="open-quick-add">${ic('plus', 'ic-sm')} 새 기록 추가</button>
+          <div class="ov-big num"><span data-count="${Math.round(todayKcal)}">${Math.round(todayKcal).toLocaleString()}</span><small>kcal</small></div>
+          <div class="ov-sub">${kcalLeft >= 0
+            ? `목표까지 <b class="num">${kcalLeft.toLocaleString()}kcal</b> 남았어요`
+            : `목표보다 <b class="num" style="color:var(--red);">${(-kcalLeft).toLocaleString()}kcal</b> 더 먹었어요`}</div>
+          <div class="ov-track"><div class="ov-fill" style="width:${Math.min(100, kcalPct)}%;background:${kcalLeft >= 0 ? 'var(--primary)' : 'var(--red)'};"></div></div>
+          <div class="ov-macros">
+            ${macros.map(m => `
+              <div>
+                <div class="ov-macro-name">${m.name}</div>
+                <div class="ov-macro-val num">${m.cur}<span>/${m.goal}g</span></div>
+                <div class="ov-track thin"><div class="ov-fill" style="width:${Math.min(100, m.goal ? m.cur / m.goal * 100 : 0)}%;background:${m.color};"></div></div>
+              </div>`).join('')}
+          </div>
         </section>
 
-        <div class="sec-head">
-          <h2 class="sec-title">한눈에 보기</h2>
-          <button class="date-chip num" data-action="nav-tab" data-tab="schedule">${ic('calendar', 'ic-sm')} ${formatKoShort(selDate)}</button>
+        <div class="ov-quick rise" style="--d:2">
+          ${[
+            ['open-meal-modal', 'utensils', '식사'],
+            ['start-live-workout', 'dumbbell', '운동 시작'],
+            ['open-tx-modal', 'wallet', '지출'],
+            ['open-body-modal', 'scale', '체중']
+          ].map(([a, icon, label]) => `
+            <button class="ov-quick-btn tap" data-action="${a}">
+              <span class="ov-quick-ic">${ic(icon)}</span>
+              <span>${label}</span>
+            </button>`).join('')}
         </div>
 
-        <div class="grid-2">
-          <div class="stat-card" data-action="nav-tab" data-tab="budget">
-            <div class="stat-top">
-              <span class="stat-icon" style="background:var(--green-soft);color:var(--green);">${ic('wallet', 'ic-lg')}</span>
-              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
-            </div>
-            <div class="stat-label">이번 달 지출</div>
-            <div class="stat-val num">${won(monthExpense)}</div>
-            <div class="stat-hint num">${monthTx.length}건</div>
+        <div class="grid-2 rise" style="--d:3">
+          <div class="card ov-mini tap" data-action="nav-tab" data-tab="workout">
+            <div class="ov-label">${todayWos.length ? '오늘 운동' : '최근 운동'}</div>
+            ${todayWos.length ? `
+              <div class="ov-mid num"><span data-count="${todayWoMin}">${todayWoMin}</span><small>분</small></div>
+              <div class="ov-hint num">${todayWoVol.toLocaleString()}kg · ${todayWoSets}세트</div>
+            ` : latestWo ? `
+              <div class="ov-mid num">${daysSince(latestWoDate)}</div>
+              <div class="ov-hint num">${calcSessionVolume(latestWo).toLocaleString()}kg · ${calcSessionSets(latestWo)}세트</div>
+            ` : `
+              <div class="ov-mid">기록 없음</div>
+              <div class="ov-hint">첫 운동을 시작해 보세요</div>
+            `}
           </div>
-
-          <div class="stat-card" data-action="nav-tab" data-tab="schedule">
-            <div class="stat-top">
-              <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('calendar', 'ic-lg')}</span>
-              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
-            </div>
-            <div class="stat-label">오늘의 일정</div>
-            <div class="stat-val num">${todayScheduleCount}건</div>
-            <div class="stat-hint num">일정 ${todayEvents.length} · 할 일 ${todayTodos.length}</div>
-          </div>
-
-          <div class="stat-card" data-action="nav-tab" data-tab="diet">
-            <div class="stat-top">
-              <span class="stat-icon" style="background:var(--amber-soft);color:var(--amber);">${ic('utensils', 'ic-lg')}</span>
-              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
-            </div>
-            <div class="stat-label">오늘의 식단</div>
-            <div class="stat-val num">${Math.round(todayKcal).toLocaleString()} kcal</div>
-            <div class="stat-hint num">단백질 ${Math.round(todayPro)}g / ${state.diet.goals.protein}g</div>
-          </div>
-
-          <div class="stat-card" data-action="nav-tab" data-tab="workout">
-            <div class="stat-top">
-              <span class="stat-icon" style="background:var(--purple-soft);color:var(--purple);">${ic('dumbbell', 'ic-lg')}</span>
-              <span class="stat-arrow">${ic('arrowUpRight', 'ic-sm')}</span>
-            </div>
-            <div class="stat-label">최근 운동</div>
-            <div class="stat-val num" style="font-size:${latestWo ? '18px' : '20px'};">${latestWo ? `${calcSessionVolume(latestWo).toLocaleString()} kg` : '-'}</div>
-            <div class="stat-hint num">${latestWo ? `${formatKoShort(latestWoDate)} · ${calcSessionSets(latestWo)}세트` : '미기록'}</div>
+          <div class="card ov-mini tap" data-action="nav-tab" data-tab="budget">
+            <div class="ov-label">이번 달 지출</div>
+            <div class="ov-mid num"><span data-count="${Math.round(monthExpense)}">${Math.round(monthExpense).toLocaleString()}</span><small>원</small></div>
+            <div class="ov-hint num">${monthTx.length}건</div>
           </div>
         </div>
 
-        <section class="card">
+        <section class="card rise" style="--d:4">
+          <div class="ov-row" style="margin-bottom:6px;">
+            <h3 class="ov-sec">오늘 할 일 <span class="num">${todayScheduleCount}</span></h3>
+            <button class="ov-more tap" data-action="nav-tab" data-tab="schedule">일정 ${ic('chevRight', 'ic-sm')}</button>
+          </div>
+          ${todayEvents.map(ev => `
+            <div class="ov-item">
+              <span class="ov-dot" style="background:var(--primary);"></span>
+              <span class="ov-item-text">${esc(ev.title)}</span>
+              ${ev.time ? `<span class="ov-item-meta num">${esc(ev.time)}</span>` : ''}
+            </div>`).join('')}
+          ${todayTodos.map(td => `
+            <button class="ov-item ov-todo" data-action="toggle-todo" data-id="${td.id}">
+              <span class="ov-check"></span>
+              <span class="ov-item-text">${esc(td.text || td.title || '')}</span>
+              ${td.date && td.date < selDate ? `<span class="ov-item-meta" style="color:var(--amber);">미룬 일</span>` : ''}
+            </button>`).join('')}
+          ${todayScheduleCount ? '' : `<p class="ov-empty">오늘 남은 일이 없어요</p>`}
+        </section>
+
+        <section class="card rise ov-feed" style="--d:5">
           <div class="sec-head">
-            <h3 class="sec-title" style="font-size:17px;">최근 기록</h3>
-            <button class="pill-btn sm" style="border:none;background:transparent;color:var(--primary);padding:0;" data-action="nav-tab" data-tab="schedule">일정 ${ic('arrowRight', 'ic-sm')}</button>
+            <h3 class="ov-sec">최근 기록</h3>
+            
           </div>
           ${feed.length ? feed.slice(0, 4).map(item => `
             <div class="feed-row" data-action="nav-tab" data-tab="${item.tab}">
@@ -1485,9 +1629,9 @@
           `).join('') : `<p class="empty-msg">기록 없음</p>`}
         </section>
 
-        <section class="card">
+        <section class="card rise" style="--d:6">
           <div class="sec-head" style="margin-bottom:8px;">
-            <h3 class="sec-title" style="font-size:17px;">최근 7일 흐름</h3>
+            <h3 class="ov-sec">최근 7일 흐름</h3>
             <div class="seg-tabs" style="margin-bottom:0;">
               <button class="seg-btn ${isExpMode ? 'active' : ''}" style="padding:6px 12px;font-size:12.5px;" data-action="flow-tab" data-mode="expense">지출</button>
               <button class="seg-btn ${!isExpMode ? 'active' : ''}" style="padding:6px 12px;font-size:12.5px;" data-action="flow-tab" data-mode="workout">운동</button>
@@ -3519,7 +3663,12 @@
       const tab = state.activeTab || 'overview';
       const pages = { overview: renderOverview, budget: renderBudget, schedule: renderSchedule, diet: renderDiet, workout: renderWorkout, review: renderReview };
       main.innerHTML = backupBannerHtml() + (pages[tab] || renderOverview)();
+      const entering = tab !== lastRenderedTab;
+      lastRenderedTab = tab;
+      main.classList.remove('enter');
+      if (entering) { void main.offsetWidth; main.classList.add('enter'); runCountUp(main); }
     }
+    let lastRenderedTab = null;
 
     checkDateRollover(false);
     autoApplyFixed();
