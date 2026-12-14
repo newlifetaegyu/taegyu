@@ -275,7 +275,7 @@ async function addExercise(p, name) {
     await click(p, '[data-action="save-coach-profile"]');
     const g = await p.evaluate(() => coachInstructionsText());
     check('지침: 목표와 세 가지 답 형식', g.includes('체지방 감량') && g.includes('[하루 평가]') && g.includes('[한달 평가]'), g.slice(0, 80));
-    check('지침: 세션 20세트 안팎 규칙과 평가별 역할', g.includes('18~22') && g.includes('퍼스널 트레이너') && g.includes('헤드 코치'));
+    check('지침: 세션 20세트 안팎 규칙과 평가별 역할', g.includes('18~22') && g.includes('내일 루틴 표') && g.includes('헤드 코치'));
     check('목표·체중이 기록 첫 줄에 반영', (await p.evaluate(() => coachDayText('2026-12-10'))).includes('75kg'));
     check('목표가 새로고침 뒤에도 저장됨', (await state(p)).coach.goal === 'cut');
     await done(p);
