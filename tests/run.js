@@ -260,18 +260,22 @@ async function addExercise(p, name) {
     const p = await openApp(browser, '2026-12-13T19:00:00');
     await nav(p, 'workout');
     check('운동 화면에 AI 코치 카드', (await mainText(p)).includes('AI 코치 평가'));
-    let w = await p.evaluate(() => coachPromptText('workout'));
-    check('운동 평가 글: 기본 목표 린매스업, 기록, 답 형식 포함', w.includes('린매스업') && w.includes('바벨 백 스쿼트') && w.includes('60×10') && w.includes('[답 형식]'), w.slice(0, 80));
+    const day = await p.evaluate(() => coachDayText('2026-12-10'));
+    check('하루 평가: 기록만 짧게 (지침 문구 없음)', day.startsWith('[하루 평가] 12/10') && day.includes('바벨 백 스쿼트') && day.includes('60×10') && !day.includes('[답 형식]'), day.slice(0, 80));
+    const wk = await p.evaluate(() => coachRangeText(7, '2026-12-13'));
+    check('7일 평가: 기간, 주간 세트, 종목 추이 포함', wk.startsWith('[7일 평가]') && wk.includes('주간 세트') && wk.includes('바벨 백 스쿼트'), wk.slice(0, 80));
+    const mo = await p.evaluate(() => coachRangeText(30, '2026-12-13'));
+    check('한달 평가: 주별 식단 평균', mo.startsWith('[한달 평가]') && mo.includes('~ 2일'), mo.slice(0, 80));
+    check('버튼 3개 (하루·7일·한달)', (await p.locator('[data-action="coach-copy"]').count()) === 3);
+    await p.evaluate(() => { state.workout.selectedDate = '2026-12-10'; render(); }); await p.clock.runFor(300);
+    check('지난 날짜를 고르면 버튼이 그 날짜로', (await p.locator('[data-action="coach-copy"][data-kind="day"]').innerText()).includes('12/10') && (await p.locator('[data-action="coach-copy"][data-kind="day"]').getAttribute('data-date')) === '2026-12-10');
     await click(p, '[data-action="open-coach-profile"]');
     await p.selectOption('#mCoachGoal', 'cut'); await p.fill('#mCoachWeight', '75');
     await click(p, '[data-action="save-coach-profile"]');
-    await nav(p, 'diet');
-    const d = await p.evaluate(() => coachPromptText('diet'));
-    check('목표·체중 바꾸면 식단 평가 글에 반영', d.includes('체지방 감량') && d.includes('체중 75kg') && d.includes('스포츠 영양사'), d.slice(0, 80));
+    const g = await p.evaluate(() => coachInstructionsText());
+    check('지침: 목표와 세 가지 답 형식', g.includes('체지방 감량') && g.includes('[하루 평가]') && g.includes('[한달 평가]'), g.slice(0, 80));
+    check('목표·체중이 기록 첫 줄에 반영', (await p.evaluate(() => coachDayText('2026-12-10'))).includes('75kg'));
     check('목표가 새로고침 뒤에도 저장됨', (await state(p)).coach.goal === 'cut');
-    const t = await p.evaluate(() => todayCoachText());
-    check('오늘 평가 글: 오늘 식단·운동·최근 7일·답 형식 포함', t.includes('[오늘 식단]') && t.includes('[오늘 운동]') && t.includes('최근 7일 운동한 부위') && t.includes('전체 6줄 이내'), t.slice(0, 80));
-    check('오늘 평가 버튼이 두 화면에 있음', (await p.locator('[data-action="coach-copy"][data-kind="today"]').count()) === 1);
     await done(p);
   }
 
