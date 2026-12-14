@@ -262,6 +262,7 @@ async function addExercise(p, name) {
     check('운동 화면에 AI 코치 카드', (await mainText(p)).includes('AI 코치 평가'));
     const day = await p.evaluate(() => coachDayText('2026-12-10'));
     check('하루 평가: 기록만 짧게 (지침 문구 없음)', day.startsWith('[하루 평가] 12/10') && day.includes('바벨 백 스쿼트') && day.includes('60×10') && !day.includes('[답 형식]'), day.slice(0, 80));
+    check('하루 평가: 다음 날 추천용 정보 (부위별 휴식, 종목 최근 기록)', day.includes('[다음 날 추천용]') && day.includes('하체 오늘') && day.includes('종목별 최근 기록'), day.slice(-120));
     const wk = await p.evaluate(() => coachRangeText(7, '2026-12-13'));
     check('7일 평가: 기간, 주간 세트, 종목 추이 포함', wk.startsWith('[7일 평가]') && wk.includes('주간 세트') && wk.includes('바벨 백 스쿼트'), wk.slice(0, 80));
     const mo = await p.evaluate(() => coachRangeText(30, '2026-12-13'));
@@ -274,6 +275,7 @@ async function addExercise(p, name) {
     await click(p, '[data-action="save-coach-profile"]');
     const g = await p.evaluate(() => coachInstructionsText());
     check('지침: 목표와 세 가지 답 형식', g.includes('체지방 감량') && g.includes('[하루 평가]') && g.includes('[한달 평가]'), g.slice(0, 80));
+    check('지침: 세션 20세트 안팎 규칙과 평가별 역할', g.includes('18~22') && g.includes('퍼스널 트레이너') && g.includes('헤드 코치'));
     check('목표·체중이 기록 첫 줄에 반영', (await p.evaluate(() => coachDayText('2026-12-10'))).includes('75kg'));
     check('목표가 새로고침 뒤에도 저장됨', (await state(p)).coach.goal === 'cut');
     await done(p);
