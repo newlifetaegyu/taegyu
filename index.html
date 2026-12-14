@@ -580,6 +580,8 @@
     body { touch-action: manipulation; }
     /* 아이폰 홈 화면 앱: 내용이 화면보다 짧으면 하단 탭바가 위로 떠오르는 문제가 있어, 모든 화면을 화면 높이보다 1px 길게 둔다 */
     body { min-height: calc(100vh + 1px); min-height: calc(100lvh + 1px); }
+    /* 본문 영역 자체를 실제 화면 높이(--app-h, 스크립트가 잰 값)만큼 채운다. 내용이 적어도 화면이 꽉 찬 상태가 된다 */
+    .container { min-height: calc(var(--app-h, 100vh) + 1px); }
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: none; }
     @media (prefers-reduced-motion: reduce) {
@@ -3551,6 +3553,17 @@
     applyTheme();
     render();
     // 홈 화면 앱(PWA): 인터넷이 없어도 열리게 앱 파일을 저장해 둔다
+    // 실제 화면 높이를 재서 --app-h로 넘긴다 (아이폰 홈 화면 앱은 100vh 값이 실제와 다를 때가 있다)
+    // 상단 바 높이를 빼서, 짧은 화면은 딱 1px만 스크롤되게 한다
+    function syncAppHeight() {
+      const top = document.querySelector('.topbar');
+      document.documentElement.style.setProperty('--app-h', (window.innerHeight - (top ? top.offsetHeight : 0)) + 'px');
+    }
+    syncAppHeight();
+    window.addEventListener('resize', syncAppHeight);
+    window.addEventListener('orientationchange', () => setTimeout(syncAppHeight, 300));
+    window.addEventListener('pageshow', syncAppHeight);
+
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
     }
