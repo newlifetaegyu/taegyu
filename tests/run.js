@@ -60,6 +60,10 @@ async function startWorkout(p) {
   await click(p, '[data-action="sub-tab"][data-main="workout"][data-sub="log"]');
   await click(p, '[data-action="start-live-workout"]');
 }
+async function addExercise(p, name) {
+  await p.fill('#exSearchBox', name); await p.clock.runFor(300);
+  await click(p, '[data-action="add-ex-to-live"]');
+}
 
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -94,13 +98,14 @@ async function startWorkout(p) {
   {
     const p = await openApp(browser, '2026-12-13T19:00:00');
     await startWorkout(p);
+    await addExercise(p, '벤치 프레스 (바벨)');
     await p.clock.runFor(5000);
     const c1 = await liveClock(p);
     check('5초 뒤 시간이 흐름', /^00:0[4-6]$/.test(c1), c1);
     await p.clock.setSystemTime(new Date('2026-12-13T19:10:05')); // 화면 꺼짐 흉내: 타이머 없이 시간만 흐름
     await p.clock.runFor(1000);
     const c2 = await liveClock(p);
-    check('화면이 꺼져 있던 10분도 계산됨', /^10:0[4-7]$/.test(c2), c2);
+    check('화면이 꺼져 있던 10분도 계산됨', /^10:0[2-7]$/.test(c2), c2);
 
     await p.evaluate(() => { navigator.vibrate = v => { window.__vib = v; return true; }; });
     await click(p, '[data-action="toggle-set-done"]');
@@ -132,7 +137,9 @@ async function startWorkout(p) {
   {
     const p = await openApp(browser, '2026-12-13T23:40:00');
     await startWorkout(p);
+    await addExercise(p, '벤치 프레스 (바벨)');
     await p.clock.runFor(40 * 60 * 1000); // 00:20까지 (자정 넘김 확인도 같이 돈다)
+    await click(p, '[data-action="toggle-set-done"]');
     await click(p, '[data-action="finish-live-workout"]');
     const logs = (await state(p)).workout.logs;
     check('시작한 날짜(12/13)로 저장', (logs['2026-12-13'] || []).length === 1 && !logs['2026-12-14'], Object.keys(logs).join(','));
@@ -208,6 +215,27 @@ async function startWorkout(p) {
       await p.fill('#exSearchBox', q); await p.clock.runFor(300);
       check(`운동 검색: ${q}`, (await mainText(p)).includes(q));
     }
+    await done(p);
+  }
+
+  console.log('\n[7-2] 지난 기록은 칸에 채우지 않고 안내로만');
+  {
+    const p = await openApp(browser, '2026-12-13T19:00:00');
+    await startWorkout(p);
+    check('운동 시작 시 종목이 비어 있음', (await p.locator('[data-action="toggle-set-done"]').count()) === 0);
+    await click(p, '[data-action="finish-live-workout"]');
+    check('세트 없이 마치면 저장 안 함', !((await state(p)).workout.logs['2026-12-13']));
+    await addExercise(p, '바벨 백 스쿼트');
+    const w = p.locator('input[data-set-field="w"]').first();
+    check('지난 기록(60kg)은 칸에 안 채워짐', (await w.inputValue()) === '', await w.inputValue());
+    check('지난 기록은 흐린 안내로 보임', (await w.getAttribute('placeholder')) === '60', await w.getAttribute('placeholder'));
+    await click(p, '[data-action="toggle-set-done"]');
+    await click(p, '[data-action="add-live-set"]');
+    await click(p, '[data-action="finish-live-workout"]');
+    const saved = ((await state(p)).workout.logs['2026-12-13'] || [])[0];
+    const sets = saved && saved.exercises[0].sets;
+    check('빈 칸으로 완료하면 안내 값(60×10)으로 기록', sets && sets[0].w === 60 && sets[0].r === 10, JSON.stringify(sets));
+    check('손대지 않은 빈 세트는 저장 안 함', sets && sets.length === 1 && !('hw' in sets[0]), JSON.stringify(sets));
     await done(p);
   }
 

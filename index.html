@@ -495,6 +495,7 @@
       margin-bottom: 8px;
       font-size: 12px;
     }
+    .set-input::placeholder { color: var(--text-muted); opacity: 1; }
     .set-input {
       width: 100%;
       height: 36px;
@@ -1976,6 +1977,11 @@
       return null;
     }
 
+    // 새 종목의 세트: 칸은 비워 두고, 지난 기록은 흐린 안내 글씨(hw, hr)로만 보여준다
+    function blankSets(prev, defW, defR) {
+      if (prev && prev.sets.length) return prev.sets.map(s => ({ w: '', r: '', hw: s.w, hr: s.r, done: false }));
+      return [{ w: '', r: '', hw: defW, hr: defR, done: false }];
+    }
     function isOverload(curSet, prevSet) {
       if (!prevSet) return false;
       const cw = Number(curSet.w) || 0, cr = Number(curSet.r) || 0;
@@ -2065,8 +2071,8 @@
                       <span class="num" style="text-align:center;color:var(--text-sub);font-size:11.5px;">
                         ${prevText}<span id="up_${exIdx}_${sIdx}">${up ? '<span class="up-tag">+UP</span>' : ''}</span>
                       </span>
-                      <input type="number" step="0.5" class="set-input num" value="${st.w}" data-set-field="w" data-ex="${exIdx}" data-set="${sIdx}" />
-                      <input type="number" class="set-input num" value="${st.r}" data-set-field="r" data-ex="${exIdx}" data-set="${sIdx}" />
+                      <input type="number" step="0.5" class="set-input num" value="${st.w}" placeholder="${st.hw ?? ''}" data-set-field="w" data-ex="${exIdx}" data-set="${sIdx}" />
+                      <input type="number" class="set-input num" value="${st.r}" placeholder="${st.hr ?? ''}" data-set-field="r" data-ex="${exIdx}" data-set="${sIdx}" />
                       <div style="display:flex;gap:4px;justify-content:center;">
                         <button class="set-check ${st.done ? 'done' : ''}" data-action="toggle-set-done" data-ex="${exIdx}" data-set="${sIdx}">${ic('check', 'ic-sm')}</button>
                         <button class="set-check" style="width:24px;border:none;background:transparent;" data-action="del-live-set" data-ex="${exIdx}" data-set="${sIdx}">${ic('x', 'ic-sm')}</button>
@@ -3263,8 +3269,7 @@
         ui.liveSession = liveInit({
           elapsedSec: 0, paused: false, restSec: 0,
           exercises: (rt.exercises || []).map(ex => {
-            const prev = getPreviousSetsForExercise(ex.name);
-            const sets = prev ? prev.sets.map(s => ({ w: s.w, r: s.r, done: false })) : [{ w: ex.defW || 20, r: ex.defR || 10, done: false }];
+            const sets = blankSets(getPreviousSetsForExercise(ex.name), ex.defW || 20, ex.defR || 10);
             return { name: ex.name, part: ex.part, restTarget: 90, note: '', sets };
           })
         });
@@ -3292,12 +3297,7 @@
         state.activeTab = 'workout';
         state.subTabs.workout = 'log';
         ui.editingWorkoutId = null;
-        const firstPrev = getPreviousSetsForExercise('벤치 프레스 (바벨)');
-        const firstSets = firstPrev ? firstPrev.sets.map(s => ({ w: s.w, r: s.r, done: false })) : [{ w: 60, r: 10, done: false }];
-        ui.liveSession = liveInit({
-          elapsedSec: 0, paused: false, restSec: 0,
-          exercises: [{ name: '벤치 프레스 (바벨)', part: '가슴', restTarget: 90, note: '', sets: firstSets }]
-        });
+        ui.liveSession = liveInit({ elapsedSec: 0, paused: false, restSec: 0, exercises: [] });
         render(); return;
       }
       if (action === 'edit-workout-sess') {
@@ -3334,8 +3334,7 @@
       if (action === 'add-ex-to-live' && ui.liveSession) {
         const ex = getAllExercises().find(x => x.id === target.dataset.eid);
         if (!ex) return;
-        const prev = getPreviousSetsForExercise(ex.name);
-        const initialSets = prev ? prev.sets.map(s => ({ w: s.w, r: s.r, done: false })) : [{ w: ex.defW, r: ex.defR, done: false }];
+        const initialSets = blankSets(getPreviousSetsForExercise(ex.name), ex.defW, ex.defR);
         ui.liveSession.exercises.push({ name: ex.name, part: ex.part, restTarget: 90, note: '', sets: initialSets });
         showToast(`${ex.name} 추가됨`);
         render(); return;
@@ -3355,8 +3354,8 @@
       }
       if (action === 'add-live-set' && ui.liveSession) {
         const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
-        const last = ex.sets[ex.sets.length - 1] || { w: 20, r: 10 };
-        ex.sets.push({ w: last.w, r: last.r, done: false });
+        const last = ex.sets[ex.sets.length - 1] || { w: '', r: '', hw: 20, hr: 10 };
+        ex.sets.push({ w: '', r: '', hw: last.w !== '' ? last.w : last.hw, hr: last.r !== '' ? last.r : last.hr, done: false });
         render(); return;
       }
       if (action === 'del-live-set' && ui.liveSession) {
@@ -3368,6 +3367,9 @@
         const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
         const st = ex.sets[Number(target.dataset.set)];
         st.done = !st.done;
+        // 빈 칸인 채로 완료를 누르면 흐린 안내 값(지난 기록)을 그대로 쓴다
+        if (st.done && st.w === '') st.w = Number(st.hw) || 0;
+        if (st.done && st.r === '') st.r = Number(st.hr) || 0;
         if (st.done) { ui.liveSession.restEnd = Date.now() + (ex.restTarget || 90) * 1000; ui.liveSession.restSec = ex.restTarget || 90; }
         render(); return;
       }
@@ -3377,8 +3379,15 @@
         const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         liveSync();
         const durMin = Math.max(1, Math.round(ui.liveSession.elapsedSec / 60));
+        // 빈 세트(값도 없고 완료도 안 한 것)는 버리고, 안내용 값(hw, hr)은 저장하지 않는다
+        const exercises = ui.liveSession.exercises.map(ex => ({
+          ...ex,
+          sets: ex.sets.filter(st => st.done || st.w !== '' || st.r !== '')
+            .map(({ hw, hr, ...st }) => ({ ...st, w: Number(st.w) || 0, r: Number(st.r) || 0 }))
+        })).filter(ex => ex.sets.length);
+        if (!exercises.length) { showToast('기록한 세트가 없어요'); return; }
         if (!state.workout.logs[dStr]) state.workout.logs[dStr] = [];
-        const sessionObj = { id: ui.editingWorkoutId || ('wo_' + Date.now()), time: timeStr, durationMin: durMin, exercises: ui.liveSession.exercises };
+        const sessionObj = { id: ui.editingWorkoutId || ('wo_' + Date.now()), time: timeStr, durationMin: durMin, exercises };
         if (ui.editingWorkoutId) {
           const idx = state.workout.logs[dStr].findIndex(x => x.id === ui.editingWorkoutId);
           if (idx > -1) state.workout.logs[dStr][idx] = sessionObj;
@@ -3460,7 +3469,7 @@
         const exIdx = Number(inp.dataset.ex), sIdx = Number(inp.dataset.set);
         const ex = ui.liveSession.exercises[exIdx];
         const st = ex.sets[sIdx];
-        st[inp.dataset.setField] = Number(inp.value) || 0;
+        st[inp.dataset.setField] = inp.value === '' ? '' : (Number(inp.value) || 0);
         const volEl = document.getElementById('liveVolVal');
         if (volEl) volEl.textContent = calcSessionVolume(ui.liveSession).toLocaleString() + ' kg';
         const prev = getPreviousSetsForExercise(ex.name);
