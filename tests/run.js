@@ -5,7 +5,17 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const APP = 'file://' + path.resolve(__dirname, '..', 'index.html');
+const http = require('http');
+// file://로 열면 Chromium이 새로고침 직전의 localStorage 저장을 가끔 잃는다(실제 사이트에선 안 생김).
+// 그래서 작은 내장 서버로 실제 주소처럼 연다. 설치할 것은 없다.
+const ROOT = path.resolve(__dirname, '..');
+const server = http.createServer((req, res) => {
+  const file = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': file.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+let APP = '';
 const FIXTURE = fs.readFileSync(path.join(__dirname, 'fixture.json'), 'utf8');
 const KEY = 'heo_taegyu_growth_journal_v4';
 const LIVE_KEY = 'heo_taegyu_live_session_v1';
@@ -50,6 +60,8 @@ async function startWorkout(p) {
 }
 
 (async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  APP = `http://127.0.0.1:${server.address().port}/index.html`;
   const browser = await chromium.launch();
   const allErrors = [];
   const done = async p => { allErrors.push(...p.errors); await p.context().close(); };
@@ -215,6 +227,7 @@ async function startWorkout(p) {
 
   check('전체 테스트 중 페이지 오류 없음', allErrors.length === 0, allErrors.join(' | '));
   await browser.close();
+  server.close();
   console.log(`\n결과: 통과 ${passed} / 실패 ${failed}`);
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
