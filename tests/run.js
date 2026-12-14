@@ -269,6 +269,9 @@ async function addExercise(p, name) {
     const d = await p.evaluate(() => coachPromptText('diet'));
     check('목표·체중 바꾸면 식단 평가 글에 반영', d.includes('체지방 감량') && d.includes('체중 75kg') && d.includes('스포츠 영양사'), d.slice(0, 80));
     check('목표가 새로고침 뒤에도 저장됨', (await state(p)).coach.goal === 'cut');
+    const t = await p.evaluate(() => todayCoachText());
+    check('오늘 평가 글: 오늘 식단·운동·최근 7일·답 형식 포함', t.includes('[오늘 식단]') && t.includes('[오늘 운동]') && t.includes('최근 7일 운동한 부위') && t.includes('오늘 점수'), t.slice(0, 80));
+    check('오늘 평가 버튼이 두 화면에 있음', (await p.locator('[data-action="coach-copy"][data-kind="today"]').count()) === 1);
     await done(p);
   }
 

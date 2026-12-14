@@ -668,7 +668,8 @@
     .wo-clock { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-top: 14px; }
     .wo-ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .wo-rest { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
-    .coach-copy { width: 100%; height: 48px; margin-top: 14px; }
+    .coach-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .coach-copy { width: 100%; height: 48px; }
     .wc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 2px; }
     .wc-dow { text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted); padding-bottom: 4px; }
     .wc-dow.sun { color: var(--red); }
@@ -2178,6 +2179,72 @@
         '6. 다음 평가 때 확인할 숫자 1개'
       ].join('\n');
     }
+    // 오늘 하루 평가: 오늘 식단·운동·할 일과 최근 7일 흐름을 한 글로 정리한다
+    function todayCoachText() {
+      const today = getTodayStr(), g = COACH_GOALS[state.coach.goal] || COACH_GOALS.leanbulk, gl = state.diet.goals, w = coachWeight();
+      const now = new Date(), hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const L = [];
+      L.push(`[오늘: ${coachMd(today)}, 지금 ${hhmm}] (하루가 아직 안 끝났으면 남은 시간에 할 수 있는 것도 알려 줘)`);
+      // 식단
+      const ms = state.diet.logs[today] || [];
+      L.push('', '[오늘 식단]');
+      if (!ms.length) L.push('- 아직 기록 없음');
+      else {
+        const sum = k => Math.round(ms.reduce((a, m) => a + (Number(m[k]) || 0), 0));
+        const t = { cal: sum('cal'), carbs: sum('carbs'), protein: sum('protein'), fat: sum('fat'), sugar: sum('sugar') };
+        L.push(`- 합계: ${t.cal.toLocaleString()}kcal / 목표 ${gl.cal} · 탄 ${t.carbs}/${gl.carbs}g · 단 ${t.protein}/${gl.protein}g${w.now ? ` (${(t.protein / w.now).toFixed(1)}g/kg)` : ''} · 지 ${t.fat}/${gl.fat}g · 당 ${t.sugar}g`);
+        const byMeal = {};
+        ms.forEach(m => (byMeal[m.mealType || '기타'] = byMeal[m.mealType || '기타'] || []).push(m));
+        Object.entries(byMeal).forEach(([k, arr]) => L.push(`- ${k} ${Math.round(arr.reduce((a, m) => a + (Number(m.cal) || 0), 0))}kcal: ${arr.map(m => m.name).join(', ')}`));
+      }
+      // 운동
+      const ws = state.workout.logs[today] || [];
+      L.push('', '[오늘 운동]');
+      if (!ws.length) L.push('- 아직 기록 없음');
+      else [...ws].sort((a, b) => (a.time || '').localeCompare(b.time || '')).forEach(x => {
+        L.push(`- ${x.time ? x.time + ' 시작, ' : ''}${Number(x.durationMin) || 0}분`);
+        (x.exercises || []).forEach(ex => {
+          const sets = (ex.sets || []).filter(st => Number(st.r) > 0);
+          L.push(`  · ${ex.name} (${ex.part || '기타'}): ${sets.map(st => `${st.w}×${st.r}`).join(', ') || '세트 없음'}`);
+        });
+      });
+      // 최근 7일 운동 흐름 (분할·휴식 판단용)
+      const days = coachDates(7);
+      const firstLog = Object.keys(state.workout.logs || {}).filter(d => (state.workout.logs[d] || []).length).sort()[0];
+      L.push('- 최근 7일 운동한 부위: ' + days.filter(d => firstLog && d >= firstLog).map(d => {
+        const parts = [...new Set((state.workout.logs[d] || []).flatMap(x => (x.exercises || []).map(ex => ex.part || '기타')))];
+        return `${coachMd(d)} ${parts.length ? parts.join('·') : '휴식'}`;
+      }).join(', ') + (firstLog && firstLog > days[0] ? ` (앱 기록은 ${coachMd(firstLog)}부터)` : ''));
+      // 어제와 비교
+      const yd = days[5], yms = state.diet.logs[yd] || [];
+      if (yms.length) {
+        const ysum = k => Math.round(yms.reduce((a, m) => a + (Number(m[k]) || 0), 0));
+        L.push('', `[어제 ${coachMd(yd)} 식단] ${ysum('cal').toLocaleString()}kcal · 단 ${ysum('protein')}g`);
+      }
+      // 할 일
+      const td = (state.schedule.todos || []).filter(t => t.date === today);
+      if (td.length) L.push('', `[오늘 할 일] ${td.filter(t => t.done).length}/${td.length} 완료: ${td.map(t => `${t.done ? '완료' : '미완료'} ${t.text}`).join(', ')}`);
+      return [
+        `너는 내추럴 보디빌딩 코치이자 스포츠 영양사다. 아래 내 오늘 하루 기록을 "${g.name}" 목표 기준으로 평가해라.`,
+        '규칙: 빈말 칭찬 없이 숫자 근거로만 말한다. 기록이 없는 항목은 안 한 게 아니라 안 적은 것일 수 있으니 추측이라고 밝힌다. 한국어로 짧게 쓴다.',
+        '',
+        '[평가 기준]',
+        ...g.train.map(x => `- 운동: ${x}`),
+        ...g.diet.map(x => `- 식단: ${x}`),
+        '',
+        '[내 정보]',
+        coachProfileText(),
+        '',
+        L.join('\n'),
+        '',
+        '[답 형식]',
+        '1. 오늘 점수 (10점 만점)와 한 줄 진단',
+        '2. 잘한 것 1개',
+        '3. 부족한 것 2개 (각각 근거 숫자)',
+        '4. 오늘 남은 시간에 할 것 (예: 단백질 몇 g을 무엇으로 채울지). 하루가 끝났으면 생략',
+        '5. 내일 할 것: 운동 부위와 핵심 종목, 식단에서 바꿀 1가지'
+      ].join('\n');
+    }
     function coachCardHtml(kind) {
       const g = COACH_GOALS[state.coach.goal] || COACH_GOALS.leanbulk;
       const isW = kind === 'workout';
@@ -2187,7 +2254,10 @@
               <h3 class="ov-sec">${isW ? 'AI 코치 평가' : 'AI 영양 평가'}</h3>
               <button class="ov-more" data-action="open-coach-profile">${esc(g.name)} ${ic('chevRight', 'ic-sm')}</button>
             </div>
-            <button class="pill-btn primary tap coach-copy" data-action="coach-copy" data-kind="${kind}">${ic('note', 'ic-sm')} 평가 요청 복사</button>
+            <div class="coach-btns">
+              <button class="pill-btn primary tap coach-copy" data-action="coach-copy" data-kind="today">${ic('note', 'ic-sm')} 오늘 평가</button>
+              <button class="pill-btn soft tap coach-copy" data-action="coach-copy" data-kind="${kind}">${isW ? '14일 평가' : '7일 평가'}</button>
+            </div>
           </section>`;
     }
     async function copyText(t) {
@@ -3084,7 +3154,7 @@
       if (action === 'close-drawer') return closeDrawer();
       if (action === 'close-modal') return closeModal();
       if (action === 'coach-copy') {
-        copyText(coachPromptText(target.dataset.kind)).then(ok => showToast(ok ? '복사됐어요. Claude 앱에 붙여 넣으세요' : '복사가 안 됐어요. 한 번 더 눌러 주세요'));
+        copyText(target.dataset.kind === 'today' ? todayCoachText() : coachPromptText(target.dataset.kind)).then(ok => showToast(ok ? '복사됐어요. Claude 앱에 붙여 넣으세요' : '복사가 안 됐어요. 한 번 더 눌러 주세요'));
         return;
       }
       if (action === 'open-coach-profile') return openCoachProfileModal();
