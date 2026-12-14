@@ -640,6 +640,31 @@
     .ov-empty { font-size: 14px; color: var(--text-muted); margin: 10px 0 4px; }
     .tap { transition: transform .15s ease; }
     .tap:active { transform: scale(0.97); }
+    /* 운동 화면 (토스 방향) */
+    .wo-date { display: inline-flex; align-items: center; gap: 8px; border: none; background: none; padding: 0; font: inherit; color: var(--text-muted); cursor: pointer; }
+    .wo-date .ov-date { margin: 0; }
+    .wo-big-btn { width: 100%; height: 52px; margin-top: 18px; font-size: 16px; border-radius: 16px; }
+    .wo-none { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; margin-top: 10px; }
+    .wo-routine { cursor: pointer; }
+    .wo-play { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); flex-shrink: 0; }
+    .wo-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wo-ex-list { margin-top: 14px; border-top: 1px solid var(--border); }
+    .wo-ex { padding: 13px 0; border-bottom: 1px solid var(--border); }
+    .wo-ex:last-child { border-bottom: none; padding-bottom: 0; }
+    .wo-ex-name { font-size: 15px; font-weight: 700; }
+    .wo-ex-name span { font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin-left: 6px; }
+    .wo-ex-sets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .wo-ex-sets span { font-size: 13px; font-weight: 600; color: var(--text-sub); background: var(--surface-2); border-radius: 8px; padding: 5px 9px; }
+    .wo-ex-sets small { font-size: 0.85em; color: var(--text-muted); margin-left: 1px; }
+    .wo-head { padding-bottom: 16px; }
+    .wo-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: wo-pulse 1.4s ease-in-out infinite; }
+    .wo-live-dot.paused { background: var(--text-muted); animation: none; }
+    @keyframes wo-pulse { 50% { opacity: .3; } }
+    .wo-cancel { color: var(--red); }
+    .wo-clock { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-top: 14px; }
+    .wo-ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wo-rest { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+    .wo-ex-title { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
 
     /* 화면 들어올 때 */
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -2005,36 +2030,30 @@
       if (ui.liveSession) {
         const ls = ui.liveSession;
         const liveVol = calcSessionVolume(ls);
-        const liveSets = calcSessionSets(ls);
+        const liveSets = ls.exercises.reduce((a, ex) => a + ex.sets.filter(st => st.done).length, 0); // 운동 중에는 완료한 세트만 센다
         const parts = ['전체', ...WORKOUT_PARTS];
 
         return `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-            <span class="badge badge-blue" style="font-size:12.5px;padding:6px 11px;">실시간 세션</span>
-            <div style="display:flex;gap:6px;">
-              <button class="pill-btn sm soft" data-action="save-live-as-routine">${ic('bookmark', 'ic-sm')} 루틴 저장</button>
-              <button class="pill-btn sm danger" data-action="cancel-live">취소</button>
+          <div class="ov-greet wo-head">
+            <div class="ov-row">
+              <span class="ov-streak"><span class="wo-live-dot ${ls.paused ? 'paused' : ''}"></span>${ls.paused ? '일시정지' : '운동 중'}</span>
+              <div style="display:flex;gap:2px;">
+                <button class="ov-more" data-action="save-live-as-routine">루틴 저장</button>
+                <button class="ov-more wo-cancel" data-action="cancel-live">취소</button>
+              </div>
             </div>
+            <div class="num wo-clock" id="liveClockVal">${formatDurationMMSS(ls.elapsedSec)}</div>
+            <div class="ov-sub num"><b id="liveVolVal">${liveVol.toLocaleString()} kg</b> · ${liveSets}세트 완료</div>
           </div>
 
-          <section class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:14px;">
-              <div style="display:flex;gap:6px;align-items:center;">
-                <button class="pill-btn sm" data-action="toggle-live-pause">${ic(ls.paused ? 'play' : 'pause', 'ic-sm')} ${ls.paused ? '재개' : '정지'}</button>
-                <button class="pill-btn sm num" data-action="adj-live-time" data-sec="-300">-5분</button>
-                <button class="pill-btn sm num" data-action="adj-live-time" data-sec="300">+5분</button>
-              </div>
-              <div style="display:flex;gap:6px;align-items:center;">
-                ${ls.restSec > 0 ? `<button class="pill-btn sm num" style="background:var(--amber-soft);color:var(--amber);border-color:transparent;" data-action="clear-rest">${ic('clock', 'ic-sm')} ${ls.restSec}s</button>` : ''}
-                <button class="pill-btn sm primary" data-action="finish-live-workout">마치기</button>
-              </div>
+          <section class="card wo-ctrl">
+            <div class="wo-ctrl-row">
+              <button class="pill-btn" data-action="toggle-live-pause">${ic(ls.paused ? 'play' : 'pause', 'ic-sm')} ${ls.paused ? '재개' : '정지'}</button>
+              <button class="pill-btn num" data-action="adj-live-time" data-sec="-300">-5분</button>
+              <button class="pill-btn num" data-action="adj-live-time" data-sec="300">+5분</button>
+              ${ls.restSec > 0 ? `<button class="pill-btn num wo-rest" data-action="clear-rest">${ic('clock', 'ic-sm')} ${ls.restSec}s</button>` : ''}
             </div>
-
-            <div class="mini-3" style="text-align:center;">
-              <div><div class="mini-lbl">시간</div><div class="num" id="liveClockVal" style="font-size:20px;font-weight:900;color:var(--primary);">${formatDurationMMSS(ls.elapsedSec)}</div></div>
-              <div><div class="mini-lbl">볼륨</div><div class="num" id="liveVolVal" style="font-size:20px;font-weight:900;">${liveVol.toLocaleString()} kg</div></div>
-              <div><div class="mini-lbl">세트</div><div class="num" style="font-size:20px;font-weight:900;">${liveSets}</div></div>
-            </div>
+            <button class="pill-btn primary wo-big-btn tap" data-action="finish-live-workout">운동 마치기</button>
           </section>
 
           ${ls.exercises.map((ex, exIdx) => {
@@ -2043,10 +2062,9 @@
               <section class="card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
                   <div style="display:flex;align-items:center;gap:10px;">
-                    <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;">${esc(ex.part)}</span>
                     <div>
-                      <div style="font-size:15.5px;font-weight:800;color:var(--primary);">${esc(ex.name)}</div>
-                      <div style="font-size:12px;color:var(--text-sub);">${prev ? prev.date : '첫 기록'}</div>
+                      <div class="wo-ex-title">${esc(ex.name)}</div>
+                      <div class="ov-item-meta">${esc(ex.part)} · ${prev ? '지난 기록 ' + dateLabelKo(prev.date).replace(/ \S+요일$/, '') : '첫 기록'}</div>
                     </div>
                   </div>
                   <button class="pill-btn sm danger" data-action="remove-live-ex" data-ex="${exIdx}">삭제</button>
@@ -2088,7 +2106,7 @@
 
           <section class="card">
             <div class="sec-head" style="margin-bottom:10px;">
-              <h3 class="sec-title" style="font-size:17px;">종목 추가</h3>
+              <h3 class="ov-sec">종목 추가</h3>
               <button class="pill-btn sm soft" data-action="open-custom-ex-modal" data-target="live">${ic('plus', 'ic-sm')} 직접 추가</button>
             </div>
             <input class="input" id="exSearchBox" placeholder="종목 검색" value="${esc(ui.exSearch)}" data-input="ex-search" />
@@ -2105,66 +2123,63 @@
       let subHtml = '';
       if (sub === 'log') {
         const daySessions = state.workout.logs[dStr] || [];
+        const dayMin = daySessions.reduce((a, x) => a + (Number(x.durationMin) || 0), 0);
+        const dayVol = daySessions.reduce((a, x) => a + calcSessionVolume(x), 0);
+        const daySets = daySessions.reduce((a, x) => a + calcSessionSets(x), 0);
+        const lastWo = Object.keys(state.workout.logs || {}).filter(d => d < dStr && (state.workout.logs[d] || []).length).sort().pop();
+        const routines = state.workout.routines;
         subHtml = `
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
-            <button class="pill-btn primary" style="height:46px;font-size:14.5px;" data-action="start-live-workout">${ic('plus', 'ic-sm')} 운동 시작</button>
-            <button class="pill-btn soft" style="height:46px;font-size:14.5px;" data-action="open-routine-modal">${ic('bookmark', 'ic-sm')} 루틴 만들기</button>
-          </div>
+          <section class="card ov-hero rise" style="--d:0;cursor:default;">
+            <div class="ov-label">${dStr === getTodayStr() ? '오늘 운동' : '이날 운동'}</div>
+            ${daySessions.length ? `
+              <div class="ov-big num"><span data-count="${dayMin}">${dayMin.toLocaleString()}</span><small>분</small></div>
+              <div class="ov-sub num"><b>${dayVol.toLocaleString()}kg</b> · ${daySets}세트${daySessions.length > 1 ? ` · ${daySessions.length}번` : ''}</div>
+            ` : `
+              <div class="wo-none">아직 기록이 없어요</div>
+              <div class="ov-sub">${lastWo ? `마지막 운동은 ${daysSince(lastWo)}일 전이에요` : '첫 운동을 기록해 보세요'}</div>
+            `}
+            <button class="pill-btn primary wo-big-btn tap" data-action="start-live-workout">${ic('plus', 'ic-sm')} 운동 시작</button>
+          </section>
 
-          ${state.workout.routines.length ? `
-            <section class="card">
-              <div class="sec-head"><h3 class="sec-title" style="font-size:17px;">저장된 루틴</h3></div>
-              ${state.workout.routines.map(rt => `
-                <div class="feed-row" data-action="start-from-routine" data-id="${rt.id}">
-                  <div class="feed-left">
-                    <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('play')}</span>
-                    <div style="min-width:0;">
-                      <div class="feed-title">${esc(rt.name)}</div>
-                      <div class="feed-meta">${(rt.exercises || []).map(x => x.name).slice(0, 3).join(', ')}${(rt.exercises || []).length > 3 ? ` 외 ${rt.exercises.length - 3}` : ''}</div>
-                    </div>
-                  </div>
-                  <button class="pill-btn sm danger" data-action="del-routine" data-id="${rt.id}">삭제</button>
+          <section class="card rise" style="--d:1;">
+            <div class="ov-row" style="margin-bottom:4px;">
+              <h3 class="ov-sec">루틴</h3>
+              <button class="ov-more" data-action="open-routine-modal">${ic('plus', 'ic-sm')} 만들기</button>
+            </div>
+            ${routines.length ? routines.map(rt => `
+              <div class="ov-item wo-routine tap" data-action="start-from-routine" data-id="${rt.id}">
+                <span class="wo-play">${ic('play', 'ic-sm')}</span>
+                <div style="flex:1;min-width:0;">
+                  <div class="ov-item-text">${esc(rt.name)}</div>
+                  <div class="ov-item-meta wo-ellipsis">${(rt.exercises || []).map(x => esc(x.name)).slice(0, 3).join(', ')}${(rt.exercises || []).length > 3 ? ` 외 ${rt.exercises.length - 3}` : ''}</div>
                 </div>
-              `).join('')}
-            </section>
-          ` : ''}
+                <button class="pill-btn sm danger" data-action="del-routine" data-id="${rt.id}">삭제</button>
+              </div>
+            `).join('') : `<p class="ov-empty">자주 하는 운동을 루틴으로 저장하면 한 번에 시작할 수 있어요</p>`}
+          </section>
 
-          <div class="sec-head"><h3 class="sec-title num" style="font-size:17px;">${dStr} 기록 (${daySessions.length})</h3></div>
-
-          ${daySessions.length ? daySessions.map(sess => `
-            <section class="card">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+          ${daySessions.map((sess, i) => `
+            <section class="card rise" style="--d:${i + 2};">
+              <div class="ov-row" style="align-items:flex-start;">
                 <div>
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <strong class="num" style="font-size:16.5px;">${esc(sess.time || '')} 세션</strong>
-                    <span class="badge badge-green num">${sess.durationMin || 0}분</span>
-                  </div>
-                  <div class="num" style="font-size:13px;color:var(--text-sub);margin-top:2px;">${calcSessionVolume(sess).toLocaleString()} kg · ${calcSessionSets(sess)}세트</div>
+                  <div class="ov-sec num">${esc(sess.time || '')} · ${sess.durationMin || 0}분</div>
+                  <div class="ov-hint num">${calcSessionVolume(sess).toLocaleString()}kg · ${calcSessionSets(sess)}세트</div>
                 </div>
                 <div style="display:flex;gap:6px;">
                   <button class="pill-btn sm soft" data-action="edit-workout-sess" data-id="${sess.id}">수정</button>
                   <button class="pill-btn sm danger" data-action="del-workout-sess" data-id="${sess.id}">삭제</button>
                 </div>
               </div>
-
-              ${(sess.exercises || []).map(ex => `
-                <div style="padding:13px;border-radius:16px;background:var(--surface-2);margin-bottom:9px;">
-                  <div style="margin-bottom:8px;">
-                    <strong style="font-size:15px;color:var(--primary);">${esc(ex.name)}</strong>
-                    <span style="font-size:12px;color:var(--text-sub);margin-left:6px;">${esc(ex.part || '')}</span>
+              <div class="wo-ex-list">
+                ${(sess.exercises || []).map(ex => `
+                  <div class="wo-ex">
+                    <div class="wo-ex-name">${esc(ex.name)}<span>${esc(ex.part || '')}</span></div>
+                    <div class="wo-ex-sets num">${(ex.sets || []).map(st => `<span>${st.w}<small>kg</small> × ${st.r}</span>`).join('')}</div>
                   </div>
-                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                    ${(ex.sets || []).map((st, idx) => `
-                      <span class="set-badge num">
-                        <span style="color:var(--text-muted);">${idx + 1}</span>
-                        <span>${st.w}kg × ${st.r}</span>
-                      </span>
-                    `).join('')}
-                  </div>
-                </div>
-              `).join('')}
+                `).join('')}
+              </div>
             </section>
-          `).join('') : `<section class="card"><p class="empty-msg">운동 기록 없음</p></section>`}
+          `).join('')}
         `;
       } else {
         // 부위별 PR 정리
@@ -2206,7 +2221,7 @@
           ${activeParts.length ? activeParts.map(part => `
             <section class="card">
               <div class="sec-head">
-                <h3 class="sec-title" style="font-size:17px;">${esc(part)}</h3>
+                <h3 class="ov-sec">${esc(part)}</h3>
                 <span class="badge badge-blue num">${grouped[part].length}종목</span>
               </div>
               ${grouped[part].map(info => `
@@ -2227,9 +2242,8 @@
       }
 
       return `
-        <h1 class="page-title">운동 기록</h1>
-        <div style="margin-bottom:14px;">
-          <button class="pill-btn num" data-action="open-workout-date">${ic('calendar', 'ic-sm')} ${formatDotDate(dStr)}</button>
+        <div class="ov-greet" style="padding-bottom:16px;">
+          <button class="wo-date tap" data-action="open-workout-date"><span class="ov-date">${dateLabelKo(dStr)}</span>${ic('calendar', 'ic-sm')}</button>
         </div>
         <div>
           <div class="seg-tabs">
