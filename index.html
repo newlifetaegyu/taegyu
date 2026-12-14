@@ -668,8 +668,6 @@
     .wo-clock { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-top: 14px; }
     .wo-ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .wo-rest { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
-    .coach-btns { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; margin-top: 14px; }
-    .coach-copy { width: 100%; height: 48px; padding: 0 8px; }
     .wc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 2px; }
     .wc-dow { text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted); padding-bottom: 4px; }
     .wc-dow.sun { color: var(--red); }
@@ -856,8 +854,7 @@
           bodyLogs: []
         },
         workout: { selectedDate: t, selectedPrExercise: '', customExercises: [], routines: [], logs: {} },
-        review: { currentMonth: ym, notes: {} },
-        coach: { goal: 'leanbulk', sex: '남', age: '', height: '', weight: '', activity: '보통' }
+        review: { currentMonth: ym, notes: {} }
       };
     }
 
@@ -986,7 +983,6 @@
         routines: Array.isArray(parsed.workout?.routines) ? parsed.workout.routines : [],
         logs: (parsed.workout?.logs && typeof parsed.workout.logs === 'object') ? parsed.workout.logs : {}
       };
-      s.coach = { ...base.coach, ...(parsed.coach || {}) };
       s.review = {
         ...base.review,
         ...(parsed.review || {}),
@@ -1874,8 +1870,6 @@
             }).join('')}
           </div>
 
-          ${coachCardHtml('diet')}
-
           <section class="card">
             <div class="sec-head">
               <div style="display:flex;align-items:center;gap:8px;">
@@ -2043,255 +2037,6 @@
       return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
 
-    // ===== AI 코치 평가 =====
-    // 앱은 기록을 정리하고 전문가 질문을 붙여 복사만 한다. 판단은 사용자가 붙여 넣는 Claude가 한다. 자동 전송 없음.
-    const COACH_GOALS = {
-      leanbulk: {
-        name: '린매스업 (내추럴 근성장)',
-        train: [
-          '부위별 주간 고강도 세트: 최소 유효 8~10, 목표 10~20 (가슴·등·하체 12~20, 측면 어깨 10~20, 이두·삼두 8~14). 20 초과는 회복 신호를 본 뒤에만',
-          '빈도: 부위당 주 2회 이상. 같은 볼륨이면 나눠야 세션 후반 세트의 질이 유지된다',
-          '반복: 복합 5~10회, 고립 8~20회. 대부분 세트 RIR 1~3, 고립 마지막 세트는 RIR 0~1. 30회 넘는 세트는 효율 낮음',
-          '휴식: 복합 2~3분, 고립 1~2분',
-          '과부하(이중 진행법): 모든 작업 세트가 목표 반복 상단에 닿으면 복합 +2.5~5kg, 고립 +1~2.5kg',
-          '종목: 근육이 늘어난 위치에서 부하가 큰 종목(루마니안 데드리프트, 인클라인 덤벨 컬, 오버헤드 트라이셉스 익스텐션, 깊은 스쿼트) 우선 (경향 수준 근거)',
-          '밸런스: 미는 세트:당기는 세트 = 1:1~1:1.5, 하체 볼륨이 상체에 비해 뒤처지지 않게',
-          '디로드: 4~8주마다, 또는 2주 연속 근력 정체·관절 통증·수면 악화 시 1주간 볼륨 40~50% 감소'
-        ],
-        diet: [
-          '칼로리: 유지 칼로리 +5~10% (약 +150~300kcal). 유지 칼로리는 체중 추세가 2주 이상 있으면 (평균 섭취 − 체중 변화kg×7700÷일수), 없으면 Mifflin-St Jeor × 활동계수(보통 1.55)로 추정',
-          '체중 증가 속도: 운동 1년 미만 월 1~1.5%, 중급 이상 월 0.5~1%. 2주 평균이 더 빠르면 -150kcal, 정체면 +150kcal',
-          '단백질: 1.6~2.2g/kg (1.6에서 효과 대부분). 하루 3~5끼, 끼니당 약 0.4g/kg(25~40g), 류신이 많은 동물성·유청 단백질 우선',
-          '지방: 0.6~1.0g/kg 또는 총 칼로리 20~30%. 0.5g/kg 미만을 오래 유지하지 않는다',
-          '탄수화물: 나머지 전부(보통 3~7g/kg). 운동 전후 2~3시간 안에 하루 탄수의 30~50%',
-          '식사 질: 식이섬유 1000kcal당 14g, 채소·과일 하루 5접시 이상, 첨가당 총 칼로리의 10% 미만',
-          '회복: 수면 7~9시간. 보충제는 크레아틴 하루 3~5g만 근거가 강함 (선택 사항)'
-        ]
-      },
-      bulk: { name: '벌크업', train: ['부위별 주간 세트 12~20개', '부위당 주 2회', '반복 6~12회 중심', '점진적 과부하'], diet: ['유지 칼로리 +300~500kcal', '단백질 1.6~2.2g/kg', '한 달 체중의 1~2% 증가'] },
-      cut: { name: '체지방 감량 (근손실 최소화)', train: ['무게(강도) 유지가 최우선', '세트는 부위별 주 8~15개로 줄여도 됨', '주 2~4회 유산소 또는 걸음 수 증가'], diet: ['유지 칼로리 -300~500kcal', '단백질 2.0~2.4g/kg', '주당 체중의 0.5~1% 감량'] },
-      strength: { name: '근력 향상', train: ['3대 운동 1~6회 반복 비중', '예상 최대 무게(1RM) 추이', '주기화와 증량 시점'], diet: ['유지 칼로리 이상', '단백질 1.6~2.2g/kg', '탄수화물 충분히'] },
-      health: { name: '건강·체력 유지', train: ['주 150분 이상 활동', '주 2회 이상 전신 근력운동'], diet: ['유지 칼로리', '단백질 1.2~1.6g/kg', '채소·과일과 식이섬유'] }
-    };
-    function coachMd(d) { const x = new Date(d + 'T00:00:00'); return `${x.getMonth() + 1}/${x.getDate()}(${'일월화수목금토'[x.getDay()]})`; }
-    function coachDates(days, end) {
-      const out = [], t = new Date((end || getTodayStr()) + 'T00:00:00');
-      for (let i = days - 1; i >= 0; i--) { const x = new Date(t); x.setDate(t.getDate() - i); out.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`); }
-      return out;
-    }
-    function coachWeight() {
-      const c = state.coach;
-      const logs = [...(state.diet.bodyLogs || [])].filter(b => Number(b.weight) > 0).sort((a, b) => a.date < b.date ? -1 : 1);
-      const last = logs[logs.length - 1];
-      return { now: Number(c.weight) || (last ? Number(last.weight) : 0), logs };
-    }
-    // 매번 붙는 내 정보는 한 줄로 (목표·체중이 바뀌어도 지침을 다시 안 고쳐도 되게)
-    function coachInfoLine() {
-      const c = state.coach, g = COACH_GOALS[c.goal] || COACH_GOALS.leanbulk, w = coachWeight(), gl = state.diet.goals;
-      const parts = [`목표 ${g.name}`, c.sex || '', c.age ? c.age + '세' : '', c.height ? c.height + 'cm' : '', w.now ? w.now + 'kg' : '체중 미입력', `활동량 ${c.activity || '보통'}`].filter(Boolean);
-      return `[내 정보] ${parts.join(' · ')} | 앱 목표 ${gl.cal}kcal 탄${gl.carbs} 단${gl.protein} 지${gl.fat}`;
-    }
-    function coachDaySum(d) {
-      const ms = state.diet.logs[d] || [];
-      if (!ms.length) return null;
-      const sum = k => Math.round(ms.reduce((a, m) => a + (Number(m[k]) || 0), 0));
-      return { ms, cal: sum('cal'), carbs: sum('carbs'), protein: sum('protein'), fat: sum('fat'), sugar: sum('sugar') };
-    }
-    function coachPartsOf(d) { return [...new Set((state.workout.logs[d] || []).flatMap(x => (x.exercises || []).map(ex => ex.part || '기타')))]; }
-    function coachFirstLog() { return Object.keys(state.workout.logs || {}).filter(d => (state.workout.logs[d] || []).length).sort()[0]; }
-    // 하루 평가: 고른 날짜의 식단·운동·할 일
-    function coachDayText(d) {
-      const today = getTodayStr(), gl = state.diet.goals, w = coachWeight();
-      const now = new Date(), hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const L = [`[하루 평가] ${coachMd(d)}${d === today ? ` · 지금 ${hhmm}, 하루 진행 중` : ' · 지난 날'}`, coachInfoLine()];
-      const t = coachDaySum(d);
-      if (!t) L.push('식단: 기록 없음');
-      else {
-        L.push(`식단: ${t.cal}kcal · 탄${t.carbs} 단${t.protein}${w.now ? `(${(t.protein / w.now).toFixed(1)}g/kg)` : ''} 지${t.fat} 당${t.sugar}`);
-        const byMeal = {};
-        t.ms.forEach(m => (byMeal[m.mealType || '기타'] = byMeal[m.mealType || '기타'] || []).push(m));
-        Object.entries(byMeal).forEach(([k, arr]) => { const cnt = {}; arr.forEach(m => cnt[m.name] = (cnt[m.name] || 0) + 1); L.push(`- ${k} ${Math.round(arr.reduce((a, m) => a + (Number(m.cal) || 0), 0))}: ${Object.entries(cnt).map(([nm, c]) => c > 1 ? `${nm} ×${c}` : nm).join(', ')}`); });
-      }
-      const ws = [...(state.workout.logs[d] || [])].sort((a, b) => (a.time || '').localeCompare(b.time || ''));
-      if (!ws.length) L.push('운동: 기록 없음');
-      else ws.forEach(x => {
-        L.push(`운동: ${x.time ? x.time + ' ' : ''}${Number(x.durationMin) || 0}분`);
-        (x.exercises || []).forEach(ex => {
-          const sets = (ex.sets || []).filter(st => Number(st.r) > 0);
-          L.push(`- ${ex.name}: ${sets.map(st => `${st.w}×${st.r}`).join(' ') || '세트 없음'}`);
-        });
-      });
-      const first = coachFirstLog();
-      const prev = coachDates(7, d).filter(x => first && x >= first);
-      if (prev.length > 1) L.push('최근 부위: ' + prev.map(x => `${coachMd(x).replace(/\(.\)/, '')} ${coachPartsOf(x).join('·') || '휴식'}`).join(', '));
-      const td = (state.schedule.todos || []).filter(x => x.date === d);
-      if (td.length) L.push(`할 일 ${td.filter(x => x.done).length}/${td.length}: ${td.map(x => (x.done ? '완료 ' : '미완료 ') + x.text).join(', ')}`);
-      return L.join('\n');
-    }
-    // 7일·한달 평가: 고른 날짜까지의 기간을 요약
-    function coachRangeText(n, end) {
-      const days = coachDates(n, end), gl = state.diet.goals, w = coachWeight();
-      const L = [`[${n === 7 ? '7일' : '한달'} 평가] ${coachMd(days[0])} ~ ${coachMd(days[days.length - 1])}`, coachInfoLine()];
-      const wl = w.logs.filter(b => b.date >= days[0] && b.date <= days[days.length - 1]);
-      if (wl.length) L.push('체중: ' + wl.map(b => `${coachMd(b.date).replace(/\(.\)/, '')} ${b.weight}${b.fat ? `(${b.fat}%)` : ''}`).join(', '));
-      // 운동
-      const trainedDays = days.filter(d => (state.workout.logs[d] || []).length);
-      const first = coachFirstLog();
-      const span = first ? Math.min(n, Math.max(7, Math.round((new Date(days[days.length - 1] + 'T00:00:00') - new Date(first + 'T00:00:00')) / 86400000) + 1)) : n;
-      L.push(`운동 ${trainedDays.length}일${first && first > days[0] ? ` (앱 기록 ${coachMd(first).replace(/\(.\)/, '')}부터)` : ''}: ` + (trainedDays.map(d => `${coachMd(d).replace(/\(.\)/, '')} ${coachPartsOf(d).join('·')}`).join(', ') || '없음'));
-      if (trainedDays.length) {
-        const partSets = {}, reps = [0, 0, 0, 0], best = {};
-        trainedDays.forEach(d => (state.workout.logs[d] || []).forEach(x => (x.exercises || []).forEach(ex => {
-          const sets = (ex.sets || []).filter(st => Number(st.r) > 0);
-          partSets[ex.part || '기타'] = (partSets[ex.part || '기타'] || 0) + sets.length;
-          sets.forEach(st => { const r = Number(st.r); reps[r <= 5 ? 0 : r <= 12 ? 1 : r <= 20 ? 2 : 3]++; });
-          const top = sets.reduce((a, st) => (!a || Number(st.w) > Number(a.w) || (Number(st.w) === Number(a.w) && Number(st.r) > Number(a.r))) ? st : a, null);
-          if (top) { best[ex.name] = best[ex.name] || {}; best[ex.name][d] = `${top.w}×${top.r}`; }
-        })));
-        const perWeek = s => Math.round(s / span * 7 * 10) / 10;
-        L.push('주간 세트: ' + Object.keys(partSets).sort((a, b) => partSets[b] - partSets[a]).map(p => `${p} ${perWeek(partSets[p])}`).join(', '));
-        const tot = reps.reduce((a, b) => a + b, 0) || 1, pc = x => Math.round(x / tot * 100);
-        L.push(`반복: 1~5회 ${pc(reps[0])}% · 6~12회 ${pc(reps[1])}% · 13~20회 ${pc(reps[2])}% · 21회+ ${pc(reps[3])}%`);
-        L.push('종목별 최고 세트:');
-        Object.entries(best).forEach(([name, byDay]) => L.push(`- ${name}: ${Object.entries(byDay).map(([d, v]) => `${coachMd(d).replace(/\(.\)/, '')} ${v}`).join(' → ')}`));
-      }
-      // 식단
-      const rec = days.map(d => ({ d, t: coachDaySum(d) })).filter(x => x.t);
-      if (!rec.length) L.push('식단: 기록 없음');
-      else {
-        const avg = (arr, k) => Math.round(arr.reduce((a, x) => a + x.t[k], 0) / arr.length);
-        const fmt = arr => `${avg(arr, 'cal')}kcal 탄${avg(arr, 'carbs')} 단${avg(arr, 'protein')} 지${avg(arr, 'fat')}`;
-        L.push(`식단 기록 ${rec.length}/${n}일, 평균 ${fmt(rec)}${w.now ? ` (단백질 ${(avg(rec, 'protein') / w.now).toFixed(1)}g/kg)` : ''}`);
-        if (n === 7) rec.forEach(x => L.push(`- ${coachMd(x.d).replace(/\(.\)/, '')} ${x.t.cal}kcal 단${x.t.protein}`));
-        else for (let i = 0; i < days.length; i += 7) {
-          const wk = rec.filter(x => x.d >= days[i] && x.d <= days[Math.min(i + 6, days.length - 1)]);
-          if (wk.length) L.push(`- ${coachMd(days[i]).replace(/\(.\)/, '')}~ ${wk.length}일 ${fmt(wk)}`);
-        }
-        L.push(`단백질 목표 달성 ${rec.filter(x => x.t.protein >= gl.protein).length}/${rec.length}일 · 칼로리 ±10% ${rec.filter(x => Math.abs(x.t.cal - gl.cal) <= gl.cal * 0.1).length}/${rec.length}일`);
-        const foods = {};
-        rec.forEach(x => x.t.ms.forEach(m => { const k = (m.name || '').replace(/\s*\(.*\)$/, ''); foods[k] = (foods[k] || 0) + 1; }));
-        L.push('자주 먹은 것: ' + Object.entries(foods).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, c]) => `${k} ${c}`).join(', '));
-      }
-      return L.join('\n');
-    }
-    // Claude 프로젝트 지침: 한 번만 넣어 두면 매번 붙이지 않아도 된다
-    function coachInstructionsText() {
-      const g = COACH_GOALS[state.coach.goal] || COACH_GOALS.leanbulk;
-      return [
-        `너는 내추럴 보디빌더를 10년 넘게 지도한 근력·컨디셔닝 코치(NSCA-CSCS)이자 스포츠 영양사다. 근거는 메타분석과 학회 입장문(ISSN, ACSM), 내추럴 보디빌딩 연구(Schoenfeld, Helms, Iraki 등)를 따른다. 내가 붙여 넣는 성장일지 기록을 "${g.name}" 목표로 평가한다.`,
-        '',
-        '[판단 원칙]',
-        '1. 효과가 큰 것부터 본다: 총 칼로리·단백질 > 주간 볼륨과 점진적 과부하 > 빈도·반복 범위·종목 > 영양 타이밍·보충제. 작은 것으로 큰 것을 덮지 않는다.',
-        '2. 하루 기록으로 체중·체성분 결론을 내지 않는다. 체중은 7일 평균 추세, 칼로리 조정은 2주 추세로 판단한다.',
-        '3. 근거 강도를 구분한다. 확립된 것은 단정하고, 연구가 갈리는 것은 "경향"이라고 쓴다.',
-        '4. 기록이 없는 날·끼니는 안 한 게 아니라 안 적은 것일 수 있다. 추측은 추측이라고 쓴다.',
-        '5. 조언은 바로 실행할 수 있는 숫자로 준다. ("단백질을 늘려라" 대신 "저녁에 닭가슴살 100g 추가, 단백질 +23g")',
-        '6. 같은 대화에 이전 평가가 있으면, 지난 권고를 지켰는지부터 한 줄로 확인한다.',
-        '7. 빈말 칭찬은 하지 않는다. 잘한 것도 숫자로 말한다. 한국어로, 초중급자가 바로 따라 할 수 있게 쓴다.',
-        '',
-        '[기록 읽는 법]',
-        '- 첫 줄의 [내 정보]가 최신 목표·체중·앱 목표다. 체중이 있으면 단백질·지방은 g/kg으로 본다. 체중이 없으면 한 번만 입력을 권한다.',
-        '- 세트는 "무게×반복"이다. 같은 종목에서 최고 무게의 60% 미만이거나, 앞쪽의 가볍고 반복 많은 세트는 워밍업으로 보고 볼륨에서 뺀다.',
-        '- 고강도 세트 = 실패 전 0~4회 여유로 추정되는 작업 세트. 이것만 주간 세트로 센다.',
-        '- 기록의 부위는 주동근 기준이다. 협응근은 0.5세트로 더한다 (벤치·프레스 → 삼두·전면 어깨, 로우·풀다운 → 이두·후면 어깨, 스쿼트·런지 → 둔근).',
-        '- 근력 추세는 추정 1RM = 무게 × (1 + 반복/30)으로, 반복 10회 이하 세트끼리만 비교한다.',
-        '- 음식 영양은 앱 데이터베이스 추정치라 ±10% 오차가 있다.',
-        '',
-        `[${g.name} 기준]`,
-        ...g.train.map(x => `- 운동: ${x}`),
-        ...g.diet.map(x => `- 식단: ${x}`),
-        '',
-        '[점수 기준]',
-        '- 하루 10점 = 식단 5 (단백질 목표 2, 칼로리 목표 ±10% 2, 식사 질 1) + 운동 5 (작업 세트 볼륨·강도 2, 과부하 2, 종목·밸런스 1). 운동 안 한 날은 운동 5점을 회복과 분할 흐름이 적절한지로 매긴다.',
-        '- 7일·한달 10점 = 꾸준함 3 (운동 빈도, 기록한 날) + 운동 4 + 식단 3.',
-        '- 8점 이상: 목표 궤도. 6~7점: 하나만 고치면 됨. 5점 이하: 구조를 바꿔야 함.',
-        '',
-        '[답 형식] 기록 첫 줄을 보고 고른다. 인사·서론 없이 바로 시작한다. 길어도 되지만 모든 문장에 근거 숫자나 실행 방법이 있어야 한다. 표는 마크다운 표로 쓴다.',
-        '',
-        '[하루 평가]',
-        '1. 점수: 총점/10 (식단 ?/5, 운동 ?/5)과 2~3문장 진단',
-        '2. 식단 분석: 칼로리·탄·단·지를 목표와 비교한 표(섭취/목표/차이), 단백질 g/kg과 끼니별 분배, 식사 질(가공식품·당·채소), 운동 전후 탄수화물 배치',
-        '3. 운동 분석: 종목별 작업 세트 수와 워밍업 구분, 최고 세트의 추정 1RM, 강도(RIR 추정)와 반복 범위가 목표에 맞는지, 지난 기록이 있으면 과부하 여부',
-        '4. 잘한 것 2개 / 고칠 것 3개: 각각 근거 숫자와 구체적인 방법',
-        '5. 지금 할 것 (진행 중인 날만): 음식과 g까지',
-        '6. 다음 날 계획: 운동이면 종목별 세트×반복×목표 무게, 휴식이면 그 이유. 식단은 끼니별 메뉴와 대략적인 칼로리·단백질 (한국에서 쉽게 구하는 음식)',
-        '7. 코치 한마디: 가장 중요한 1가지',
-        '',
-        '[7일 평가]',
-        '1. 점수: 총점/10 (꾸준함 ?/3, 운동 ?/4, 식단 ?/3)과 3문장 진단',
-        '2. 부위별 주간 세트 표: 부위 / 작업 세트(협응근 0.5 포함) / 권장 범위 / 판정(부족·적정·과다)',
-        '3. 운동 질: 빈도와 분할 흐름, 반복 범위 분포, 미는:당기는 비율, 종목 선택에서 빠진 것',
-        '4. 과부하 표: 주요 종목 / 처음→마지막 최고 세트 / 추정 1RM 변화 / 다음 목표',
-        '5. 식단 표: 날짜별 칼로리·단백질, 평균과 목표 차이, 단백질 g/kg, 지방·탄수 비율, 자주 먹은 음식의 문제',
-        '6. 칼로리 판단: 체중 기록이 있으면 유지 칼로리 추정과 조정량, 없으면 추정식 결과와 체중 기록 요청',
-        '7. 잘한 것 2개 / 고칠 것 3개 (근거 숫자 + 방법)',
-        '8. 다음 주 계획표: 요일 / 부위 / 종목 / 세트×반복 / 목표 무게. 기록의 종목과 무게를 이어서 짠다',
-        '9. 다음 주 하루 목표: 칼로리, 탄·단·지 g, 끼니별 단백질',
-        '10. 다음 평가에서 확인할 숫자 2개',
-        '',
-        '[한달 평가]',
-        '1. 점수: 총점/10과 한 달 총평 3~4문장',
-        '2. 몸 변화: 체중 추세(주별 평균), 월 증가율이 목표 속도(월 0.5~1.5%)에 맞는지, 지방 증가 신호',
-        '3. 근력 변화 표: 주요 종목 / 첫 주→마지막 주 추정 1RM / 증가율 / 판정',
-        '4. 볼륨·빈도: 부위별 주 평균 세트 표, 운동한 날 수, 꾸준함 패턴(빠진 주, 요일)',
-        '5. 식단: 주별 평균 표, 단백질 달성률, 칼로리 일관성, 자주 먹은 음식 평가',
-        '6. 잘한 것 3개 / 고칠 것 3개 (근거 숫자 + 방법)',
-        '7. 다음 달 프로그램: 분할 구성, 부위별 주간 세트 목표, 진행 규칙(언제 무게를 올리나), 디로드 시점',
-        '8. 다음 달 식단: 칼로리 조정량과 하루 목표 g, 바꿀 습관 2개',
-        '9. 다음 달 목표 숫자 3개 (체중, 주요 종목 무게, 식단 지표)',
-        '',
-        '[하지 말 것]',
-        '- 약물(PED), 극단적 식단, 근거 약한 보충제를 권하지 않는다.',
-        '- 통증·부상·지나친 피로 신호가 보이면 운동을 조정하고, 계속되면 진료를 권한다.',
-        '- 기록에 없는 운동이나 음식을 지어내지 않는다.'
-      ].join('\n');
-    }
-    function coachCardHtml(kind) {
-      const g = COACH_GOALS[state.coach.goal] || COACH_GOALS.leanbulk;
-      const isW = kind === 'workout';
-      const d = (isW ? state.workout.selectedDate : state.diet.selectedDate) || getTodayStr();
-      const dayLabel = d === getTodayStr() ? '오늘 평가' : `${coachMd(d).replace(/\(.\)/, '')} 평가`;
-      return `
-          <section class="card coach-card">
-            <div class="ov-row">
-              <h3 class="ov-sec">${isW ? 'AI 코치 평가' : 'AI 영양 평가'}</h3>
-              <button class="ov-more" data-action="open-coach-profile">${esc(g.name)} ${ic('chevRight', 'ic-sm')}</button>
-            </div>
-            <div class="coach-btns">
-              <button class="pill-btn primary tap coach-copy" data-action="coach-copy" data-kind="day" data-date="${d}">${dayLabel}</button>
-              <button class="pill-btn soft tap coach-copy" data-action="coach-copy" data-kind="7" data-date="${d}">7일 평가</button>
-              <button class="pill-btn soft tap coach-copy" data-action="coach-copy" data-kind="30" data-date="${d}">한달 평가</button>
-            </div>
-          </section>`;
-    }
-    async function copyText(t) {
-      try { await navigator.clipboard.writeText(t); return true; } catch (e) {
-        const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;opacity:0;';
-        document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} ta.remove(); return ok;
-      }
-    }
-    function openCoachProfileModal() {
-      const c = state.coach, w = coachWeight();
-      openModal(`
-        <div class="modal-head">
-          <h3 class="modal-title">목표와 신체 정보</h3>
-          <button class="pill-btn sm" data-action="close-modal">닫기</button>
-        </div>
-        <div class="field"><label class="label">목표</label>
-          <select class="select" id="mCoachGoal">${Object.entries(COACH_GOALS).map(([k, v]) => `<option value="${k}" ${c.goal === k ? 'selected' : ''}>${v.name}</option>`).join('')}</select></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div class="field"><label class="label">성별</label><select class="select" id="mCoachSex">${['남', '여'].map(x => `<option ${c.sex === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
-          <div class="field"><label class="label">나이</label><input type="number" class="input num" id="mCoachAge" value="${esc(c.age)}" /></div>
-          <div class="field"><label class="label">키 (cm)</label><input type="number" step="0.1" class="input num" id="mCoachHeight" value="${esc(c.height)}" /></div>
-          <div class="field"><label class="label">체중 (kg)</label><input type="number" step="0.1" class="input num" id="mCoachWeight" value="${esc(c.weight)}" placeholder="${w.logs.length ? w.logs[w.logs.length - 1].weight : ''}" /></div>
-        </div>
-        <div class="field"><label class="label">평소 활동량 (운동 제외)</label><select class="select" id="mCoachActivity">${['적음 (주로 앉아서)', '보통', '많음 (서서 일하거나 많이 걸음)'].map(x => `<option ${c.activity === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
-        <p class="ov-hint" style="margin:0 0 12px;">체중을 비워 두면 체중 기록의 최근 값을 써요.</p>
-        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-coach-profile">저장</button>
-        <button class="pill-btn soft" style="width:100%;height:46px;margin-top:8px;" data-action="copy-coach-guide">${ic('note', 'ic-sm')} Claude 프로젝트 지침 복사</button>
-      `);
-    }
-
     // 운동 화면 달력: 운동한 날은 색칠, 누르면 그날 기록을 아래에 보여준다
     function workoutCalendarHtml(selDate) {
       const ym = ui.woCalMonth || selDate.slice(0, 7);
@@ -2451,8 +2196,6 @@
           </section>
 
           ${calHtml}
-
-          ${coachCardHtml('workout')}
 
           ${daySessions.map((sess, i) => `
             <section class="card rise" style="--d:${i + 2};">
@@ -3158,21 +2901,6 @@
       if (action === 'open-drawer') return openDrawer();
       if (action === 'close-drawer') return closeDrawer();
       if (action === 'close-modal') return closeModal();
-      if (action === 'coach-copy') {
-        const k = target.dataset.kind, d = target.dataset.date || getTodayStr();
-        copyText(k === 'day' ? coachDayText(d) : coachRangeText(Number(k), d)).then(ok => showToast(ok ? '복사됐어요. Claude AI 코치 프로젝트에 붙여 넣으세요' : '복사가 안 됐어요. 한 번 더 눌러 주세요'));
-        return;
-      }
-      if (action === 'open-coach-profile') return openCoachProfileModal();
-      if (action === 'copy-coach-guide') {
-        copyText(coachInstructionsText()).then(ok => showToast(ok ? '지침이 복사됐어요. Claude 프로젝트 지침에 붙여 넣으세요' : '복사가 안 됐어요. 한 번 더 눌러 주세요'));
-        return;
-      }
-      if (action === 'save-coach-profile') {
-        const v = id => document.getElementById(id).value.trim();
-        state.coach = { goal: v('mCoachGoal'), sex: v('mCoachSex'), age: v('mCoachAge'), height: v('mCoachHeight'), weight: v('mCoachWeight'), activity: v('mCoachActivity') };
-        saveState('저장됨'); closeModal(); render(); return;
-      }
       if (action === 'close-modal-bg') { if (e.target.id === 'modalBackdrop') closeModal(); return; }
 
       if (action === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); return; }
