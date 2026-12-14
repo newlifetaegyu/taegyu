@@ -10,9 +10,11 @@ const http = require('http');
 // 그래서 작은 내장 서버로 실제 주소처럼 연다. 설치할 것은 없다.
 const ROOT = path.resolve(__dirname, '..');
 const server = http.createServer((req, res) => {
-  const file = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  let file = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); // GitHub Pages처럼 폴더 주소는 index.html
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { 'Content-Type': file.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream' });
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png' };
+  res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
 });
 let APP = '';
@@ -41,7 +43,7 @@ async function openApp(browser, time, { seed = true } = {}) {
   page.errors = [];
   page.on('pageerror', e => page.errors.push(e.message));
   page.on('dialog', d => d.dismiss());
-  await page.route(/cdn\.jsdelivr\.net/, r => r.abort()); // 글꼴은 테스트에 필요 없음
+  await page.route(/cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/, r => r.abort()); // 글꼴은 테스트에 필요 없음
   await page.clock.install({ time: new Date(time) });
   await page.goto(APP);
   await page.clock.runFor(800);
@@ -223,6 +225,28 @@ async function startWorkout(p) {
     await p.locator('[data-action="del-meal"]').first().click(); await p.clock.runFor(5500);
     check('5초 뒤 알림이 사라짐', (await p.locator('#toast.show').count()) === 0);
     await done(p);
+  }
+
+  console.log('\n[9] 홈 화면 앱 (PWA)');
+  {
+    const ctx = await browser.newContext({ viewport: { width: 400, height: 860 } });
+    await ctx.route(/cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    const p = await ctx.newPage();
+    p.on('pageerror', e => allErrors.push(e.message));
+    await p.goto(APP);
+    const man = await p.evaluate(async () => { const r = await fetch(document.querySelector('link[rel=manifest]').href); return r.ok ? r.json() : null; });
+    check('앱 정보 파일(manifest) 읽힘', !!man && man.display === 'standalone' && man.icons.length >= 2);
+    const icon = await p.evaluate(async () => (await fetch(document.querySelector('link[rel=apple-touch-icon]').href)).headers.get('content-type'));
+    check('아이폰 홈 화면 아이콘은 PNG', icon === 'image/png', icon);
+    const ready = await p.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise(r => setTimeout(() => r(false), 8000))]));
+    check('서비스 워커 설치됨', ready);
+    await p.reload(); await p.waitForTimeout(300);
+    check('서비스 워커가 앱을 맡음', await p.evaluate(() => !!navigator.serviceWorker.controller));
+    await ctx.setOffline(true);
+    await p.reload(); await p.waitForTimeout(500);
+    check('인터넷이 없어도 앱이 열림', await p.evaluate(() => !!document.getElementById('appMain')?.innerHTML.length));
+    await ctx.setOffline(false);
+    await ctx.close();
   }
 
   check('전체 테스트 중 페이지 오류 없음', allErrors.length === 0, allErrors.join(' | '));
