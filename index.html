@@ -668,6 +668,16 @@
     .wo-clock { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-top: 14px; }
     .wo-ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .wo-rest { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+    .wc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 2px; }
+    .wc-dow { text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted); padding-bottom: 4px; }
+    .wc-dow.sun { color: var(--red); }
+    .wc-day { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; padding: 2px 0; border: none; background: none; font: inherit; color: var(--text); cursor: pointer; }
+    .wc-num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; border: 2px solid transparent; }
+    .wc-day.today .wc-num { color: var(--primary); font-weight: 800; }
+    .wc-day.has .wc-num { background: var(--primary); color: #fff; }
+    .wc-day.sel .wc-num { border-color: var(--text); }
+    .wc-part { font-size: 10.5px; line-height: 1; color: var(--text-muted); height: 11px; }
+    .wc-nav { width: 32px; height: 32px; border: none; background: none; }
     .wo-ex-title { font-size: 17px; font-weight: 700; letter-spacing: -0.03em; }
 
     /* 화면 들어올 때 */
@@ -914,6 +924,7 @@
       foodSearch: '',
       foodCat: '전체',
       exSearch: '',
+      woCalMonth: null, // 운동 달력에서 보고 있는 달 (없으면 선택한 날짜의 달)
       exPart: '전체',
       prPart: '전체',
       liveSession: null,
@@ -2026,6 +2037,41 @@
       return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
 
+    // 운동 화면 달력: 운동한 날은 색칠, 누르면 그날 기록을 아래에 보여준다
+    function workoutCalendarHtml(selDate) {
+      const ym = ui.woCalMonth || selDate.slice(0, 7);
+      const [y, m] = ym.split('-').map(Number);
+      const firstDow = new Date(y, m - 1, 1).getDay();
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const todayStr = getTodayStr();
+      let count = 0;
+      let cells = ['일', '월', '화', '수', '목', '금', '토'].map((d, i) => `<div class="wc-dow ${i === 0 ? 'sun' : ''}">${d}</div>`).join('');
+      for (let i = 0; i < firstDow; i++) cells += '<div></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dStr = `${ym}-${String(d).padStart(2, '0')}`;
+        const wos = state.workout.logs[dStr] || [];
+        const part = wos.length ? ((wos[0].exercises || [])[0] || {}).part || '운동' : '';
+        if (wos.length) count++;
+        cells += `
+          <button class="wc-day ${wos.length ? 'has' : ''} ${dStr === selDate ? 'sel' : ''} ${dStr === todayStr ? 'today' : ''}" data-action="wo-cal-date" data-date="${dStr}" aria-label="${dStr}${part ? ' ' + part : ''}">
+            <span class="wc-num num">${d}</span>
+            <span class="wc-part">${esc(part)}</span>
+          </button>`;
+      }
+      return `
+          <section class="card rise" style="--d:1;">
+            <div class="ov-row" style="margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:2px;">
+                <button class="icon-btn wc-nav" data-action="wo-cal-month" data-delta="-1" aria-label="이전 달">${ic('chevLeft', 'ic-sm')}</button>
+                <h3 class="ov-sec num">${y}년 ${m}월</h3>
+                <button class="icon-btn wc-nav" data-action="wo-cal-month" data-delta="1" aria-label="다음 달">${ic('chevRight', 'ic-sm')}</button>
+              </div>
+              <span class="ov-item-meta num">${count}일 운동</span>
+            </div>
+            <div class="wc-grid">${cells}</div>
+          </section>`;
+    }
+
     function renderWorkout() {
       const dStr = state.workout.selectedDate || getTodayStr();
       const sub = state.subTabs.workout || 'log';
@@ -2131,6 +2177,10 @@
         const dayVol = daySessions.reduce((a, x) => a + calcSessionVolume(x), 0);
         const daySets = daySessions.reduce((a, x) => a + calcSessionSets(x), 0);
         const lastWo = Object.keys(state.workout.logs || {}).filter(d => d < dStr && (state.workout.logs[d] || []).length).sort().pop();
+        const gapDays = lastWo ? Math.round((new Date(dStr + 'T00:00:00') - new Date(lastWo + 'T00:00:00')) / 86400000) : 0;
+        const lastWoText = !lastWo ? '첫 운동을 기록해 보세요'
+          : `마지막 운동은 ${dateLabelKo(lastWo).replace(/ \S+요일$/, '')}, ${gapDays === 1 ? '하루' : gapDays + '일'} 전이에요`;
+        const calHtml = workoutCalendarHtml(dStr);
         const routines = state.workout.routines;
         subHtml = `
           <section class="card ov-hero rise" style="--d:0;cursor:default;">
@@ -2140,27 +2190,12 @@
               <div class="ov-sub num"><b>${dayVol.toLocaleString()}kg</b> · ${daySets}세트${daySessions.length > 1 ? ` · ${daySessions.length}번` : ''}</div>
             ` : `
               <div class="wo-none">아직 기록이 없어요</div>
-              <div class="ov-sub">${lastWo ? `마지막 운동은 ${daysSince(lastWo)}일 전이에요` : '첫 운동을 기록해 보세요'}</div>
+              <div class="ov-sub">${lastWoText}</div>
             `}
             <button class="pill-btn primary wo-big-btn tap" data-action="start-live-workout">${ic('plus', 'ic-sm')} 운동 시작</button>
           </section>
 
-          <section class="card rise" style="--d:1;">
-            <div class="ov-row" style="margin-bottom:4px;">
-              <h3 class="ov-sec">루틴</h3>
-              <button class="ov-more" data-action="open-routine-modal">${ic('plus', 'ic-sm')} 만들기</button>
-            </div>
-            ${routines.length ? routines.map(rt => `
-              <div class="ov-item wo-routine tap" data-action="start-from-routine" data-id="${rt.id}">
-                <span class="wo-play">${ic('play', 'ic-sm')}</span>
-                <div style="flex:1;min-width:0;">
-                  <div class="ov-item-text">${esc(rt.name)}</div>
-                  <div class="ov-item-meta wo-ellipsis">${(rt.exercises || []).map(x => esc(x.name)).slice(0, 3).join(', ')}${(rt.exercises || []).length > 3 ? ` 외 ${rt.exercises.length - 3}` : ''}</div>
-                </div>
-                <button class="pill-btn sm danger" data-action="del-routine" data-id="${rt.id}">삭제</button>
-              </div>
-            `).join('') : `<p class="ov-empty">자주 하는 운동을 루틴으로 저장하면 한 번에 시작할 수 있어요</p>`}
-          </section>
+          ${calHtml}
 
           ${daySessions.map((sess, i) => `
             <section class="card rise" style="--d:${i + 2};">
@@ -2184,6 +2219,23 @@
               </div>
             </section>
           `).join('')}
+
+          <section class="card rise" style="--d:4;">
+            <div class="ov-row" style="margin-bottom:4px;">
+              <h3 class="ov-sec">루틴</h3>
+              <button class="ov-more" data-action="open-routine-modal">${ic('plus', 'ic-sm')} 만들기</button>
+            </div>
+            ${routines.length ? routines.map(rt => `
+              <div class="ov-item wo-routine tap" data-action="start-from-routine" data-id="${rt.id}">
+                <span class="wo-play">${ic('play', 'ic-sm')}</span>
+                <div style="flex:1;min-width:0;">
+                  <div class="ov-item-text">${esc(rt.name)}</div>
+                  <div class="ov-item-meta wo-ellipsis">${(rt.exercises || []).map(x => esc(x.name)).slice(0, 3).join(', ')}${(rt.exercises || []).length > 3 ? ` 외 ${rt.exercises.length - 3}` : ''}</div>
+                </div>
+                <button class="pill-btn sm danger" data-action="del-routine" data-id="${rt.id}">삭제</button>
+              </div>
+            `).join('') : `<p class="ov-empty">자주 하는 운동을 루틴으로 저장하면 한 번에 시작할 수 있어요</p>`}
+          </section>
         `;
       } else {
         // 부위별 PR 정리
@@ -2973,7 +3025,12 @@
 
       // Diet
       if (action === 'open-diet-date') return openDatePickerModal('diet');
-      if (action === 'open-workout-date') return openDatePickerModal('workout');
+      if (action === 'open-workout-date') { ui.woCalMonth = null; return openDatePickerModal('workout'); }
+      if (action === 'wo-cal-month') {
+        const base = ui.woCalMonth || (state.workout.selectedDate || getTodayStr()).slice(0, 7);
+        ui.woCalMonth = shiftMonth(base, Number(target.dataset.delta)); render(); return;
+      }
+      if (action === 'wo-cal-date') { state.workout.selectedDate = target.dataset.date; saveState(); render(); return; }
       if (action === 'apply-picked-date') {
         const val = document.getElementById('mPickDate').value;
         if (val) {

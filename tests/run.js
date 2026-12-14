@@ -239,6 +239,22 @@ async function addExercise(p, name) {
     await done(p);
   }
 
+  console.log('\n[7-3] 운동 달력');
+  {
+    const p = await openApp(browser, '2026-12-13T19:00:00');
+    await nav(p, 'workout');
+    await click(p, '[data-action="sub-tab"][data-main="workout"][data-sub="log"]');
+    let t = await mainText(p);
+    check('기록 없는 날: 마지막 운동이 며칠 전인지 바르게 표시', t.includes('마지막 운동은 12월 10일, 3일 전이에요'), (t.match(/마지막 운동[^\n]*/) || [])[0]);
+    check('달력에 운동한 날 표시', (await p.locator('.wc-day.has[data-date="2026-12-10"]').count()) === 1);
+    await click(p, '.wc-day[data-date="2026-12-10"]');
+    t = await mainText(p);
+    check('달력에서 날짜를 누르면 그날 기록이 보임', t.includes('바벨 백 스쿼트') && t.includes('12월 10일'));
+    await click(p, '[data-action="wo-cal-month"][data-delta="-1"]');
+    check('이전 달로 넘기기', (await mainText(p)).includes('2026년 11월'));
+    await done(p);
+  }
+
   console.log('\n[8] 삭제 되돌리기');
   {
     const p = await openApp(browser, '2026-12-11T21:00:00');
