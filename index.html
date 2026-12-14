@@ -668,9 +668,7 @@
     .wo-clock { font-size: 52px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-top: 14px; }
     .wo-ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .wo-rest { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
-    .coach-btns { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .coach-btns .pill-btn { height: 46px; }
-    .coach-pre { margin: 14px 0 0; padding: 14px; max-height: 320px; overflow: auto; border-radius: 12px; background: var(--surface-2); color: var(--text-sub); font: 12.5px/1.6 -apple-system, BlinkMacSystemFont, 'Pretendard Variable', sans-serif; white-space: pre-wrap; word-break: keep-all; -webkit-user-select: text; user-select: text; }
+    .coach-copy { width: 100%; height: 48px; margin-top: 14px; }
     .wc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 2px; }
     .wc-dow { text-align: center; font-size: 12px; font-weight: 600; color: var(--text-muted); padding-bottom: 4px; }
     .wc-dow.sun { color: var(--red); }
@@ -858,7 +856,7 @@
         },
         workout: { selectedDate: t, selectedPrExercise: '', customExercises: [], routines: [], logs: {} },
         review: { currentMonth: ym, notes: {} },
-        coach: { goal: 'leanbulk', sex: '남', age: '', height: '', weight: '', activity: '보통', dday: '' }
+        coach: { goal: 'leanbulk', sex: '남', age: '', height: '', weight: '', activity: '보통' }
       };
     }
 
@@ -928,8 +926,7 @@
       foodSearch: '',
       foodCat: '전체',
       exSearch: '',
-      woCalMonth: null,
-      coachPreview: '', // 'workout' | 'diet' : 펼쳐 둔 AI 평가 미리보기 // 운동 달력에서 보고 있는 달 (없으면 선택한 날짜의 달)
+      woCalMonth: null, // 운동 달력에서 보고 있는 달 (없으면 선택한 날짜의 달)
       exPart: '전체',
       prPart: '전체',
       liveSession: null,
@@ -2068,7 +2065,6 @@
       bulk: { name: '벌크업', train: ['부위별 주간 세트 12~20개', '부위당 주 2회', '반복 6~12회 중심', '점진적 과부하'], diet: ['유지 칼로리 +300~500kcal', '단백질 1.6~2.2g/kg', '한 달 체중의 1~2% 증가'] },
       cut: { name: '체지방 감량 (근손실 최소화)', train: ['무게(강도) 유지가 최우선', '세트는 부위별 주 8~15개로 줄여도 됨', '주 2~4회 유산소 또는 걸음 수 증가'], diet: ['유지 칼로리 -300~500kcal', '단백질 2.0~2.4g/kg', '주당 체중의 0.5~1% 감량'] },
       strength: { name: '근력 향상', train: ['3대 운동 1~6회 반복 비중', '예상 최대 무게(1RM) 추이', '주기화와 증량 시점'], diet: ['유지 칼로리 이상', '단백질 1.6~2.2g/kg', '탄수화물 충분히'] },
-      bodyprofile: { name: '바디프로필 (D-day)', train: ['강도 유지', '부위별 주 10~15세트', '남은 주 수에 맞춘 단계별 계획'], diet: ['D-day까지 주별 칼로리 단계', '단백질 2.0~2.4g/kg', '막판 수분·나트륨 조절은 마지막 1주만'] },
       health: { name: '건강·체력 유지', train: ['주 150분 이상 활동', '주 2회 이상 전신 근력운동'], diet: ['유지 칼로리', '단백질 1.2~1.6g/kg', '채소·과일과 식이섬유'] }
     };
     function coachMd(d) { const x = new Date(d + 'T00:00:00'); return `${x.getMonth() + 1}/${x.getDate()}(${'일월화수목금토'[x.getDay()]})`; }
@@ -2091,7 +2087,6 @@
         const recent = w.logs.filter(b => b.date >= coachDates(30)[0]);
         if (recent.length >= 2) lines.push(`- 최근 30일 체중: ${recent.map(b => `${coachMd(b.date)} ${b.weight}kg${b.fat ? ` (체지방 ${b.fat}%)` : ''}`).join(', ')}`);
       }
-      if (c.goal === 'bodyprofile' && c.dday) lines.push(`- 바디프로필 날짜: ${c.dday} (D-${Math.max(0, Math.round((new Date(c.dday + 'T00:00:00') - new Date(getTodayStr() + 'T00:00:00')) / 86400000))})`);
       const gl = state.diet.goals;
       lines.push(`- 앱에 정해 둔 하루 목표: ${gl.cal}kcal · 탄 ${gl.carbs}g · 단 ${gl.protein}g · 지 ${gl.fat}g`);
       return lines.join('\n');
@@ -2186,19 +2181,13 @@
     function coachCardHtml(kind) {
       const g = COACH_GOALS[state.coach.goal] || COACH_GOALS.leanbulk;
       const isW = kind === 'workout';
-      const open = ui.coachPreview === kind;
       return `
           <section class="card coach-card">
             <div class="ov-row">
               <h3 class="ov-sec">${isW ? 'AI 코치 평가' : 'AI 영양 평가'}</h3>
               <button class="ov-more" data-action="open-coach-profile">${esc(g.name)} ${ic('chevRight', 'ic-sm')}</button>
             </div>
-            <p class="ov-hint" style="margin:6px 0 14px;">${isW ? '최근 14일 운동 기록' : '최근 7일 식단'}을 전문가 질문과 함께 복사해요. Claude 앱에 붙여 넣으면 평가가 나와요.</p>
-            <div class="coach-btns">
-              <button class="pill-btn primary tap" data-action="coach-copy" data-kind="${kind}">${ic('note', 'ic-sm')} 평가 요청 복사</button>
-              <button class="pill-btn" data-action="coach-preview" data-kind="${kind}">${open ? '미리보기 닫기' : '미리보기'}</button>
-            </div>
-            ${open ? `<pre class="coach-pre">${esc(coachPromptText(kind))}</pre>` : ''}
+            <button class="pill-btn primary tap coach-copy" data-action="coach-copy" data-kind="${kind}">${ic('note', 'ic-sm')} 평가 요청 복사</button>
           </section>`;
     }
     async function copyText(t) {
@@ -2223,8 +2212,7 @@
           <div class="field"><label class="label">체중 (kg)</label><input type="number" step="0.1" class="input num" id="mCoachWeight" value="${esc(c.weight)}" placeholder="${w.logs.length ? w.logs[w.logs.length - 1].weight : ''}" /></div>
         </div>
         <div class="field"><label class="label">평소 활동량 (운동 제외)</label><select class="select" id="mCoachActivity">${['적음 (주로 앉아서)', '보통', '많음 (서서 일하거나 많이 걸음)'].map(x => `<option ${c.activity === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
-        <div class="field"><label class="label">바디프로필 날짜 (있으면)</label><input type="date" class="input num" id="mCoachDday" value="${esc(c.dday)}" /></div>
-        <p class="ov-hint" style="margin:0 0 12px;">체중을 비워 두면 체중 기록의 최근 값을 써요. 이 정보는 휴대폰에만 저장돼요.</p>
+        <p class="ov-hint" style="margin:0 0 12px;">체중을 비워 두면 체중 기록의 최근 값을 써요.</p>
         <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-coach-profile">저장</button>
       `);
     }
@@ -3096,14 +3084,13 @@
       if (action === 'close-drawer') return closeDrawer();
       if (action === 'close-modal') return closeModal();
       if (action === 'coach-copy') {
-        copyText(coachPromptText(target.dataset.kind)).then(ok => showToast(ok ? '복사됐어요. Claude 앱에 붙여 넣으세요' : '복사가 안 됐어요. 미리보기 글을 길게 눌러 복사하세요'));
+        copyText(coachPromptText(target.dataset.kind)).then(ok => showToast(ok ? '복사됐어요. Claude 앱에 붙여 넣으세요' : '복사가 안 됐어요. 한 번 더 눌러 주세요'));
         return;
       }
-      if (action === 'coach-preview') { ui.coachPreview = ui.coachPreview === target.dataset.kind ? '' : target.dataset.kind; render(); return; }
       if (action === 'open-coach-profile') return openCoachProfileModal();
       if (action === 'save-coach-profile') {
         const v = id => document.getElementById(id).value.trim();
-        state.coach = { goal: v('mCoachGoal'), sex: v('mCoachSex'), age: v('mCoachAge'), height: v('mCoachHeight'), weight: v('mCoachWeight'), activity: v('mCoachActivity'), dday: v('mCoachDday') };
+        state.coach = { goal: v('mCoachGoal'), sex: v('mCoachSex'), age: v('mCoachAge'), height: v('mCoachHeight'), weight: v('mCoachWeight'), activity: v('mCoachActivity') };
         saveState('저장됨'); closeModal(); render(); return;
       }
       if (action === 'close-modal-bg') { if (e.target.id === 'modalBackdrop') closeModal(); return; }

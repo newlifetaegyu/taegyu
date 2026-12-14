@@ -262,8 +262,6 @@ async function addExercise(p, name) {
     check('운동 화면에 AI 코치 카드', (await mainText(p)).includes('AI 코치 평가'));
     let w = await p.evaluate(() => coachPromptText('workout'));
     check('운동 평가 글: 기본 목표 린매스업, 기록, 답 형식 포함', w.includes('린매스업') && w.includes('바벨 백 스쿼트') && w.includes('60×10') && w.includes('[답 형식]'), w.slice(0, 80));
-    await click(p, '[data-action="coach-preview"][data-kind="workout"]');
-    check('미리보기 펼치기', (await p.locator('.coach-pre').count()) === 1);
     await click(p, '[data-action="open-coach-profile"]');
     await p.selectOption('#mCoachGoal', 'cut'); await p.fill('#mCoachWeight', '75');
     await click(p, '[data-action="save-coach-profile"]');
