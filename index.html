@@ -658,6 +658,13 @@
     .rt-n { font-size: 12px; color: var(--text-muted); }
     .pr-tag { display: inline-block; padding: 1px 5px; border-radius: 5px; margin-left: 3px; font-size: 10px; font-weight: 800; color: var(--primary); background: var(--primary-soft); }
     .wo-play { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); flex-shrink: 0; }
+    .dt-meal { padding: 14px 0; border-top: 1px solid var(--border); }
+    .dt-meal-name { font-size: 16px; font-weight: 700; letter-spacing: -0.03em; }
+    .dt-meal-kcal { font-size: 14px; font-weight: 700; color: var(--primary); }
+    .dt-meal-kcal.none { color: var(--text-muted); font-weight: 600; font-size: 13px; }
+    .dt-food { display: flex; align-items: center; gap: 8px; padding: 10px 0 0; }
+    .dt-food-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dt-x { width: 44px; height: 36px; margin-right: -10px; display: grid; place-items: center; border: none; background: none; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
     .wo-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wo-ex-list { margin-top: 14px; border-top: 1px solid var(--border); }
     .wo-ex { padding: 13px 0; border-bottom: 1px solid var(--border); }
@@ -948,6 +955,7 @@
       routineDraftName: '',
       routineDraftExercises: [],
       routineEditMode: false, // 루틴 칩 편집 모드
+      dietEdit: '', // 식단 화면 칩 편집 중인 목록: 'combo' | 'preset'
       routineEditingId: null, // 고치는 중인 루틴 (없으면 새 루틴)
       routineExSearch: '',
       customExTarget: 'live' // 'live' | 'routine'
@@ -1848,62 +1856,60 @@
       const sumFat = logs.reduce((s, x) => s + (Number(x.fat) || 0), 0);
       const sumSugar = Math.round(logs.reduce((s, x) => s + (Number(x.sugar) || 0), 0) * 10) / 10;
 
-      const macroCards = [
-        { lbl: '칼로리', cur: Math.round(sumCal), tar: goals.cal, unit: 'kcal', color: 'var(--primary)' },
-        { lbl: '탄수화물', cur: Math.round(sumCarb), tar: goals.carbs, unit: 'g', color: 'var(--green)', extra: `당 ${sumSugar}g` },
-        { lbl: '단백질', cur: Math.round(sumPro), tar: goals.protein, unit: 'g', color: 'var(--purple)' },
-        { lbl: '지방', cur: Math.round(sumFat), tar: goals.fat, unit: 'g', color: 'var(--amber)' }
-      ];
 
       let subContent = '';
       if (sub === 'meals') {
         const meals = ['아침', '점심', '저녁', '간식'];
         const foodCats = ['전체', '밥·면·빵', '단백질·육류', '수산·해산물', '계란·유제품', '한식·국·찌개', '외식·배달', '편의점·간편', '채소·과일·견과', '음료·카페·소스'];
 
+        const kcalLeft = Math.round(goals.cal - sumCal);
+        const kcalPct = goals.cal > 0 ? sumCal / goals.cal * 100 : 0;
+        const macros = [
+          { name: '탄수화물', cur: Math.round(sumCarb), goal: goals.carbs, color: 'var(--green)' },
+          { name: '단백질', cur: Math.round(sumPro), goal: goals.protein, color: 'var(--purple)' },
+          { name: '지방', cur: Math.round(sumFat), goal: goals.fat, color: 'var(--amber)' }
+        ];
+        const proLeft = Math.round(goals.protein - sumPro);
         subContent = `
-          <div class="grid-2">
-            ${macroCards.map(m => {
-              const pct = m.tar > 0 ? Math.round((m.cur / m.tar) * 100) : 0;
-              return `
-                <div class="card" style="margin-bottom:0;padding:15px;">
-                  <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-sub);margin-bottom:5px;">
-                    <span>${m.lbl}${m.extra ? ` <span class="num" style="font-size:11.5px;color:var(--text-muted);">(${m.extra})</span>` : ''}</span>
-                    <span class="num" style="font-weight:700;">${pct}%</span>
-                  </div>
-                  <div class="num" style="font-size:14px;font-weight:700;">
-                    <span style="font-size:20px;font-weight:900;">${m.cur.toLocaleString()}</span> / ${m.tar.toLocaleString()}${m.unit}
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, pct)}%;background:${m.color};"></div></div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <section class="card">
-            <div class="sec-head">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <h3 class="sec-title" style="font-size:17px;">오늘 식단</h3>
-                <span class="badge badge-amber num">당 ${sumSugar}g</span>
-              </div>
-              <button class="pill-btn sm primary" data-action="open-meal-modal">${ic('plus', 'ic-sm')} 직접 입력</button>
+          <section class="card ov-hero rise" style="--d:0;cursor:default;">
+            <div class="ov-row">
+              <span class="ov-label">먹은 칼로리</span>
+              <button class="ov-more" data-action="open-diet-goals">목표 ${Number(goals.cal).toLocaleString()}kcal ${ic('chevRight', 'ic-sm')}</button>
             </div>
+            <div class="ov-big num"><span data-count="${Math.round(sumCal)}">${Math.round(sumCal).toLocaleString()}</span><small>kcal</small></div>
+            <div class="ov-sub">${kcalLeft >= 0
+              ? `목표까지 <b class="num">${kcalLeft.toLocaleString()}kcal</b> 남았어요`
+              : `목표보다 <b class="num" style="color:var(--red);">${(-kcalLeft).toLocaleString()}kcal</b> 더 먹었어요`}${proLeft > 0 ? ` · 단백질 <b class="num">${proLeft}g</b> 더` : ''}</div>
+            <div class="ov-track"><div class="ov-fill" style="width:${Math.min(100, kcalPct)}%;background:${kcalLeft >= 0 ? 'var(--primary)' : 'var(--red)'};"></div></div>
+            <div class="ov-macros">
+              ${macros.map(m => `
+                <div>
+                  <div class="ov-macro-name">${m.name}</div>
+                  <div class="ov-macro-val num" ${m.goal && m.cur > m.goal ? 'style="color:var(--red);"' : ''}>${m.cur}<span>/${m.goal}g</span></div>
+                  <div class="ov-track thin"><div class="ov-fill" style="width:${Math.min(100, m.goal ? m.cur / m.goal * 100 : 0)}%;background:${m.color};"></div></div>
+                </div>`).join('')}
+            </div>
+            <div class="ov-hint num" style="margin-top:12px;">당 ${sumSugar}g</div>
+            <button class="pill-btn primary wo-big-btn tap" data-action="open-meal-modal">${ic('plus', 'ic-sm')} 직접 입력</button>
+          </section>
 
-            ${meals.map(mealType => {
+          <section class="card rise" style="--d:1;">
+            ${meals.map((mealType, i) => {
               const mLogs = logs.filter(x => x.mealType === mealType);
-              const mCal = mLogs.reduce((s, x) => s + (Number(x.cal) || 0), 0);
+              const mCal = mLogs.reduce((t, x) => t + (Number(x.cal) || 0), 0);
               return `
-                <div style="padding:13px;border-radius:16px;background:var(--surface-2);margin-bottom:9px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:${mLogs.length ? '6px' : '0'};">
-                    <strong style="font-size:14.5px;">${mealType}</strong>
-                    <span class="num" style="font-size:13px;font-weight:800;color:var(--primary);">${Math.round(mCal)} kcal</span>
+                <div class="dt-meal" ${i ? '' : 'style="border-top:none;padding-top:0;"'}>
+                  <div class="ov-row">
+                    <span class="dt-meal-name">${mealType}</span>
+                    <span class="num dt-meal-kcal ${mLogs.length ? '' : 'none'}">${mLogs.length ? Math.round(mCal).toLocaleString() + ' kcal' : '기록 없음'}</span>
                   </div>
                   ${mLogs.map(item => `
-                    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--border);font-size:13px;">
-                      <div style="min-width:0;flex:1;padding-right:8px;">
-                        <div style="font-weight:700;">${esc(item.name)}</div>
-                        <div class="num" style="font-size:11.5px;color:var(--text-sub);">${item.cal} kcal · 탄 ${item.carbs} · 단 ${item.protein} · 지 ${item.fat} · 당 ${item.sugar || 0}g</div>
+                    <div class="dt-food">
+                      <div style="min-width:0;flex:1;">
+                        <div class="dt-food-name">${esc(item.name)}</div>
+                        <div class="ov-item-meta num">${item.cal} kcal · 탄 ${item.carbs} · 단 ${item.protein} · 지 ${item.fat}</div>
                       </div>
-                      <button class="pill-btn sm danger" data-action="del-meal" data-id="${item.id}">삭제</button>
+                      <button class="dt-x" data-action="del-meal" data-id="${item.id}" aria-label="삭제">${ic('x', 'ic-sm')}</button>
                     </div>
                   `).join('')}
                 </div>
@@ -1911,56 +1917,45 @@
             }).join('')}
           </section>
 
-          <section class="card">
-            <div class="sec-head">
-              <h3 class="sec-title" style="font-size:17px;">원터치 식단</h3>
-              <button class="pill-btn sm soft" data-action="open-combo-modal">${ic('plus', 'ic-sm')} 세트 만들기</button>
+          <section class="card rise" style="--d:2;">
+            <div class="ov-row" style="margin-bottom:10px;">
+              <h3 class="ov-sec">원터치 식단</h3>
+              <div style="display:flex;gap:4px;">
+                ${state.diet.combos.length ? `<button class="ov-more" data-action="toggle-diet-edit" data-kind="combo">${ui.dietEdit === 'combo' ? '완료' : '편집'}</button>` : ''}
+                <button class="ov-more" data-action="open-combo-modal">${ic('plus', 'ic-sm')} 만들기</button>
+              </div>
             </div>
-            ${state.diet.combos.length ? state.diet.combos.map(cb => {
-              const cCal = (cb.items || []).reduce((s, x) => s + (Number(x.cal) || 0), 0);
-              const cPro = Math.round((cb.items || []).reduce((s, x) => s + (Number(x.protein) || 0), 0) * 10) / 10;
-              return `
-                <div class="feed-row" data-action="pick-combo" data-id="${cb.id}">
-                  <div class="feed-left">
-                    <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('layers')}</span>
-                    <div style="min-width:0;">
-                      <div class="feed-title">${esc(cb.name)}</div>
-                      <div class="feed-meta num">${(cb.items || []).length}개 · ${Math.round(cCal)} kcal · 단 ${cPro}g</div>
-                    </div>
-                  </div>
-                  <button class="pill-btn sm danger" data-action="del-combo" data-id="${cb.id}">삭제</button>
-                </div>
-              `;
-            }).join('') : `<p class="empty-msg">등록된 식단 세트 없음</p>`}
+            ${state.diet.combos.length ? `<div class="rt-chips">${state.diet.combos.map(cb => {
+              const cCal = Math.round((cb.items || []).reduce((t, x) => t + (Number(x.cal) || 0), 0));
+              return ui.dietEdit === 'combo'
+                ? `<button class="rt-chip edit tap" data-action="del-combo" data-id="${cb.id}">${esc(cb.name)} ${ic('x', 'ic-sm')}</button>`
+                : `<button class="rt-chip tap" data-action="pick-combo" data-id="${cb.id}">${ic('plus', 'ic-sm')} ${esc(cb.name)} <span class="rt-n num">${cCal}</span></button>`;
+            }).join('')}</div>` : `<p class="ov-empty">자주 먹는 조합을 세트로 만들면 한 번에 넣을 수 있어요</p>`}
           </section>
 
-          <section class="card">
-            <div class="sec-head">
-              <h3 class="sec-title" style="font-size:17px;">음식 DB</h3>
+          <section class="card rise" style="--d:3;">
+            <div class="ov-row" style="margin-bottom:10px;">
+              <h3 class="ov-sec">자주 먹는 음식</h3>
+              <div style="display:flex;gap:4px;">
+                ${state.diet.presets.length ? `<button class="ov-more" data-action="toggle-diet-edit" data-kind="preset">${ui.dietEdit === 'preset' ? '완료' : '편집'}</button>` : ''}
+                <button class="ov-more" data-action="open-preset-modal">${ic('plus', 'ic-sm')} 등록</button>
+              </div>
             </div>
-            <input class="input" id="foodSearchBox" placeholder="음식 검색" value="${esc(ui.foodSearch)}" data-input="food-search" />
+            ${state.diet.presets.length ? `<div class="rt-chips">${state.diet.presets.map(pr => ui.dietEdit === 'preset'
+              ? `<button class="rt-chip edit tap" data-action="del-preset" data-pid="${pr.id}">${esc(pr.name)} ${ic('x', 'ic-sm')}</button>`
+              : `<button class="rt-chip tap" data-action="pick-preset-food" data-pid="${pr.id}">${esc(pr.name)} <span class="rt-n num">${Math.round(pr.cal)}</span></button>`).join('')}</div>`
+              : `<p class="ov-empty">직접 입력한 음식이 여기에 모여요</p>`}
+          </section>
+
+          <section class="card rise" style="--d:4;">
+            <h3 class="ov-sec" style="margin-bottom:12px;">음식 검색</h3>
+            <input class="input" id="foodSearchBox" placeholder="음식 이름" value="${esc(ui.foodSearch)}" data-input="food-search" />
             <div class="chip-row">
               ${foodCats.map(c => `<button class="filter-chip ${ui.foodCat === c ? 'active' : ''}" data-action="food-cat" data-cat="${c}">${c}</button>`).join('')}
             </div>
             <div id="foodDbList" style="max-height:380px;overflow-y:auto;">
               ${renderFoodDbListHtml()}
             </div>
-          </section>
-
-          <section class="card">
-            <div class="sec-head">
-              <h3 class="sec-title" style="font-size:17px;">자주 먹는 음식</h3>
-              <button class="pill-btn sm" data-action="open-preset-modal">${ic('plus', 'ic-sm')} 등록</button>
-            </div>
-            ${state.diet.presets.length ? state.diet.presets.map(p => `
-              <div class="feed-row" data-action="pick-preset-food" data-pid="${p.id}">
-                <div style="min-width:0;flex:1;">
-                  <div class="feed-title">${esc(p.name)}</div>
-                  <div class="feed-meta num">${p.cal} kcal · 탄 ${p.carbs} · 단 ${p.protein} · 지 ${p.fat} · 당 ${p.sugar || 0}g</div>
-                </div>
-                <button class="pill-btn sm danger" data-action="del-preset" data-pid="${p.id}">삭제</button>
-              </div>
-            `).join('') : `<p class="empty-msg">등록 없음</p>`}
           </section>
         `;
       } else if (sub === 'recipes') {
@@ -1996,10 +1991,8 @@
       }
 
       return `
-        <h1 class="page-title">식단 · 체중</h1>
-        <div style="display:flex;gap:8px;margin-bottom:14px;">
-          <button class="pill-btn num" data-action="open-diet-date">${ic('calendar', 'ic-sm')} ${formatDotDate(dStr)}</button>
-          <button class="pill-btn" data-action="open-diet-goals">${ic('target', 'ic-sm')} 목표</button>
+        <div class="ov-greet" style="padding-bottom:16px;">
+          <button class="wo-date tap" data-action="open-diet-date"><span class="ov-date">${dateLabelKo(dStr)}</span>${ic('calendar', 'ic-sm')}</button>
         </div>
         <div>
           <div class="seg-tabs">
@@ -3356,6 +3349,7 @@
       }
 
       if (action === 'pr-part') { ui.prPart = target.dataset.part; render(); return; }
+      if (action === 'toggle-diet-edit') { ui.dietEdit = ui.dietEdit === target.dataset.kind ? '' : target.dataset.kind; render(); return; }
       if (action === 'toggle-routine-edit') { ui.routineEditMode = !ui.routineEditMode; render(); return; }
       if (action === 'edit-routine') {
         const rt = state.workout.routines.find(x => x.id === target.dataset.id);
