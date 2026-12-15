@@ -311,6 +311,14 @@ async function addExercise(p, name) {
     const spent = (await state(p)).budget.transactions.filter(t => t.type === 'expense' && t.date.startsWith('2026-12')).reduce((x, t) => x + Number(t.amount), 0);
     check('예산 저장 후 남은 돈이 보이고 하루 금액·순수지는 없음', (await state(p)).budget.monthBudget === 500000 && txt.includes((500000 - spent).toLocaleString('ko-KR') + '원 남음') && !txt.includes('쓸 수 있어요') && !txt.includes('순수지'), txt.slice(0, 300));
     check('내역 날짜가 "12월 6일 (일)" 같은 모양', /\d+월 \d+일 \([일월화수목금토]\)/.test(txt) && !/2026-12-\d\d ·/.test(txt));
+    await p.evaluate(() => { state.budget.transactions.push({ id: 'tx_prev', type: 'expense', date: '2026-11-03', category: '식비·카페', amount: 20000, title: '지난달' }, { id: 'tx_prev2', type: 'expense', date: '2026-11-20', category: '식비·카페', amount: 99000, title: '지난달 늦게' }); render(); });
+    const t2 = await p.locator('#appMain').innerText();
+    check('지난달 같은 기간과 비교 (11일까지만 셈)', t2.includes('지난달보다 ' + Math.abs(spent - 20000).toLocaleString('ko-KR') + '원 ' + (spent > 20000 ? '더' : '덜')), t2.slice(0, 200));
+    await nav(p, 'overview');
+    check('대시보드에 남은 예산', (await p.locator('#appMain').innerText()).includes('예산 ' + (500000 - spent).toLocaleString('ko-KR') + '원 남음'));
+    await nav(p, 'schedule');
+    const t3 = await p.locator('#appMain').innerText();
+    check('일정 화면 날짜·달 표시가 한국어', t3.includes('12월 11일 금요일') && t3.includes('2026년 12월'));
     await p.close();
   }
 
