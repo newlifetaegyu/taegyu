@@ -1472,9 +1472,9 @@
       const kcalPct = kcalGoal ? todayKcal / kcalGoal * 100 : 0;
       const sumOf = k => Math.round(todayMeals.reduce((s, m) => s + (Number(m[k]) || 0), 0));
       const macros = [
-        { name: '탄수화물', cur: sumOf('carbs'), goal: Number(g.carbs) || 0, color: 'var(--green)' },
-        { name: '단백질', cur: sumOf('protein'), goal: Number(g.protein) || 0, color: 'var(--purple)' },
-        { name: '지방', cur: sumOf('fat'), goal: Number(g.fat) || 0, color: 'var(--amber)' }
+        { name: '탄수화물', cur: sumOf('carbs'), goal: Number(g.carbs) || 0, color: 'var(--primary)' },
+        { name: '단백질', cur: sumOf('protein'), goal: Number(g.protein) || 0, color: 'var(--primary)' },
+        { name: '지방', cur: sumOf('fat'), goal: Number(g.fat) || 0, color: 'var(--primary)' }
       ];
       const todayWos = state.workout.logs[getTodayStr()] || [];
       const todayWoMin = todayWos.reduce((s, w) => s + (Number(w.durationMin) || 0), 0);
@@ -1865,9 +1865,9 @@
         const kcalLeft = Math.round(goals.cal - sumCal);
         const kcalPct = goals.cal > 0 ? sumCal / goals.cal * 100 : 0;
         const macros = [
-          { name: '탄수화물', cur: Math.round(sumCarb), goal: goals.carbs, color: 'var(--green)' },
-          { name: '단백질', cur: Math.round(sumPro), goal: goals.protein, color: 'var(--purple)' },
-          { name: '지방', cur: Math.round(sumFat), goal: goals.fat, color: 'var(--amber)' }
+          { name: '탄수화물', cur: Math.round(sumCarb), goal: goals.carbs, color: 'var(--primary)' },
+          { name: '단백질', cur: Math.round(sumPro), goal: goals.protein, color: 'var(--primary)' },
+          { name: '지방', cur: Math.round(sumFat), goal: goals.fat, color: 'var(--primary)' }
         ];
         const proLeft = Math.round(goals.protein - sumPro);
         subContent = `
