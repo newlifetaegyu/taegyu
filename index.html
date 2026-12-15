@@ -666,6 +666,13 @@
     .dt-food-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dt-x { width: 44px; height: 36px; margin-right: -10px; display: grid; place-items: center; border: none; background: none; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
     .bg-cmp { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+    .wp-row { display: grid; grid-template-columns: 34px 1fr 26px 34px; align-items: center; gap: 10px; padding: 6px 0; }
+    .wp-name { font-size: 14px; font-weight: 700; }
+    .wp-track { position: relative; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+    .wp-fill { height: 100%; border-radius: 99px; background: var(--primary); }
+    .wp-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--bg); }
+    .wp-n { font-size: 14px; font-weight: 700; text-align: right; }
+    .wp-st { font-size: 12.5px; font-weight: 700; text-align: right; }
     .wo-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wo-ex-list { margin-top: 14px; border-top: 1px solid var(--border); }
     .wo-ex { padding: 13px 0; border-bottom: 1px solid var(--border); }
@@ -2131,6 +2138,40 @@
     }
 
     // 운동 화면 달력: 운동한 날은 색칠, 누르면 그날 기록을 아래에 보여준다
+    // 이번 주(월~일) 부위별 완료 세트 수. 근성장 기준 부위당 주 10~20세트
+    function weeklyPartsHtml(selDate) {
+      const d0 = new Date(selDate + 'T00:00:00');
+      const mon = new Date(d0); mon.setDate(d0.getDate() - ((d0.getDay() + 6) % 7));
+      const days = Array.from({ length: 7 }, (_, i) => { const x = new Date(mon); x.setDate(mon.getDate() + i); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; });
+      const parts = ['가슴', '등', '하체', '어깨', '이두', '삼두'];
+      const cnt = Object.fromEntries(parts.map(p => [p, 0]));
+      days.forEach(dStr => (state.workout.logs[dStr] || []).forEach(sess => (sess.exercises || []).forEach(ex => {
+        if (!(ex.part in cnt)) return;
+        cnt[ex.part] += (ex.sets || []).filter(st => st.done !== false && Number(st.r) > 0).length;
+      })));
+      const md = x => `${Number(x.slice(5, 7))}/${Number(x.slice(8, 10))}`;
+      return `
+          <section class="card rise" style="--d:2;">
+            <div class="ov-row" style="margin-bottom:12px;">
+              <h3 class="ov-sec">이번 주 부위별 세트</h3>
+              <span class="ov-item-meta num">${md(days[0])} ~ ${md(days[6])}</span>
+            </div>
+            ${parts.map(p => {
+              const n = cnt[p];
+              const st = n === 0 ? '안 함' : n < 10 ? '부족' : n <= 20 ? '적정' : '많음';
+              const col = n === 0 ? 'var(--text-muted)' : n < 10 ? 'var(--text-sub)' : n <= 20 ? 'var(--primary)' : 'var(--red)';
+              return `
+              <div class="wp-row">
+                <span class="wp-name">${p}</span>
+                <div class="wp-track"><div class="wp-fill" style="width:${Math.min(100, n / 20 * 100)}%;${n > 20 ? 'background:var(--red);' : ''}"></div><span class="wp-mark"></span></div>
+                <span class="wp-n num">${n}</span>
+                <span class="wp-st" style="color:${col};">${st}</span>
+              </div>`;
+            }).join('')}
+            <div class="ov-hint" style="margin-top:8px;">근성장 기준 부위당 주 10~20세트 · 세로선이 10세트</div>
+          </section>`;
+    }
+
     function workoutCalendarHtml(selDate) {
       const ym = ui.woCalMonth || selDate.slice(0, 7);
       const [y, m] = ym.split('-').map(Number);
@@ -2290,6 +2331,7 @@
           </section>
 
           ${calHtml}
+          ${weeklyPartsHtml(dStr)}
 
           ${daySessions.map((sess, i) => `
             <section class="card rise" style="--d:${i + 2};">

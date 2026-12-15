@@ -359,6 +359,22 @@ async function addExercise(p, name) {
     await p.close();
   }
 
+  console.log('\n[7-8] 이번 주 부위별 세트');
+  {
+    const p = await openApp(browser, '2026-12-11T21:00:00');
+    await p.evaluate(() => {
+      state.workout.logs['2026-12-07'] = [{ id: 'w_a', time: '20:00', durationMin: 40, exercises: [{ name: '벤치 프레스', part: '가슴', sets: [{ w: 60, r: 10, done: true }, { w: 60, r: 8, done: true }] }] }];
+      state.workout.logs['2026-12-06'] = [{ id: 'w_b', time: '20:00', durationMin: 40, exercises: [{ name: '벤치 프레스', part: '가슴', sets: [{ w: 60, r: 10, done: true }] }] }];
+      saveState();
+    });
+    await nav(p, 'workout');
+    const chest = await p.evaluate(() => { const r = [...document.querySelectorAll('.wp-row')].find(x => x.querySelector('.wp-name').textContent === '가슴'); return r && r.querySelector('.wp-n').textContent; });
+    const expect = await p.evaluate(() => ['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13'].reduce((t, d) => t + (state.workout.logs[d] || []).reduce((a, s) => a + s.exercises.filter(e => e.part === '가슴').reduce((b, e) => b + e.sets.filter(x => x.done !== false && Number(x.r) > 0).length, 0), 0), 0));
+    check('부위별 세트는 이번 주 월~일만 셈 (지난 일요일 제외)', Number(chest) === expect && expect >= 2, chest + ' vs ' + expect);
+    check('부위 6개가 보임', (await p.locator('.wp-row').count()) === 6);
+    await p.close();
+  }
+
   console.log('\n[8] 삭제 되돌리기');
   {
     const p = await openApp(browser, '2026-12-11T21:00:00');
