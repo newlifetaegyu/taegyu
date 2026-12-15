@@ -19,7 +19,7 @@
 
 ## 구조
 - 앱 전체가 **`index.html` 한 파일**이다. 빌드 과정이 없고, 외부 라이브러리도 없다. 외부에서 받아오는 것은 글꼴뿐이다: 주아(Google Fonts, 기본 글꼴), 'JuaFill'(`jua-fill.css`: 주아에 없는 드문 한글을 Pretendard ExtraBold로 대신 그림, 주아는 자주 쓰는 2,350자만 있음), Pretendard(cdn.jsdelivr.net, 예비 글꼴).
-- 홈 화면 앱(PWA) 파일: `manifest.json`(앱 이름·아이콘), `sw.js`(서비스 워커: 앱 파일과 글꼴을 저장해 인터넷 없이도 열리게 함), `icons/`(PNG 아이콘). **`index.html`을 바꿔 올릴 때는 `sw.js`의 `CACHE` 버전 숫자를 올린다.** 앱 화면은 인터넷이 되면 항상 최신을 받으므로 버전을 안 올려도 동작은 하지만, 오래된 저장본 정리를 위해 올린다.
+- 홈 화면 앱(PWA) 파일: `manifest.json`(앱 이름·아이콘), `sw.js`(서비스 워커: 앱 파일과 글꼴을 저장해 인터넷 없이도 열리게 함), `icons/`(PNG 아이콘). **`index.html`을 바꿔 올릴 때는 `sw.js`의 `CACHE` 버전 숫자를 올린다.** 앱 화면은 인터넷이 되면 항상 최신을 받으므로 버전을 안 올려도 동작은 하지만, 오래된 저장본 정리를 위해 올린다. 같은 주소(github.io)에 카드뉴스 제작기(저장소 `cardnews`)도 있어서, 정리할 때는 `growth-journal-`로 시작하는 캐시만 지운다.
 - 데이터는 브라우저의 `localStorage`에 저장한다. 서버는 없다.
   - `heo_taegyu_growth_journal_v4`: 앱 전체 데이터(`state`). 예전 키 `_v3`, `_v2`, `_v1`은 처음 불러올 때만 읽는다.
   - `heo_taegyu_live_session_v1`: 진행 중인 운동. 새로고침해도 이어지게 하려고 저장한다.
