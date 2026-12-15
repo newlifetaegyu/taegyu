@@ -452,6 +452,66 @@ async function addExercise(p, name) {
     await ctx.close();
   }
 
+  console.log('\n[10] 카드뉴스 제작기 (cardnews/)');
+  {
+    const ctx = await browser.newContext({ viewport: { width: 400, height: 860 } });
+    await ctx.route(/cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept());
+    const CN = APP.replace('/index.html', '/cardnews/');
+    await p.goto(CN); await p.waitForTimeout(400);
+    check('처음엔 표지 1장, 저장 버튼 꺼짐', (await p.locator('#preview canvas').count()) === 1 && await p.locator('#saveBtn').isDisabled());
+    await p.fill('[data-input="title"]', '편의점 단백질');
+    await p.fill('[data-input="body"]', '첫 카드\n설명 한 줄\n\n둘째 카드\n설명\n\n셋째 카드');
+    await p.waitForTimeout(400);
+    check('빈 줄로 나눈 본문 3개 → 표지+3장+마지막 = 5장', (await p.locator('#preview canvas').count()) === 5);
+    check('저장 버튼 켜짐', !(await p.locator('#saveBtn').isDisabled()));
+    const size = await p.evaluate(() => { const c = document.querySelector('#preview canvas'); return c.width + 'x' + c.height; });
+    check('카드 크기 1080×1350', size === '1080x1350', size);
+    const longOk = await p.evaluate(() => { // 아주 긴 제목도 카드 안에서 줄바꿈되는지
+      const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const ctx = c.getContext('2d'); ctx.font = '80px sans-serif';
+      return wrap(ctx, '가'.repeat(80), 888).every(l => ctx.measureText(l).width <= 888) && wrap(ctx, 'abc def', 888).length === 1;
+    });
+    check('긴 글은 카드 폭 안에서 줄바꿈', longOk);
+    await p.locator('[data-action="tpl"][data-v="number"]').click();
+    await p.locator('[data-action="accent"][data-v="#00C896"]').click();
+    await p.fill('[data-input="handle"]', 'growth_note');
+    await p.reload(); await p.waitForTimeout(400);
+    const st = await p.evaluate(() => JSON.parse(localStorage.getItem('heo_cardnews_v1')));
+    const dft = st.drafts.find(x => x.id === st.currentId);
+    check('새로고침해도 원고·디자인·계정 이름 유지', dft.title === '편의점 단백질' && dft.template === 'number' && dft.accent === '#00C896' && st.handle === 'growth_note' && (await p.locator('#preview canvas').count()) === 5);
+    await p.locator('[data-action="new-draft"]').click();
+    check('새 원고는 비어 있고 디자인은 이어받음', (await p.inputValue('[data-input="title"]')) === '' && await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('heo_cardnews_v1')); return s.drafts.length === 2 && s.drafts.find(x => x.id === s.currentId).template === 'number'; }));
+    await p.selectOption('[data-change="pick-draft"]', dft.id);
+    check('원고 목록에서 예전 원고 다시 열기', (await p.inputValue('[data-input="title"]')) === '편의점 단백질');
+    await p.locator('[data-action="del-draft"]').click();
+    check('원고 삭제', await p.evaluate(() => JSON.parse(localStorage.getItem('heo_cardnews_v1')).drafts.length === 1));
+    const blobs = await p.evaluate(async () => {
+      document.querySelector('[data-input="title"]').value = '저장 시험'; document.querySelector('[data-input="title"]').dispatchEvent(new Event('input', { bubbles: true }));
+      document.querySelector('[data-input="body"]').value = 'A\nB\n\nC'; document.querySelector('[data-input="body"]').dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise(r => setTimeout(r, 600));
+      let got = null; navigator.canShare = () => true; navigator.share = async ({ files }) => { got = files.map(f => f.type + ':' + f.name); };
+      document.getElementById('saveBtn').click(); await new Promise(r => setTimeout(r, 600)); return got;
+    });
+    check('저장: 카드 전체를 PNG 파일로 공유 창에 넘김', Array.isArray(blobs) && blobs.length === 4 && blobs.every(x => x.startsWith('image/png:저장_시험_0')), JSON.stringify(blobs));
+    const man = await p.evaluate(async () => (await fetch('./manifest.json')).json());
+    check('카드뉴스 앱 정보(manifest)와 아이콘', man.short_name === '카드뉴스' && (await p.evaluate(async () => (await fetch('./icons/apple-touch-icon.png')).headers.get('content-type'))) === 'image/png');
+    check('카드뉴스 화면 오류 없음', errs.length === 0, errs.join(' | '));
+    await ctx.close();
+  }
+  {
+    // 성장일지 서비스 워커가 카드뉴스 화면을 성장일지로 바꿔치기하지 않는지
+    const ctx = await browser.newContext();
+    await ctx.route(/cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    const p = await ctx.newPage();
+    await p.goto(APP); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForTimeout(300);
+    await p.goto(APP.replace('/index.html', '/cardnews/')); await p.waitForTimeout(500);
+    await ctx.setOffline(true);
+    await p.goto(APP).catch(() => {}); await p.waitForTimeout(400);
+    check('카드뉴스를 연 뒤에도 성장일지는 인터넷 없이 성장일지로 열림', await p.evaluate(() => !!document.getElementById('appMain')));
+    await ctx.close();
+  }
+
   check('전체 테스트 중 페이지 오류 없음', allErrors.length === 0, allErrors.join(' | '));
   await browser.close();
   server.close();

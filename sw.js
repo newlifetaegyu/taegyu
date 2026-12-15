@@ -1,6 +1,6 @@
 // 성장일지 서비스 워커: 앱 파일을 휴대폰에 저장해 두고, 인터넷이 없어도 열리게 한다.
 // 앱 파일을 바꾸면 아래 버전 숫자를 올린다.
-const CACHE = 'growth-journal-v24';
+const CACHE = 'growth-journal-v25';
 const CORE = ['./', './index.html', './manifest.json', './jua-fill.css', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const FONT_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -11,7 +11,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && !k.startsWith('cardnews-')).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -20,6 +20,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin === location.origin && url.pathname.includes('/cardnews/')) return; // 카드뉴스 제작기는 따로 관리
 
   // 앱 화면: 인터넷이 되면 최신 파일, 안 되면 저장해 둔 파일
   if (req.mode === 'navigate' || (url.origin === location.origin && url.pathname.endsWith('/index.html'))) {

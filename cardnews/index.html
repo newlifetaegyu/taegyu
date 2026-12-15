@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>카드뉴스 제작기</title>
+  <meta name="theme-color" content="#101012" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="카드뉴스" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #101012; --surface: #17171C; --surface-2: #202027; --surface-3: #2B2B35;
+      --border: rgba(255, 255, 255, 0.06); --text: #F4F5F7; --text-sub: #9EA4B0; --text-muted: #6B7280;
+      --primary: #3182F6; --primary-soft: rgba(49, 130, 246, 0.15); --red: #F04452;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); }
+    body { font-family: 'Jua', 'Pretendard Variable', Pretendard, -apple-system, sans-serif; font-size: 15px; letter-spacing: -0.01em;
+      padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 96px); min-height: 100vh; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+    .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 4px 14px; }
+    .top h1 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.035em; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 18px; margin-bottom: 12px; }
+    .sec { font-size: 15px; color: var(--text-sub); margin: 0 0 10px; font-weight: 700; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .label { display: block; font-size: 13px; color: var(--text-sub); margin: 0 0 6px; }
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+    .input, .select, textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; color: var(--text);
+      font: inherit; font-size: 16px; padding: 12px 13px; outline: none; }
+    textarea { min-height: 220px; resize: vertical; line-height: 1.55; }
+    .input:focus, textarea:focus, .select:focus { border-color: var(--primary); }
+    .hint { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+    .btn { height: 44px; padding: 0 14px; border-radius: 14px; border: none; background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+    .btn.primary { background: var(--primary); color: #fff; }
+    .btn.soft { background: var(--primary-soft); color: var(--primary); }
+    .btn.ghost { background: none; color: var(--text-sub); padding: 0 8px; }
+    .btn:disabled { opacity: 0.45; }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .seg .btn { height: 42px; font-size: 14px; }
+    .seg .btn.on, .chips .btn.on { background: var(--primary-soft); color: var(--primary); box-shadow: inset 0 0 0 1.5px var(--primary); }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch { width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.08); }
+    .swatch.on { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+    .preview { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+    .preview::-webkit-scrollbar { display: none; }
+    .pv { flex: 0 0 78%; max-width: 360px; scroll-snap-align: center; }
+    .pv canvas { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); }
+    .pv-n { text-align: center; font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+    .dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(env(safe-area-inset-bottom) + 12px); background: rgba(16,16,18,0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border); }
+    .dock .btn { width: 100%; height: 52px; font-size: 16.5px; max-width: 528px; margin: 0 auto; display: flex; }
+    .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 86px); transform: translateX(-50%); background: #2B2B35; color: #fff;
+      padding: 11px 16px; border-radius: 14px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; white-space: nowrap; }
+    .toast.show { opacity: 1; }
+    svg.ic { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>카드뉴스 제작기</h1>
+      <div class="row">
+        <button class="btn ghost" data-action="new-draft" aria-label="새 원고"><svg class="ic" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>새 원고</button>
+      </div>
+    </div>
+    <div id="app"></div>
+  </div>
+  <div class="dock"><button class="btn primary" id="saveBtn" data-action="save-all">사진에 모두 저장</button></div>
+  <div class="toast" id="toast"></div>
+
+<script>
+  // ───────── 저장 ─────────
+  const KEY = 'heo_cardnews_v1';
+  const W = 1080, H = 1350; // 인스타 세로형
+  const TEMPLATES = [['dark', '다크 카드'], ['light', '밝은 미니멀'], ['number', '숫자 강조']];
+  const ACCENTS = ['#3182F6', '#00C896', '#FF6B35', '#F04452', '#9B7BFF', '#FFB800'];
+  const FONTS = [['jua', '주아'], ['pretendard', '프리텐다드']];
+
+  function newDraft() {
+    return { id: 'd' + Date.now(), title: '', sub: '', body: '', ending: '', template: 'dark', accent: ACCENTS[0], font: 'jua', updated: Date.now() };
+  }
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s && Array.isArray(s.drafts) && s.drafts.length) return { handle: '', ...s };
+    } catch (e) {}
+    const d = newDraft();
+    return { handle: '', drafts: [d], currentId: d.id };
+  }
+  let state = load();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const cur = () => state.drafts.find(d => d.id === state.currentId) || state.drafts[0];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  // ───────── 원고 → 카드 목록 ─────────
+  // 본문은 빈 줄로 나눈다. 한 덩어리의 첫 줄은 카드 제목, 나머지는 설명.
+  function cardsOf(d) {
+    const blocks = (d.body || '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+    const cards = [{ kind: 'cover', title: d.title.trim(), sub: d.sub.trim() }];
+    blocks.forEach((b, i) => {
+      const lines = b.split('\n');
+      cards.push({ kind: 'body', no: i + 1, head: lines[0].trim(), text: lines.slice(1).join('\n').trim() });
+    });
+    if (blocks.length) cards.push({ kind: 'end', text: (d.ending || '').trim() || '도움이 됐다면\n저장해 두고 다시 보세요' });
+    return cards;
+  }
+
+  // ───────── 그리기 ─────────
+  function fam(d) { return d.font === 'pretendard' ? "'Pretendard Variable', Pretendard, sans-serif" : "'Jua', 'Pretendard Variable', sans-serif"; }
+  function fnt(d, size, weight) { return `${d.font === 'pretendard' ? weight : 400} ${size}px ${fam(d)}`; }
+  function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`; }
+
+  // 한 줄 폭에 맞게 나눈다. 띄어쓰기 기준으로 나누고, 한 단어가 너무 길면 글자 단위로 자른다.
+  function wrap(ctx, text, maxW) {
+    const out = [], fits = t => ctx.measureText(t).width <= maxW;
+    String(text).split('\n').forEach(par => {
+      let line = '';
+      par.split(' ').forEach(word => {
+        const cand = line ? line + ' ' + word : word;
+        if (fits(cand)) { line = cand; return; }
+        if (line) out.push(line);
+        if (fits(word)) { line = word; return; }
+        let w = '';
+        for (const ch of word) { if (w && !fits(w + ch)) { out.push(w); w = ''; } w += ch; }
+        line = w;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+  // 정해진 높이 안에 들어갈 때까지 글자 크기를 줄여 가며 맞춘다
+  function fitText(ctx, d, text, maxW, maxH, size, minSize, weight, lh) {
+    for (let s = size; s >= minSize; s -= 2) {
+      ctx.font = fnt(d, s, weight);
+      const lines = wrap(ctx, text, maxW);
+      if (lines.length * s * lh <= maxH) return { lines, size: s };
+    }
+    ctx.font = fnt(d, minSize, weight);
+    const lines = wrap(ctx, text, maxW);
+    const max = Math.max(1, Math.floor(maxH / (minSize * lh)));
+    return { lines: lines.slice(0, max), size: minSize };
+  }
+  function drawLines(ctx, lines, x, y, size, lh) { lines.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh)); return y + lines.length * size * lh; }
+
+  function palette(d) {
+    if (d.template === 'light') return { bg: '#FFFFFF', title: '#191F28', text: '#4E5968', muted: '#8B95A1', line: '#E5E8EB' };
+    if (d.template === 'number') return { bg: '#F2F4F6', title: '#191F28', text: '#4E5968', muted: '#8B95A1', line: '#D9DEE3' };
+    return { bg: '#101012', title: '#FFFFFF', text: '#B0B8C1', muted: '#6B7684', line: '#26262E' };
+  }
+
+  function drawCard(canvas, d, card, idx, total) {
+    const ctx = canvas.getContext('2d');
+    const P = palette(d), A = d.accent, PAD = 96, MAXW = W - PAD * 2;
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+    if (d.template === 'dark') { // 은은한 강조색 빛
+      const g = ctx.createRadialGradient(W, 0, 0, W, 0, 900);
+      g.addColorStop(0, hexA(A, 0.22)); g.addColorStop(1, hexA(A, 0));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+
+    // 아래쪽: 계정 이름과 쪽 번호
+    ctx.font = fnt(d, 36, 600); ctx.fillStyle = P.muted;
+    const handle = (state.handle || '').trim();
+    if (handle) ctx.fillText(handle.startsWith('@') ? handle : '@' + handle, PAD, H - 120);
+    if (card.kind !== 'cover') { const t = `${idx + 1} / ${total}`; ctx.fillText(t, W - PAD - ctx.measureText(t).width, H - 120); }
+
+    if (card.kind === 'cover') {
+      const title = card.title || '제목을 입력하세요';
+      ctx.fillStyle = A; ctx.fillRect(PAD, 300, 88, 12);
+      const ft = fitText(ctx, d, title, MAXW, 560, d.template === 'number' ? 132 : 124, 70, 800, 1.2);
+      ctx.fillStyle = card.title ? P.title : P.muted;
+      let y = drawLines(ctx, ft.lines, PAD, 360, ft.size, 1.2);
+      if (card.sub) {
+        const fs = fitText(ctx, d, card.sub, MAXW, 260, 52, 34, 500, 1.5);
+        ctx.fillStyle = P.text; drawLines(ctx, fs.lines, PAD, y + 44, fs.size, 1.5);
+      }
+      if (total > 1) { ctx.font = fnt(d, 36, 700); ctx.fillStyle = A; const t = '넘겨서 보기 →'; ctx.fillText(t, W - PAD - ctx.measureText(t).width, H - 120); }
+      return;
+    }
+
+    if (card.kind === 'end') {
+      ctx.fillStyle = A; ctx.fillRect(PAD, 470, 88, 12);
+      const fe = fitText(ctx, d, card.text, MAXW, 440, 96, 56, 800, 1.3);
+      ctx.fillStyle = P.title; drawLines(ctx, fe.lines, PAD, 530, fe.size, 1.3);
+      return;
+    }
+
+    // 본문 카드
+    let y = 200;
+    const no = String(card.no).padStart(2, '0');
+    if (d.template === 'number') {
+      ctx.font = fnt(d, 260, 900); ctx.fillStyle = A; ctx.fillText(no, PAD - 8, 120);
+      y = 430;
+    } else {
+      ctx.font = fnt(d, 46, 800); ctx.fillStyle = A; ctx.fillText(d.template === 'light' ? `POINT ${no}` : no, PAD, y);
+      y += 96;
+    }
+    const fh = fitText(ctx, d, card.head, MAXW, 360, 88, 54, 800, 1.26);
+    ctx.fillStyle = P.title; y = drawLines(ctx, fh.lines, PAD, y, fh.size, 1.26);
+    if (d.template === 'light') { ctx.fillStyle = P.line; ctx.fillRect(PAD, y + 34, MAXW, 3); y += 34; }
+    if (card.text) {
+      const fb = fitText(ctx, d, card.text, MAXW, H - 200 - (y + 56), 54, 32, 500, 1.6);
+      ctx.fillStyle = P.text; drawLines(ctx, fb.lines, PAD, y + 56, fb.size, 1.6);
+    }
+  }
+
+  // ───────── 화면 ─────────
+  function renderForm() {
+    const d = cur();
+    document.getElementById('app').innerHTML = `
+      ${state.drafts.length > 1 ? `
+      <div class="card">
+        <div class="row">
+          <select class="select" data-change="pick-draft">
+            ${state.drafts.slice().sort((a, b) => b.updated - a.updated).map(x => `<option value="${x.id}" ${x.id === d.id ? 'selected' : ''}>${esc(x.title.trim() || '제목 없는 원고')}</option>`).join('')}
+          </select>
+          <button class="btn ghost" data-action="del-draft" aria-label="원고 삭제" style="color:var(--red);">삭제</button>
+        </div>
+      </div>` : ''}
+
+      <div class="card">
+        <div class="field"><label class="label">표지 제목</label><input class="input" data-input="title" value="${esc(d.title)}" placeholder="예: 편의점에서 단백질 30g 채우는 법" /></div>
+        <div class="field"><label class="label">부제</label><input class="input" data-input="sub" value="${esc(d.sub)}" placeholder="예: 바쁜 날 저녁 한 끼 해결" /></div>
+        <div class="field">
+          <label class="label">본문</label>
+          <textarea data-input="body" placeholder="첫 줄은 카드 제목, 다음 줄부터 설명이에요.&#10;빈 줄을 넣으면 다음 카드로 넘어가요.&#10;&#10;닭가슴살 + 삶은 계란&#10;단백질 약 32g, 3천 원대&#10;&#10;그릭요거트 + 프로틴바&#10;단백질 약 28g">${esc(d.body)}</textarea>
+        </div>
+        <div class="field"><label class="label">마지막 카드 문구</label><input class="input" data-input="ending" value="${esc(d.ending)}" placeholder="도움이 됐다면 저장해 두고 다시 보세요" /></div>
+        <div class="field"><label class="label">계정 이름</label><input class="input" data-input="handle" value="${esc(state.handle)}" placeholder="@아이디 (모든 원고에 같이 쓰여요)" autocapitalize="off" /></div>
+      </div>
+
+      <div class="card">
+        <p class="sec">디자인</p>
+        <div class="field"><div class="seg">${TEMPLATES.map(([k, n]) => `<button class="btn ${d.template === k ? 'on' : ''}" data-action="tpl" data-v="${k}">${n}</button>`).join('')}</div></div>
+        <div class="field"><div class="chips">${ACCENTS.map(c => `<button class="swatch ${d.accent === c ? 'on' : ''}" style="background:${c};" data-action="accent" data-v="${c}" aria-label="강조 색"></button>`).join('')}</div></div>
+        <div class="field"><div class="chips">${FONTS.map(([k, n]) => `<button class="btn ${d.font === k ? 'on' : ''}" data-action="font" data-v="${k}">${n}</button>`).join('')}</div></div>
+      </div>
+
+      <p class="sec" style="padding:4px 4px 0;">미리보기 <span id="pvCount"></span></p>
+      <div class="preview" id="preview"></div>
+    `;
+    renderPreview();
+  }
+
+  let blobs = []; // 저장 버튼을 누르는 순간 바로 공유할 수 있게 미리 만들어 둔 PNG
+  let drawSeq = 0;
+  function renderPreview() {
+    const d = cur(), cards = cardsOf(d);
+    const box = document.getElementById('preview');
+    if (!box) return;
+    while (box.children.length > cards.length) box.lastChild.remove();
+    while (box.children.length < cards.length) {
+      const el = document.createElement('div'); el.className = 'pv';
+      el.innerHTML = `<canvas width="${W}" height="${H}"></canvas><div class="pv-n"></div>`;
+      box.appendChild(el);
+    }
+    cards.forEach((c, i) => {
+      const el = box.children[i];
+      drawCard(el.querySelector('canvas'), d, c, i, cards.length);
+      el.querySelector('.pv-n').textContent = c.kind === 'cover' ? '표지' : c.kind === 'end' ? '마지막' : `${i + 1}장`;
+    });
+    document.getElementById('pvCount').textContent = `· ${cards.length}장`;
+    const ready = cards.length > 1 && !!d.title.trim();
+    document.getElementById('saveBtn').disabled = !ready;
+    const seq = ++drawSeq; blobs = [];
+    if (ready) {
+      Promise.all([...box.querySelectorAll('canvas')].map(cv => new Promise(r => cv.toBlob(r, 'image/png')))).then(list => { if (seq === drawSeq) blobs = list; });
+    }
+  }
+  let pvTimer = null;
+  const schedulePreview = () => { clearTimeout(pvTimer); pvTimer = setTimeout(renderPreview, 120); };
+
+  // ───────── 입력과 버튼 ─────────
+  document.addEventListener('input', e => {
+    const k = e.target.dataset.input;
+    if (!k) return;
+    if (k === 'handle') state.handle = e.target.value;
+    else { cur()[k] = e.target.value; cur().updated = Date.now(); }
+    save(); schedulePreview();
+  });
+  document.addEventListener('change', e => {
+    if (e.target.dataset.change === 'pick-draft') { state.currentId = e.target.value; save(); renderForm(); }
+  });
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('[data-action]');
+    if (!t) return;
+    const a = t.dataset.action, d = cur();
+    if (a === 'tpl' || a === 'accent' || a === 'font') {
+      d[{ tpl: 'template', accent: 'accent', font: 'font' }[a]] = t.dataset.v; d.updated = Date.now();
+      save(); renderForm(); return;
+    }
+    if (a === 'new-draft') {
+      const n = newDraft(); n.template = d.template; n.accent = d.accent; n.font = d.font; // 디자인은 이어서 쓴다
+      state.drafts.push(n); state.currentId = n.id; save(); renderForm(); window.scrollTo(0, 0); toast('새 원고'); return;
+    }
+    if (a === 'del-draft') {
+      if (!confirm('이 원고를 지울까요?')) return;
+      state.drafts = state.drafts.filter(x => x.id !== d.id);
+      if (!state.drafts.length) state.drafts.push(newDraft());
+      state.currentId = state.drafts[0].id; save(); renderForm(); toast('삭제됨'); return;
+    }
+    if (a === 'save-all') {
+      if (t.disabled) return;
+      const list = blobs.length ? blobs : await Promise.all([...document.querySelectorAll('#preview canvas')].map(cv => new Promise(r => cv.toBlob(r, 'image/png'))));
+      const base = (d.title.trim() || 'card').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 30);
+      const files = list.map((b, i) => new File([b], `${base}_${String(i + 1).padStart(2, '0')}.png`, { type: 'image/png' }));
+      if (navigator.canShare && navigator.canShare({ files })) {
+        try { await navigator.share({ files }); } catch (err) { if (err && err.name !== 'AbortError') toast('저장하지 못했어요'); }
+        return;
+      }
+      files.forEach((f, i) => setTimeout(() => { // 공유를 못 쓰는 컴퓨터: 한 장씩 내려받기
+        const url = URL.createObjectURL(f), link = document.createElement('a');
+        link.href = url; link.download = f.name; document.body.appendChild(link); link.click(); link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }, i * 250));
+      toast(`${files.length}장 내려받는 중`);
+    }
+  });
+
+  // 글꼴을 받은 뒤 다시 그린다 (처음엔 기본 글꼴로 그려질 수 있음)
+  renderForm();
+  if (document.fonts) {
+    Promise.all(['400 80px Jua', '800 80px "Pretendard Variable"', '500 40px "Pretendard Variable"'].map(f => document.fonts.load(f, '가나다').catch(() => {}))).then(renderPreview);
+    document.fonts.ready.then(renderPreview);
+  }
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+</script>
+</body>
+</html>
