@@ -1559,17 +1559,12 @@
     }
 
     // 8. TAB 2: BUDGET & ASSETS
-    // 한 달 예산: 남은 돈과 남은 날로 하루에 쓸 수 있는 돈을 보여준다
-    function budgetPlanHtml(ym, expSum) {
+    // 한 달 예산: 남은 돈과 쓴 비율을 보여준다
+    function budgetPlanHtml(expSum) {
       const plan = Number(state.budget.monthBudget) || 0;
       if (!plan) return `<button class="pill-btn" style="width:100%;height:44px;margin-bottom:14px;" data-action="open-month-budget">${ic('target', 'ic-sm')} 한 달 예산 정하기</button>`;
       const left = plan - expSum;
       const pct = Math.min(100, Math.round(expSum / plan * 100));
-      const [y, m] = ym.split('-').map(Number);
-      const dim = new Date(y, m, 0).getDate();
-      const cur = getCurYm();
-      const daysLeft = ym === cur ? dim - Number(getTodayStr().slice(8, 10)) + 1 : (ym > cur ? dim : 0);
-      const perDay = daysLeft > 0 && left > 0 ? Math.floor(left / daysLeft / 100) * 100 : 0;
       return `
         <section class="card tap" data-action="open-month-budget" style="cursor:pointer;">
           <div class="sec-head" style="margin-bottom:8px;">
@@ -1580,7 +1575,6 @@
             ${left >= 0 ? `${won(left)} 남음` : `${won(-left)} 초과`}
           </div>
           <div class="bar-track" style="height:8px;margin-top:10px;"><div class="bar-fill" style="width:${pct}%;background:${left < 0 ? 'var(--red)' : 'var(--primary)'};"></div></div>
-          ${perDay ? `<div style="font-size:13.5px;color:var(--text-sub);margin-top:10px;">남은 ${daysLeft}일 동안 하루 <b class="num" style="color:var(--primary);">${won(perDay)}</b>씩 쓸 수 있어요</div>` : ''}
         </section>`;
     }
 
@@ -1602,10 +1596,9 @@
         const cats = ['전체', '식비·카페', '고정비·구독', '상환', '교통·데이트', '운동·건강', '생활·기타', '급여·수입'];
 
         bodyHtml = `
-          <div class="mini-3" style="margin-top:0;margin-bottom:14px;">
-            <div class="card" style="margin-bottom:0;padding:14px 12px;"><div class="mini-lbl">총 수입</div><div class="mini-val num" style="color:var(--green);">+${won(incomeSum)}</div></div>
+          <div class="mini-3" style="margin-top:0;margin-bottom:14px;grid-template-columns:1fr 1fr;">
+            <div class="card" style="margin-bottom:0;padding:14px 12px;"><div class="mini-lbl">총 수입</div><div class="mini-val num" style="color:var(--primary);">+${won(incomeSum)}</div></div>
             <div class="card" style="margin-bottom:0;padding:14px 12px;"><div class="mini-lbl">총 지출</div><div class="mini-val num" style="color:var(--red);">-${won(expSum)}</div></div>
-            <div class="card" style="margin-bottom:0;padding:14px 12px;"><div class="mini-lbl">월 순수지</div><div class="mini-val num" style="color:var(--primary);">${net >= 0 ? '+' : '-'}${won(Math.abs(net))}</div></div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
@@ -1613,7 +1606,7 @@
             <button class="pill-btn soft" style="height:44px;" data-action="open-fixed-modal">${ic('repeat', 'ic-sm')} 고정지출 일괄등록</button>
           </div>
 
-          ${budgetPlanHtml(ym, expSum)}
+          ${budgetPlanHtml(expSum)}
 
           ${sortedCats.length ? `
             <section class="card">

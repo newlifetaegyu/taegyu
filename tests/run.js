@@ -309,8 +309,7 @@ async function addExercise(p, name) {
     await click(p, '[data-action="save-month-budget"]');
     const txt = await p.locator('#appMain').innerText();
     const spent = (await state(p)).budget.transactions.filter(t => t.type === 'expense' && t.date.startsWith('2026-12')).reduce((x, t) => x + Number(t.amount), 0);
-    const perDay = Math.floor((500000 - spent) / 21 / 100) * 100;
-    check('예산 저장 후 남은 돈과 하루에 쓸 돈이 보임', (await state(p)).budget.monthBudget === 500000 && txt.includes((500000 - spent).toLocaleString('ko-KR') + '원 남음') && txt.includes('남은 21일') && txt.includes(perDay.toLocaleString('ko-KR') + '원'), txt.slice(0, 300));
+    check('예산 저장 후 남은 돈이 보이고 하루 금액·순수지는 없음', (await state(p)).budget.monthBudget === 500000 && txt.includes((500000 - spent).toLocaleString('ko-KR') + '원 남음') && !txt.includes('쓸 수 있어요') && !txt.includes('순수지'), txt.slice(0, 300));
     check('내역 날짜가 "12월 6일 (일)" 같은 모양', /\d+월 \d+일 \([일월화수목금토]\)/.test(txt) && !/2026-12-\d\d ·/.test(txt));
     await p.close();
   }
