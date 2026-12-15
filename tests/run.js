@@ -255,6 +255,15 @@ async function addExercise(p, name) {
     await done(p);
   }
 
+  console.log('\n[7-4] 앱을 열면 대시보드부터');
+  {
+    const p = await openApp(browser, '2026-12-11T21:00:00');
+    await nav(p, 'diet');
+    await p.reload(); await p.clock.runFor(800);
+    check('다른 화면에서 닫아도 다시 열면 대시보드', (await p.evaluate(() => state.activeTab)) === 'overview');
+    await done(p);
+  }
+
   console.log('\n[8] 삭제 되돌리기');
   {
     const p = await openApp(browser, '2026-12-11T21:00:00');
