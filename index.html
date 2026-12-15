@@ -670,7 +670,6 @@
     .wp-name { font-size: 14px; font-weight: 700; }
     .wp-track { position: relative; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
     .wp-fill { height: 100%; border-radius: 99px; background: var(--primary); }
-    .wp-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--bg); }
     .wp-n { font-size: 14px; font-weight: 700; text-align: right; }
     .wo-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wo-ex-list { margin-top: 14px; border-top: 1px solid var(--border); }
@@ -2160,11 +2159,10 @@
               return `
               <div class="wp-row">
                 <span class="wp-name">${p}</span>
-                <div class="wp-track"><div class="wp-fill" style="width:${Math.min(100, n / 20 * 100)}%;"></div><span class="wp-mark"></span></div>
+                <div class="wp-track"><div class="wp-fill" style="width:${Math.min(100, n / 20 * 100)}%;"></div></div>
                 <span class="wp-n num">${n}</span>
               </div>`;
             }).join('')}
-            <div class="ov-hint" style="margin-top:8px;">근성장 기준 부위당 주 10~20세트 · 세로선이 10세트</div>
           </section>`;
     }
 
