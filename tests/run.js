@@ -115,6 +115,7 @@ async function addExercise(p, name) {
     await p.clock.setSystemTime(new Date('2026-12-13T19:12:30'));
     await p.clock.runFor(1000);
     check('휴식 끝나면 진동', Array.isArray(await p.evaluate(() => window.__vib)));
+    check('휴식 끝나면 알림음', (await p.evaluate(() => window.__restChimeCount || 0)) >= 1);
     check('휴식 끝나면 카운트다운 사라짐', (await restText(p)) === '');
 
     await click(p, '[data-action="toggle-live-pause"]');

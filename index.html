@@ -924,8 +924,37 @@
         setTimeout(() => showToast('진행 중이던 운동을 이어서 불러왔어요'), 300);
       } catch (e) {}
     }
+    // 휴식 끝 알림음. 아이폰은 사용자가 화면을 누른 순간에만 소리를 켤 수 있어서,
+    // 세트 완료를 누를 때 unlockAudio()로 미리 켜 둔다.
+    let audioCtx = null;
+    function unlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+    function playRestChime() {
+      try {
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t0 = audioCtx.currentTime;
+        [[880, 0], [1320, 0.22]].forEach(([freq, at]) => { // 띵-동 두 음
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sine'; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.0001, t0 + at);
+          g.gain.exponentialRampToValueAtTime(0.5, t0 + at + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + 0.45);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(t0 + at); o.stop(t0 + at + 0.5);
+        });
+        window.__restChimeCount = (window.__restChimeCount || 0) + 1;
+      } catch (e) {}
+    }
     function liveRestDone() {
       showToast('휴식 종료');
+      playRestChime();
       try { if (navigator.vibrate) navigator.vibrate([300, 150, 300]); } catch (e) {}
     }
     function updateTopbarClock() {
@@ -3614,7 +3643,7 @@
         // 빈 칸인 채로 완료를 누르면 흐린 안내 값(지난 기록)을 그대로 쓴다
         if (st.done && st.w === '') st.w = Number(st.hw) || 0;
         if (st.done && st.r === '') st.r = Number(st.hr) || 0;
-        if (st.done) { ui.liveSession.restEnd = Date.now() + (ex.restTarget || 90) * 1000; ui.liveSession.restSec = ex.restTarget || 90; }
+        if (st.done) { unlockAudio(); ui.liveSession.restEnd = Date.now() + (ex.restTarget || 90) * 1000; ui.liveSession.restSec = ex.restTarget || 90; }
         // 신기록이면 알림과 진동 (이번 운동에서 이미 더 좋은 세트를 했으면 다시 알리지 않는다)
         if (st.done) {
           const best = getExerciseBest(ex.name);
