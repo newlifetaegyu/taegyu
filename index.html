@@ -650,7 +650,13 @@
     .wo-date .ov-date { margin: 0; }
     .wo-big-btn { width: 100%; height: 52px; margin-top: 18px; font-size: 16px; border-radius: 16px; }
     .wo-none { font-size: 24px; font-weight: 800; letter-spacing: -0.04em; margin-top: 10px; }
-    .wo-routine { cursor: pointer; }
+    .rt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rt-chip { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+    .rt-chip .ic-sm { color: var(--primary); }
+    .rt-chip.edit { border-style: dashed; }
+    .rt-chip.edit .ic-sm { color: var(--text-muted); }
+    .rt-n { font-size: 12px; color: var(--text-muted); }
+    .pr-tag { display: inline-block; padding: 1px 5px; border-radius: 5px; margin-left: 3px; font-size: 10px; font-weight: 800; color: #fff; background: var(--amber); }
     .wo-play { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); flex-shrink: 0; }
     .wo-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wo-ex-list { margin-top: 14px; border-top: 1px solid var(--border); }
@@ -941,6 +947,8 @@
       comboFoodSearch: '',
       routineDraftName: '',
       routineDraftExercises: [],
+      routineEditMode: false, // 루틴 칩 편집 모드
+      routineEditingId: null, // 고치는 중인 루틴 (없으면 새 루틴)
       routineExSearch: '',
       customExTarget: 'live' // 'live' | 'routine'
     };
@@ -2023,6 +2031,25 @@
       if (prev && prev.sets.length) return prev.sets.map(s => ({ w: '', r: '', hw: s.w, hr: s.r, done: false }));
       return [{ w: '', r: '', hw: defW, hr: defR, done: false }];
     }
+    // 종목의 지난 최고 기록: 가장 무거운 무게와, 그 무게에서 가장 많이 한 횟수 (고치는 중인 기록은 뺀다)
+    function getExerciseBest(exName) {
+      let best = null;
+      Object.values(state.workout.logs || {}).forEach(list => (list || []).forEach(sess => {
+        if (ui.editingWorkoutId && sess.id === ui.editingWorkoutId) return;
+        (sess.exercises || []).filter(e => e.name === exName).forEach(e => (e.sets || []).forEach(st => {
+          const w = Number(st.w) || 0, r = Number(st.r) || 0;
+          if (r <= 0) return;
+          if (!best || w > best.w || (w === best.w && r > best.r)) best = { w, r };
+        }));
+      }));
+      return best;
+    }
+    // 신기록: 지난 최고 무게보다 무겁거나, 같은 무게로 더 많이
+    function isRecordSet(st, best) {
+      if (!best || !st.done) return false;
+      const w = Number(st.w) || 0, r = Number(st.r) || 0;
+      return r > 0 && (w > best.w || (w === best.w && r > best.r));
+    }
     function isOverload(curSet, prevSet) {
       if (!prevSet) return false;
       const cw = Number(curSet.w) || 0, cr = Number(curSet.r) || 0;
@@ -2109,6 +2136,7 @@
 
           ${ls.exercises.map((ex, exIdx) => {
             const prev = getPreviousSetsForExercise(ex.name);
+            const best = getExerciseBest(ex.name);
             return `
               <section class="card">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
@@ -2133,12 +2161,12 @@
                 ${ex.sets.map((st, sIdx) => {
                   const pSet = prev && prev.sets[sIdx] ? prev.sets[sIdx] : null;
                   const prevText = pSet ? `${pSet.w}×${pSet.r}` : '-';
-                  const up = isOverload(st, pSet);
+                  const up = isOverload(st, pSet), rec = isRecordSet(st, best);
                   return `
                     <div class="live-set-grid">
                       <span class="num" style="text-align:center;font-weight:800;">${sIdx + 1}</span>
                       <span class="num" style="text-align:center;color:var(--text-sub);font-size:11.5px;">
-                        ${prevText}<span id="up_${exIdx}_${sIdx}">${up ? '<span class="up-tag">+UP</span>' : ''}</span>
+                        ${prevText}<span id="up_${exIdx}_${sIdx}">${rec ? '<span class="pr-tag">신기록</span>' : up ? '<span class="up-tag">+UP</span>' : ''}</span>
                       </span>
                       <input type="number" step="0.5" class="set-input num" value="${st.w}" placeholder="${st.hw ?? ''}" data-set-field="w" data-ex="${exIdx}" data-set="${sIdx}" />
                       <input type="number" class="set-input num" value="${st.r}" placeholder="${st.hr ?? ''}" data-set-field="r" data-ex="${exIdx}" data-set="${sIdx}" />
@@ -2222,20 +2250,17 @@
           `).join('')}
 
           <section class="card rise" style="--d:4;">
-            <div class="ov-row" style="margin-bottom:4px;">
+            <div class="ov-row" style="margin-bottom:10px;">
               <h3 class="ov-sec">루틴</h3>
-              <button class="ov-more" data-action="open-routine-modal">${ic('plus', 'ic-sm')} 만들기</button>
-            </div>
-            ${routines.length ? routines.map(rt => `
-              <div class="ov-item wo-routine tap" data-action="start-from-routine" data-id="${rt.id}">
-                <span class="wo-play">${ic('play', 'ic-sm')}</span>
-                <div style="flex:1;min-width:0;">
-                  <div class="ov-item-text">${esc(rt.name)}</div>
-                  <div class="ov-item-meta wo-ellipsis">${(rt.exercises || []).map(x => esc(x.name)).slice(0, 3).join(', ')}${(rt.exercises || []).length > 3 ? ` 외 ${rt.exercises.length - 3}` : ''}</div>
-                </div>
-                <button class="pill-btn sm danger" data-action="del-routine" data-id="${rt.id}">삭제</button>
+              <div style="display:flex;gap:4px;">
+                ${routines.length ? `<button class="ov-more" data-action="toggle-routine-edit">${ui.routineEditMode ? '완료' : '편집'}</button>` : ''}
+                <button class="ov-more" data-action="open-routine-modal">${ic('plus', 'ic-sm')} 만들기</button>
               </div>
-            `).join('') : `<p class="ov-empty">자주 하는 운동을 루틴으로 저장하면 한 번에 시작할 수 있어요</p>`}
+            </div>
+            ${routines.length ? `<div class="rt-chips">${routines.map(rt => ui.routineEditMode
+              ? `<button class="rt-chip edit tap" data-action="edit-routine" data-id="${rt.id}">${esc(rt.name)} <span class="rt-n">${(rt.exercises || []).length}</span> ${ic('note', 'ic-sm')}</button>`
+              : `<button class="rt-chip tap" data-action="start-from-routine" data-id="${rt.id}">${ic('play', 'ic-sm')} ${esc(rt.name)} <span class="rt-n">${(rt.exercises || []).length}</span></button>`).join('')}</div>`
+              : `<p class="ov-empty">자주 하는 운동을 루틴으로 저장하면 한 번에 시작할 수 있어요</p>`}
           </section>
         `;
       } else {
@@ -2528,7 +2553,7 @@
     function openRoutineBuilderModal() {
       openModal(`
         <div class="modal-head">
-          <h3 class="modal-title">운동 루틴 만들기</h3>
+          <h3 class="modal-title">${ui.routineEditingId ? '루틴 고치기' : '운동 루틴 만들기'}</h3>
           <button class="pill-btn sm" data-action="close-modal">닫기</button>
         </div>
         <div class="field">
@@ -2547,6 +2572,7 @@
           ${renderRoutineExMatchesHtml()}
         </div>
         <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-routine">루틴 저장</button>
+        ${ui.routineEditingId ? `<button class="pill-btn danger" style="width:100%;height:44px;margin-top:8px;" data-action="del-routine" data-id="${ui.routineEditingId}">루틴 삭제</button>` : ''}
       `);
     }
 
@@ -2753,7 +2779,8 @@
           </div>
           <div class="field"><label class="label">개수</label><input type="number" step="0.5" min="0.5" class="input num" id="mMealQty" value="1" /></div>
         </div>
-        <div class="field"><label class="label">음식명</label><input class="input" id="mMealName" /></div>
+        <div class="field"><label class="label">음식명</label><input class="input" id="mMealName" data-input="meal-name" autocomplete="off" /></div>
+        <div id="mealSuggest"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div class="field"><label class="label">칼로리 (1개당 kcal)</label><input type="number" step="0.1" class="input num" id="mMealCal" /></div>
           <div class="field"><label class="label">탄수화물 (g)</label><input type="number" step="0.1" class="input num" id="mMealCarb" /></div>
@@ -2765,6 +2792,13 @@
       `);
     }
 
+    // 직접 입력 창: 이름을 치면 기억해 둔 음식을 보여주고, 누르면 영양 값을 채운다
+    function mealSuggestHtml(q) {
+      if (!q) return '';
+      const list = state.diet.presets.filter(p => p.name.includes(q)).slice(0, 5);
+      if (!list.length) return '';
+      return `<div class="chip-row" style="margin:-4px 0 12px;flex-wrap:wrap;">${list.map(p => `<button class="pill-btn sm soft" data-action="meal-fill" data-pid="${p.id}">${esc(p.name)} · ${Math.round(p.cal)}kcal</button>`).join('')}</div>`;
+    }
     function openPresetModal() {
       openModal(`
         <div class="modal-head">
@@ -3052,6 +3086,14 @@
         saveState('저장됨'); closeModal(); render(); return;
       }
       if (action === 'open-meal-modal') return openMealModal();
+      if (action === 'meal-fill') {
+        const p = state.diet.presets.find(x => x.id === target.dataset.pid);
+        if (!p) return;
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || (id === 'mMealSugar' ? '' : 0); };
+        set('mMealName', p.name); set('mMealCal', p.cal); set('mMealCarb', p.carbs); set('mMealPro', p.protein); set('mMealFat', p.fat); set('mMealSugar', p.sugar);
+        const el = document.getElementById('mealSuggest'); if (el) el.innerHTML = '';
+        return;
+      }
       if (action === 'save-meal') {
         const mealType = document.getElementById('mMealType').value;
         const qty = Math.max(0.1, Number(document.getElementById('mMealQty').value) || 1);
@@ -3067,7 +3109,13 @@
         if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
         state.diet.logs[dStr].push({ id: 'ml_' + Date.now(), mealType, name, cal, carbs, protein, fat, sugar });
         state.diet.selectedMealTypeForPreset = mealType;
-        saveState('추가됨'); closeModal(); render(); return;
+        // 직접 입력한 음식은 '자주 먹는 음식'에 1개 기준으로 기억해 두고, 다음에 같은 값으로 넣게 한다
+        const per = id => Number(document.getElementById(id).value) || 0;
+        const known = state.diet.presets.find(p => p.name === rawName);
+        const vals = { cal: per('mMealCal'), carbs: per('mMealCarb'), protein: per('mMealPro'), fat: per('mMealFat'), sugar: per('mMealSugar') };
+        if (known) Object.assign(known, vals);
+        else state.diet.presets.push({ id: 'pr_' + Date.now(), name: rawName, g: 0, u: '개', wu: 'g', ...vals });
+        saveState(known ? '추가됨' : '추가됨 · 자주 먹는 음식에 기억함'); closeModal(); render(); return;
       }
       if (action === 'del-meal') {
         const dStr = state.diet.selectedDate;
@@ -3308,7 +3356,15 @@
       }
 
       if (action === 'pr-part') { ui.prPart = target.dataset.part; render(); return; }
+      if (action === 'toggle-routine-edit') { ui.routineEditMode = !ui.routineEditMode; render(); return; }
+      if (action === 'edit-routine') {
+        const rt = state.workout.routines.find(x => x.id === target.dataset.id);
+        if (!rt) return;
+        ui.routineEditingId = rt.id; ui.routineDraftName = rt.name; ui.routineDraftExercises = structuredClone(rt.exercises || []); ui.routineExSearch = '';
+        return openRoutineBuilderModal();
+      }
       if (action === 'open-routine-modal') {
+        ui.routineEditingId = null;
         ui.routineDraftName = ''; ui.routineDraftExercises = []; ui.routineExSearch = '';
         return openRoutineBuilderModal();
       }
@@ -3330,13 +3386,18 @@
       if (action === 'save-routine') {
         const name = ui.routineDraftName.trim();
         if (!name || !ui.routineDraftExercises.length) return showToast('이름과 종목 추가');
-        state.workout.routines.push({ id: 'rt_' + Date.now(), name, exercises: structuredClone(ui.routineDraftExercises) });
+        const old = ui.routineEditingId && state.workout.routines.find(x => x.id === ui.routineEditingId);
+        if (old) { old.name = name; old.exercises = structuredClone(ui.routineDraftExercises); }
+        else state.workout.routines.push({ id: 'rt_' + Date.now(), name, exercises: structuredClone(ui.routineDraftExercises) });
+        ui.routineEditingId = null;
         saveState('루틴 저장됨'); closeModal(); render(); return;
       }
       if (action === 'del-routine') {
         e.stopPropagation();
         state.workout.routines = state.workout.routines.filter(x => x.id !== target.dataset.id);
-        saveState('삭제됨'); render(); return;
+        ui.routineEditingId = null;
+        if (!state.workout.routines.length) ui.routineEditMode = false;
+        saveState('삭제됨'); closeModal(); render(); return;
       }
       if (action === 'start-from-routine') {
         const rt = state.workout.routines.find(x => x.id === target.dataset.id);
@@ -3447,6 +3508,15 @@
         if (st.done && st.w === '') st.w = Number(st.hw) || 0;
         if (st.done && st.r === '') st.r = Number(st.hr) || 0;
         if (st.done) { ui.liveSession.restEnd = Date.now() + (ex.restTarget || 90) * 1000; ui.liveSession.restSec = ex.restTarget || 90; }
+        // 신기록이면 알림과 진동 (이번 운동에서 이미 더 좋은 세트를 했으면 다시 알리지 않는다)
+        if (st.done) {
+          const best = getExerciseBest(ex.name);
+          const earlier = ex.sets.filter(x => x !== st && x.done).reduce((b, x) => { const w = Number(x.w) || 0, r = Number(x.r) || 0; return (!b || w > b.w || (w === b.w && r > b.r)) ? { w, r } : b; }, best);
+          if (isRecordSet(st, best) && isRecordSet(st, earlier || best)) {
+            showToast(`${ex.name} 신기록! ${st.w}kg × ${st.r}회`);
+            try { navigator.vibrate && navigator.vibrate([80, 60, 120]); } catch (_) {}
+          }
+        }
         render(); return;
       }
       if (action === 'finish-live-workout' && ui.liveSession) {
@@ -3528,6 +3598,10 @@
         if (el) el.innerHTML = renderComboFoodMatchesHtml();
       }
       if (inp.dataset.input === 'routine-name') { ui.routineDraftName = inp.value; }
+      if (inp.dataset.input === 'meal-name') {
+        const q = inp.value.trim(), el = document.getElementById('mealSuggest');
+        if (el) el.innerHTML = mealSuggestHtml(q);
+      }
       if (inp.dataset.input === 'routine-ex-search') {
         ui.routineExSearch = inp.value;
         const el = document.getElementById('routineExMatches');

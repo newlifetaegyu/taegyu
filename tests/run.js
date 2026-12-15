@@ -264,6 +264,41 @@ async function addExercise(p, name) {
     await done(p);
   }
 
+  console.log('\n[7-5] 루틴 칩, 음식 기억, 신기록');
+  {
+    const p = await openApp(browser, '2026-12-11T21:00:00');
+    await nav(p, 'workout');
+    check('루틴이 칩으로 보이고 빨간 삭제 버튼이 없음', (await p.locator('.rt-chip').count()) === 1 && (await p.locator('[data-action="del-routine"]').count()) === 0);
+    await click(p, '[data-action="toggle-routine-edit"]');
+    await click(p, '[data-action="edit-routine"]');
+    await p.fill('#routineNameInp', '가슴 루틴'); await p.dispatchEvent('#routineNameInp', 'input');
+    await click(p, '[data-action="save-routine"]');
+    const rts = (await state(p)).workout.routines;
+    check('편집에서 루틴 이름을 고치면 새로 생기지 않고 바뀜', rts.length === 1 && rts[0].name === '가슴 루틴');
+    await click(p, '[data-action="edit-routine"]');
+    await click(p, '[data-action="del-routine"]');
+    check('편집 창에서 루틴 삭제', (await state(p)).workout.routines.length === 0);
+
+    await nav(p, 'diet');
+    await click(p, '[data-action="open-meal-modal"]');
+    await p.fill('#mMealName', '간장제육'); await p.fill('#mMealCal', '600'); await p.fill('#mMealCarb', '20'); await p.fill('#mMealPro', '35'); await p.fill('#mMealFat', '40');
+    await click(p, '[data-action="save-meal"]');
+    check('직접 입력한 음식이 자주 먹는 음식에 기억됨', (await state(p)).diet.presets.some(x => x.name === '간장제육' && x.cal === 600));
+    await click(p, '[data-action="open-meal-modal"]');
+    await p.fill('#mMealName', '간장'); await p.dispatchEvent('#mMealName', 'input'); await p.clock.runFor(100);
+    await click(p, '[data-action="meal-fill"]');
+    check('이름을 치면 기억한 음식이 뜨고 누르면 값이 채워짐', (await p.inputValue('#mMealCal')) === '600' && (await p.inputValue('#mMealPro')) === '35');
+    await click(p, '[data-action="close-modal"]');
+
+    await startWorkout(p);
+    await addExercise(p, '바벨 백 스쿼트');
+    await p.fill('[data-set-field="w"][data-ex="0"][data-set="0"]', '70'); await p.dispatchEvent('[data-set-field="w"][data-ex="0"][data-set="0"]', 'input');
+    await p.fill('[data-set-field="r"][data-ex="0"][data-set="0"]', '8'); await p.dispatchEvent('[data-set-field="r"][data-ex="0"][data-set="0"]', 'input');
+    await click(p, '[data-action="toggle-set-done"][data-ex="0"][data-set="0"]');
+    check('지난 최고(60×10)보다 무거우면 신기록 알림', (await p.locator('#toast').innerText()).includes('신기록') && (await p.locator('.pr-tag').count()) === 1);
+    await done(p);
+  }
+
   console.log('\n[8] 삭제 되돌리기');
   {
     const p = await openApp(browser, '2026-12-11T21:00:00');
