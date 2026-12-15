@@ -299,6 +299,22 @@ async function addExercise(p, name) {
     await done(p);
   }
 
+  console.log('\n[7-6] 한 달 예산, 날짜 표시');
+  {
+    const p = await openApp(browser, '2026-12-11T21:00:00');
+    await nav(p, 'budget');
+    check('예산이 없으면 정하기 버튼이 보임', (await p.locator('button[data-action="open-month-budget"]').count()) === 1);
+    await click(p, 'button[data-action="open-month-budget"]');
+    await p.fill('#mMonthBudget', '500000');
+    await click(p, '[data-action="save-month-budget"]');
+    const txt = await p.locator('#appMain').innerText();
+    const spent = (await state(p)).budget.transactions.filter(t => t.type === 'expense' && t.date.startsWith('2026-12')).reduce((x, t) => x + Number(t.amount), 0);
+    const perDay = Math.floor((500000 - spent) / 21 / 100) * 100;
+    check('예산 저장 후 남은 돈과 하루에 쓸 돈이 보임', (await state(p)).budget.monthBudget === 500000 && txt.includes((500000 - spent).toLocaleString('ko-KR') + '원 남음') && txt.includes('남은 21일') && txt.includes(perDay.toLocaleString('ko-KR') + '원'), txt.slice(0, 300));
+    check('내역 날짜가 "12월 6일 (일)" 같은 모양', /\d+월 \d+일 \([일월화수목금토]\)/.test(txt) && !/2026-12-\d\d ·/.test(txt));
+    await p.close();
+  }
+
   console.log('\n[8] 삭제 되돌리기');
   {
     const p = await openApp(browser, '2026-12-11T21:00:00');

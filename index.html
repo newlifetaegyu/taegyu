@@ -849,6 +849,7 @@
           filterCostType: '전체',
           searchQuery: '',
           assetGoal: 20000000,
+          monthBudget: 0, // 한 달 지출 예산 (0이면 안 정함)
           accounts: [],
           transactions: [],
           fixedTemplates: [],
@@ -972,6 +973,7 @@
         ...(parsed.budget || {}),
         selectedCalDate: parsed.budget?.selectedCalDate || base.budget.selectedCalDate,
         assetGoal: Number(parsed.budget?.assetGoal) || base.budget.assetGoal,
+        monthBudget: Math.max(0, Number(parsed.budget?.monthBudget) || 0),
         accounts: Array.isArray(parsed.budget?.accounts) ? parsed.budget.accounts : [],
         transactions: Array.isArray(parsed.budget?.transactions) ? parsed.budget.transactions : [],
         fixedTemplates: Array.isArray(parsed.budget?.fixedTemplates) ? parsed.budget.fixedTemplates : [],
@@ -1079,6 +1081,11 @@
     function dateLabelKo(dStr) {
       const d = new Date(dStr + 'T00:00:00');
       return `${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;
+    }
+    function shortDateKo(dStr) { // 2026-12-06 → 12월 6일 (일)
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dStr || '')) return esc(dStr);
+      const d = new Date(dStr + 'T00:00:00');
+      return `${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;
     }
     function daysSince(dStr) {
       const diff = Math.round((new Date(getTodayStr() + 'T00:00:00') - new Date(dStr + 'T00:00:00')) / 86400000);
@@ -1320,7 +1327,7 @@
             </span>
             <div style="min-width:0;">
               <div class="feed-title">${esc(t.title)}</div>
-              <div class="feed-meta">${esc(t.date)} · ${esc(t.category)}</div>
+              <div class="feed-meta">${shortDateKo(t.date)} · ${esc(t.category)}</div>
             </div>
           </div>
           <div class="feed-right num" style="color:${t.type === 'income' ? 'var(--green)' : 'var(--red)'};">
@@ -1552,6 +1559,31 @@
     }
 
     // 8. TAB 2: BUDGET & ASSETS
+    // 한 달 예산: 남은 돈과 남은 날로 하루에 쓸 수 있는 돈을 보여준다
+    function budgetPlanHtml(ym, expSum) {
+      const plan = Number(state.budget.monthBudget) || 0;
+      if (!plan) return `<button class="pill-btn" style="width:100%;height:44px;margin-bottom:14px;" data-action="open-month-budget">${ic('target', 'ic-sm')} 한 달 예산 정하기</button>`;
+      const left = plan - expSum;
+      const pct = Math.min(100, Math.round(expSum / plan * 100));
+      const [y, m] = ym.split('-').map(Number);
+      const dim = new Date(y, m, 0).getDate();
+      const cur = getCurYm();
+      const daysLeft = ym === cur ? dim - Number(getTodayStr().slice(8, 10)) + 1 : (ym > cur ? dim : 0);
+      const perDay = daysLeft > 0 && left > 0 ? Math.floor(left / daysLeft / 100) * 100 : 0;
+      return `
+        <section class="card tap" data-action="open-month-budget" style="cursor:pointer;">
+          <div class="sec-head" style="margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:700;color:var(--text-sub);">한 달 예산 ${won(plan)}</span>
+            <span class="num" style="font-size:13px;font-weight:700;color:${left < 0 ? 'var(--red)' : 'var(--text-sub)'};">${pct}% 씀</span>
+          </div>
+          <div class="num" style="font-size:24px;font-weight:800;letter-spacing:-0.03em;color:${left < 0 ? 'var(--red)' : 'var(--text)'};">
+            ${left >= 0 ? `${won(left)} 남음` : `${won(-left)} 초과`}
+          </div>
+          <div class="bar-track" style="height:8px;margin-top:10px;"><div class="bar-fill" style="width:${pct}%;background:${left < 0 ? 'var(--red)' : 'var(--primary)'};"></div></div>
+          ${perDay ? `<div style="font-size:13.5px;color:var(--text-sub);margin-top:10px;">남은 ${daysLeft}일 동안 하루 <b class="num" style="color:var(--primary);">${won(perDay)}</b>씩 쓸 수 있어요</div>` : ''}
+        </section>`;
+    }
+
     function renderBudget() {
       const todayStr = getTodayStr();
       const ym = state.budget.currentMonth || getCurYm();
@@ -1580,6 +1612,8 @@
             <button class="pill-btn primary" style="height:44px;" data-action="open-tx-modal">${ic('plus', 'ic-sm')} 내역 기록</button>
             <button class="pill-btn soft" style="height:44px;" data-action="open-fixed-modal">${ic('repeat', 'ic-sm')} 고정지출 일괄등록</button>
           </div>
+
+          ${budgetPlanHtml(ym, expSum)}
 
           ${sortedCats.length ? `
             <section class="card">
@@ -1648,7 +1682,7 @@
           <section class="card">
             <div class="sec-head">
               <div>
-                <h3 class="sec-title num" style="font-size:16.5px;">${selCal}</h3>
+                <h3 class="sec-title num" style="font-size:16.5px;">${dateLabelKo(selCal)}</h3>
                 <div class="num" style="font-size:12.5px;color:var(--text-sub);margin-top:2px;">수입 +${won(selInc)} · 지출 -${won(selExp)}</div>
               </div>
               <button class="pill-btn sm primary" data-action="open-tx-modal" data-date="${selCal}">${ic('plus', 'ic-sm')} 추가</button>
@@ -1711,10 +1745,9 @@
       }
 
       return `
-        <h1 class="page-title">가계부 · 자산</h1>
         <div class="month-nav">
           <button class="icon-btn" data-action="budget-month" data-delta="-1">${ic('chevLeft')}</button>
-          <span class="month-label num">${ym}</span>
+          <span class="month-label num">${ym.slice(0, 4)}년 ${Number(ym.slice(5, 7))}월</span>
           <button class="icon-btn" data-action="budget-month" data-delta="1">${ic('chevRight')}</button>
         </div>
         <div>
@@ -2712,6 +2745,17 @@
       `);
     }
 
+    function openMonthBudgetModal() {
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">한 달 예산</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><label class="label">한 달에 쓸 돈 (원, 0이면 끄기)</label><input type="number" inputmode="numeric" class="input num" id="mMonthBudget" value="${state.budget.monthBudget || ''}" placeholder="예: 500000" /></div>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-month-budget">저장</button>
+      `);
+    }
+
     function openAssetGoalModal() {
       openModal(`
         <div class="modal-head">
@@ -2976,6 +3020,11 @@
         closeModal(); render(); return;
       }
 
+      if (action === 'open-month-budget') return openMonthBudgetModal();
+      if (action === 'save-month-budget') {
+        state.budget.monthBudget = Math.max(0, Math.round(Number(document.getElementById('mMonthBudget').value) || 0));
+        saveState('저장됨'); closeModal(); render(); return;
+      }
       if (action === 'open-asset-goal') return openAssetGoalModal();
       if (action === 'save-asset-goal') {
         state.budget.assetGoal = Math.max(100000, Number(document.getElementById('mAssetGoal').value) || 20000000);
