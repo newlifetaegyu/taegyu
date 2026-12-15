@@ -1217,10 +1217,13 @@
         const monthTx = state.budget.transactions.filter(t => (t.date || '').startsWith(ym));
         const dup = monthTx.some(t => t.fixedId === f.id || (t.type === 'expense' && t.title === f.title && Number(t.amount) === Number(f.amount)));
         if (dup) return; // 이미 등록했거나 직접 적어 둠
-        state.budget.transactions.push({
+        const tx = {
           id: 'tx_' + Date.now() + '_' + added.length, fixedId: f.id, auto: true, type: 'expense', costType: '고정',
           date: `${ym}-${String(day).padStart(2, '0')}`, category: f.category, amount: f.amount, title: f.title
-        });
+        };
+        if (livingAcc()) tx.accId = livingAcc().id;
+        state.budget.transactions.push(tx);
+        applyTxToAcc(tx, 1);
         added.push(f.title);
       });
       if (added.length) {
@@ -1532,7 +1535,9 @@
           <div class="card ov-mini tap" data-action="nav-tab" data-tab="budget">
             <div class="ov-label">이번 달 지출</div>
             <div class="ov-mid num"><span data-count="${Math.round(monthExpense)}">${Math.round(monthExpense).toLocaleString()}</span><small>원</small></div>
-            <div class="ov-hint num">${Number(state.budget.monthBudget) > 0
+            <div class="ov-hint num">${livingAcc()
+              ? (Number(livingAcc().balance) >= 0 ? `생활비 ${won(livingAcc().balance)} 남음` : `<span style="color:var(--red);">생활비 ${won(-livingAcc().balance)} 부족</span>`)
+              : Number(state.budget.monthBudget) > 0
               ? (state.budget.monthBudget >= monthExpense ? `예산 ${won(state.budget.monthBudget - monthExpense)} 남음` : `<span style="color:var(--red);">예산 ${won(monthExpense - state.budget.monthBudget)} 초과</span>`)
               : `${monthTx.length}건`}</div>
           </div>
@@ -1574,8 +1579,35 @@
       return `<div class="bg-cmp num">지난달보다 <b style="color:${diff > 0 ? 'var(--red)' : 'var(--primary)'};">${won(Math.abs(diff))} ${diff > 0 ? '더' : '덜'}</b></div>`;
     }
 
-    // 한 달 예산: 남은 돈과 쓴 비율을 보여준다
+    // 생활비 통장: 가계부에 적은 지출·수입이 이 통장 잔액에 자동으로 반영된다
+    function livingAcc() { return state.budget.accounts.find(a => a.living) || null; }
+    // tx.accId 통장에 내역 하나를 반영(sign=1)하거나 되돌린다(sign=-1)
+    function applyTxToAcc(tx, sign) {
+      if (!tx || !tx.accId) return;
+      const acc = state.budget.accounts.find(a => a.id === tx.accId);
+      if (!acc) return;
+      const amt = Number(tx.amount) || 0;
+      acc.balance = (Number(acc.balance) || 0) + sign * (tx.type === 'income' ? amt : -amt);
+    }
+
+    // 예산 카드: 생활비 통장이 있으면 실제 잔액, 없으면 직접 정한 한 달 예산
     function budgetPlanHtml(expSum) {
+      const la = livingAcc();
+      if (la) {
+        const ym = state.budget.currentMonth || getCurYm();
+        const bal = Number(la.balance) || 0;
+        const spent = state.budget.transactions.filter(t => t.accId === la.id && t.type === 'expense' && (t.date || '').startsWith(ym)).reduce((x, t) => x + (Number(t.amount) || 0), 0);
+        const pct = spent + bal > 0 ? Math.min(100, Math.round(spent / (spent + Math.max(0, bal)) * 100)) : 0;
+        return `
+        <section class="card tap" data-action="open-acc-modal" data-id="${la.id}" style="cursor:pointer;">
+          <div class="sec-head" style="margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:700;color:var(--text-sub);">생활비 · ${esc(la.name)}</span>
+            <span class="num" style="font-size:13px;font-weight:700;color:var(--text-sub);">이번 달 ${won(spent)} 씀</span>
+          </div>
+          <div class="num" style="font-size:24px;font-weight:800;letter-spacing:-0.03em;color:${bal < 0 ? 'var(--red)' : 'var(--text)'};">${bal >= 0 ? `${won(bal)} 남음` : `${won(-bal)} 부족`}</div>
+          <div class="bar-track" style="height:8px;margin-top:10px;"><div class="bar-fill" style="width:${pct}%;background:${bal < 0 ? 'var(--red)' : 'var(--primary)'};"></div></div>
+        </section>`;
+      }
       const plan = Number(state.budget.monthBudget) || 0;
       if (!plan) return `<button class="pill-btn" style="width:100%;height:44px;margin-bottom:14px;" data-action="open-month-budget">${ic('target', 'ic-sm')} 한 달 예산 정하기</button>`;
       const left = plan - expSum;
@@ -1741,7 +1773,7 @@
                     <span class="stat-icon" style="background:var(--primary-soft);color:var(--primary);">${ic('bank')}</span>
                     <div style="min-width:0;">
                       <div class="feed-title">${esc(a.name)}</div>
-                      <div class="feed-meta">${esc(a.type || '입출금')} · ${share}%${a.memo ? ' · ' + esc(a.memo) : ''}</div>
+                      <div class="feed-meta">${a.living ? '<span style="color:var(--primary);font-weight:700;">생활비</span> · ' : ''}${esc(a.type || '입출금')} · ${share}%${a.memo ? ' · ' + esc(a.memo) : ''}</div>
                     </div>
                   </div>
                   <div class="feed-right num">${won(a.balance)}</div>
@@ -2746,6 +2778,10 @@
           <div class="field"><label class="label">금액 (원)</label><input type="number" class="input num" id="mTxAmt" value="${tx ? tx.amount : ''}" /></div>
         </div>
         <div class="field"><label class="label">내용</label><input class="input" id="mTxTitle" value="${esc(tx ? tx.title : '')}" /></div>
+        ${livingAcc() ? `<label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:4px 0 2px;">
+          <input type="checkbox" id="mTxLiving" ${(!tx || tx.accId === livingAcc().id) ? 'checked' : ''} style="width:18px;height:18px;" />
+          생활비 통장(${esc(livingAcc().name)}) 잔액에 반영
+        </label>` : ''}
         <div style="display:flex;gap:8px;margin-top:12px;">
           ${tx ? `<button class="pill-btn danger" style="flex:1;height:46px;" data-action="del-tx" data-id="${tx.id}">삭제</button>` : ''}
           <button class="pill-btn primary" style="flex:2;height:46px;" data-action="save-tx" data-id="${id || ''}">저장</button>
@@ -2791,6 +2827,10 @@
           <div class="field"><label class="label">잔액 (원)</label><input type="number" class="input num" id="mAccBal" value="${acc ? acc.balance : 0}" /></div>
         </div>
         <div class="field"><label class="label">메모</label><input class="input" id="mAccMemo" value="${esc(acc ? (acc.memo || '') : '')}" /></div>
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;margin:4px 0 2px;">
+          <input type="checkbox" id="mAccLiving" ${acc && acc.living ? 'checked' : ''} style="width:18px;height:18px;margin-top:1px;" />
+          <span>생활비 통장으로 쓰기<br><span style="font-size:12.5px;color:var(--text-muted);font-weight:500;">지금부터 가계부에 적는 지출·수입이 이 잔액에 자동으로 반영돼요</span></span>
+        </label>
         <div style="display:flex;gap:8px;margin-top:12px;">
           ${acc ? `<button class="pill-btn danger" style="flex:1;height:46px;" data-action="del-acc" data-id="${acc.id}">삭제</button>` : ''}
           <button class="pill-btn primary" style="flex:2;height:46px;" data-action="save-acc" data-id="${id || ''}">저장</button>
@@ -3018,10 +3058,13 @@
           const dup = state.budget.transactions.some(t => t.fixedId === f.id && (t.date || '').startsWith(ym));
           if (dup) return;
           const dStr = `${ym}-${String(Math.min(f.day || 1, maxDay)).padStart(2, '0')}`;
-          state.budget.transactions.push({
+          const tx = {
             id: 'tx_' + Date.now() + '_' + added, fixedId: f.id, type: 'expense', costType: '고정',
             date: dStr, category: f.category, amount: f.amount, title: f.title
-          });
+          };
+          if (livingAcc()) tx.accId = livingAcc().id;
+          state.budget.transactions.push(tx);
+          applyTxToAcc(tx, 1);
           added++;
         });
         saveState(added ? `${added}건 등록됨` : '이미 등록됨');
@@ -3047,17 +3090,30 @@
         const title = document.getElementById('mTxTitle').value.trim();
         if (!title || amount <= 0) return showToast('내용과 금액 입력');
         const id = target.dataset.id;
+        const la = livingAcc(), lvBox = document.getElementById('mTxLiving');
+        const accId = la && lvBox && lvBox.checked ? la.id : null;
         if (id) {
           const idx = state.budget.transactions.findIndex(x => x.id === id);
-          if (idx > -1) state.budget.transactions[idx] = { ...state.budget.transactions[idx], type, date, category, amount, title };
+          if (idx > -1) {
+            const old = state.budget.transactions[idx];
+            applyTxToAcc(old, -1); // 예전 금액을 통장에서 되돌리고
+            const next = { ...old, type, date, category, amount, title };
+            if (la) { if (accId) next.accId = accId; else delete next.accId; }
+            state.budget.transactions[idx] = next;
+            applyTxToAcc(next, 1); // 새 금액을 다시 반영
+          }
         } else {
-          state.budget.transactions.push({ id: 'tx_' + Date.now(), type, costType: category === '고정비·구독' ? '고정' : '변동', date, category, amount, title });
+          const tx = { id: 'tx_' + Date.now(), type, costType: category === '고정비·구독' ? '고정' : '변동', date, category, amount, title };
+          if (accId) tx.accId = accId;
+          state.budget.transactions.push(tx);
+          applyTxToAcc(tx, 1);
         }
         state.budget.currentMonth = date.slice(0, 7);
         state.budget.selectedCalDate = date;
         saveState('저장됨'); closeModal(); render(); return;
       }
       if (action === 'del-tx') {
+        applyTxToAcc(state.budget.transactions.find(x => x.id === target.dataset.id), -1);
         state.budget.transactions = state.budget.transactions.filter(x => x.id !== target.dataset.id);
         saveState('삭제됨'); closeModal(); render(); return;
       }
@@ -3067,14 +3123,14 @@
         const type = document.getElementById('mAccType').value;
         const balance = Number(document.getElementById('mAccBal').value) || 0;
         const memo = document.getElementById('mAccMemo').value.trim();
+        const living = document.getElementById('mAccLiving').checked;
         if (!name) return showToast('계좌명 입력');
-        const id = target.dataset.id;
-        if (id) {
-          const idx = state.budget.accounts.findIndex(x => x.id === id);
-          if (idx > -1) state.budget.accounts[idx] = { ...state.budget.accounts[idx], name, type, balance, memo };
-        } else {
-          state.budget.accounts.push({ id: 'acc_' + Date.now(), name, type, balance, memo });
-        }
+        const id = target.dataset.id || ('acc_' + Date.now());
+        if (living) state.budget.accounts.forEach(a => { if (a.id !== id) delete a.living; }); // 생활비 통장은 하나만
+        const idx = state.budget.accounts.findIndex(x => x.id === id);
+        const acc = { ...(idx > -1 ? state.budget.accounts[idx] : { id }), name, type, balance, memo };
+        if (living) acc.living = true; else delete acc.living;
+        if (idx > -1) state.budget.accounts[idx] = acc; else state.budget.accounts.push(acc);
         saveState('저장됨'); closeModal(); render(); return;
       }
       if (action === 'del-acc') {

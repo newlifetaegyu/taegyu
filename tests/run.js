@@ -322,6 +322,43 @@ async function addExercise(p, name) {
     await p.close();
   }
 
+  console.log('\n[7-7] 생활비 통장 동기화');
+  {
+    const p = await openApp(browser, '2026-12-11T21:00:00');
+    await p.evaluate(() => { state.budget.accounts = [{ id: 'acc_k', name: '카카오뱅크', type: '입출금', balance: 410000, memo: '' }]; saveState(); });
+    await nav(p, 'budget');
+    await p.evaluate(() => { state.subTabs.budget = 'accounts'; render(); });
+    await click(p, '[data-action="open-acc-modal"][data-id="acc_k"]');
+    await p.check('#mAccLiving');
+    await click(p, '[data-action="save-acc"]');
+    const bal = async () => (await state(p)).budget.accounts[0].balance;
+    check('생활비 통장 지정해도 잔액은 그대로 (지난 내역은 안 뺌)', (await state(p)).budget.accounts[0].living === true && (await bal()) === 410000);
+    await p.evaluate(() => { state.subTabs.budget = 'ledger'; render(); });
+    check('예산 카드가 통장 잔액을 보여줌', (await p.locator('#appMain').innerText()).includes('410,000원 남음'));
+    await click(p, 'button[data-action="open-tx-modal"]');
+    await p.fill('#mTxAmt', '12000'); await p.fill('#mTxTitle', '점심');
+    await click(p, '[data-action="save-tx"]');
+    check('지출을 적으면 잔액이 줄어듦', (await bal()) === 398000);
+    const txId = (await state(p)).budget.transactions.find(t => t.title === '점심').id;
+    await click(p, `[data-action="open-tx-modal"][data-id="${txId}"]`);
+    await p.fill('#mTxAmt', '15000');
+    await click(p, '[data-action="save-tx"]');
+    check('금액을 고치면 잔액도 다시 맞춰짐', (await bal()) === 395000);
+    await click(p, `[data-action="open-tx-modal"][data-id="${txId}"]`);
+    await p.uncheck('#mTxLiving');
+    await click(p, '[data-action="save-tx"]');
+    check('통장 반영을 끄면 잔액이 원래대로', (await bal()) === 410000);
+    await click(p, `[data-action="open-tx-modal"][data-id="${txId}"]`);
+    await p.check('#mTxLiving');
+    await click(p, '[data-action="save-tx"]');
+    await click(p, `[data-action="open-tx-modal"][data-id="${txId}"]`);
+    await click(p, '[data-action="del-tx"]');
+    check('내역을 지우면 잔액이 돌아옴', (await bal()) === 410000);
+    await nav(p, 'overview');
+    check('대시보드에 생활비 남은 돈', (await p.locator('#appMain').innerText()).includes('생활비 410,000원 남음'));
+    await p.close();
+  }
+
   console.log('\n[8] 삭제 되돌리기');
   {
     const p = await openApp(browser, '2026-12-11T21:00:00');
