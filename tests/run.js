@@ -375,6 +375,45 @@ async function addExercise(p, name) {
     await p.close();
   }
 
+  console.log('\n[7-9] 통장 이체, 반복 할 일');
+  {
+    const p = await openApp(browser, '2026-12-11T21:00:00');
+    await p.evaluate(() => { state.budget.accounts = [{ id: 'a1', name: '카카오뱅크', type: '입출금', balance: 410000, living: true }, { id: 'a2', name: '적금', type: '적금', balance: 1000000 }]; state.subTabs.budget = 'accounts'; saveState(); });
+    await nav(p, 'budget');
+    const expBefore = (await state(p)).budget.transactions.length;
+    await click(p, '[data-action="open-transfer"]');
+    await p.fill('#mTrAmt', '100000'); await p.fill('#mTrMemo', '적금 넣기');
+    await click(p, '[data-action="save-transfer"]');
+    let st = await state(p);
+    check('이체하면 두 통장 잔액이 같이 바뀜', st.budget.accounts[0].balance === 310000 && st.budget.accounts[1].balance === 1100000);
+    check('이체는 지출 내역에 안 들어감', st.budget.transactions.length === expBefore && st.budget.transfers.length === 1);
+    check('최근 이체 목록에 보임', (await p.locator('#appMain').innerText()).includes('카카오뱅크 → 적금'));
+    await click(p, '[data-action="del-transfer"]');
+    st = await state(p);
+    check('이체를 지우면 잔액이 돌아옴', st.budget.accounts[0].balance === 410000 && st.budget.accounts[1].balance === 1000000 && st.budget.transfers.length === 0);
+
+    await nav(p, 'schedule');
+    await click(p, '[data-action="open-repeat-modal"]');
+    await p.fill('#mRepeatText', '영양제');
+    await click(p, '[data-action="save-repeat"]');
+    const rows = async () => p.locator('[data-action="toggle-todo"][data-id^="rp:"]').count();
+    check('반복 할 일이 오늘 목록에 보임', (await rows()) === 1 && (await p.locator('#appMain').innerText()).includes('매일'));
+    await click(p, '[data-action="toggle-todo"][data-id^="rp:"]');
+    check('반복 할 일 완료 체크', (await state(p)).schedule.repeats[0].doneDates.includes('2026-12-11'));
+    await p.evaluate(() => { state.schedule.selectedDate = '2026-12-12'; render(); });
+    check('다음 날에도 새로 하나 생기고 완료 안 된 상태', (await rows()) === 1 && (await p.locator('[data-action="toggle-todo"][data-id^="rp:"] .set-check.done').count()) === 0);
+    await p.evaluate(() => { state.schedule.selectedDate = '2026-12-10'; render(); });
+    check('등록 전 날짜에는 안 보임', (await rows()) === 0);
+    const calTxt = await p.locator('.cal-grid').innerText();
+    check('달력에는 반복 할 일이 안 나옴', !calTxt.includes('영양제'));
+    await p.evaluate(() => { state.schedule.repeats[0].days = [1]; state.schedule.selectedDate = '2026-12-12'; render(); });
+    check('요일을 정하면 그 요일에만 (토요일엔 안 보임)', (await rows()) === 0);
+    await p.evaluate(() => { state.schedule.selectedDate = '2026-12-14'; render(); });
+    await click(p, '[data-action="del-todo"][data-id^="rp:"]');
+    check('반복 할 일 삭제', (await state(p)).schedule.repeats.length === 0);
+    await p.close();
+  }
+
   console.log('\n[8] 삭제 되돌리기');
   {
     const p = await openApp(browser, '2026-12-11T21:00:00');

@@ -671,6 +671,8 @@
     .wp-track { position: relative; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
     .wp-fill { height: 100%; border-radius: 99px; background: var(--primary); }
     .wp-n { font-size: 14px; font-weight: 700; text-align: right; }
+    .bg-tx { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+    .bg-amt { font-size: 15px; font-weight: 700; flex-shrink: 0; }
     .wo-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wo-ex-list { margin-top: 14px; border-top: 1px solid var(--border); }
     .wo-ex { padding: 13px 0; border-bottom: 1px solid var(--border); }
@@ -859,9 +861,10 @@
           accounts: [],
           transactions: [],
           fixedTemplates: [],
-          netWorthSnapshots: []
+          netWorthSnapshots: [],
+          transfers: [] // 통장 사이 이체 { id, date, from, to, amount, memo } (지출로 세지 않음)
         },
-        schedule: { selectedDate: t, calendarMonth: ym, events: [], todos: [] },
+        schedule: { selectedDate: t, calendarMonth: ym, events: [], todos: [], repeats: [] },
         diet: {
           selectedDate: t,
           selectedMealTypeForPreset: getSmartMealType(),
@@ -962,6 +965,7 @@
       routineDraftName: '',
       routineDraftExercises: [],
       routineEditMode: false, // 루틴 칩 편집 모드
+      repeatDays: [], // 반복 할 일 창에서 고른 요일 (비면 매일)
       dietEdit: '', // 식단 화면 칩 편집 중인 목록: 'combo' | 'preset'
       routineEditingId: null, // 고치는 중인 루틴 (없으면 새 루틴)
       routineExSearch: '',
@@ -983,13 +987,15 @@
         accounts: Array.isArray(parsed.budget?.accounts) ? parsed.budget.accounts : [],
         transactions: Array.isArray(parsed.budget?.transactions) ? parsed.budget.transactions : [],
         fixedTemplates: Array.isArray(parsed.budget?.fixedTemplates) ? parsed.budget.fixedTemplates : [],
-        netWorthSnapshots: Array.isArray(parsed.budget?.netWorthSnapshots) ? parsed.budget.netWorthSnapshots : []
+        netWorthSnapshots: Array.isArray(parsed.budget?.netWorthSnapshots) ? parsed.budget.netWorthSnapshots : [],
+        transfers: Array.isArray(parsed.budget?.transfers) ? parsed.budget.transfers : []
       };
       s.schedule = {
         ...base.schedule,
         ...(parsed.schedule || {}),
         events: Array.isArray(parsed.schedule?.events) ? parsed.schedule.events : [],
-        todos: Array.isArray(parsed.schedule?.todos) ? parsed.schedule.todos : []
+        todos: Array.isArray(parsed.schedule?.todos) ? parsed.schedule.todos : [],
+        repeats: Array.isArray(parsed.schedule?.repeats) ? parsed.schedule.repeats : []
       };
       s.diet = {
         ...base.diet,
@@ -1071,7 +1077,7 @@
     }
 
     // 삭제 직전 상태를 잠깐 들고 있다가 '되돌리기'를 누르면 되살린다
-    const UNDO_ACTIONS = new Set(['del-recipe', 'del-custom-ex', 'del-event', 'del-todo', 'del-meal', 'del-combo', 'del-preset', 'del-body', 'del-routine', 'del-workout-sess', 'del-fixed-tpl', 'del-tx', 'del-acc']);
+    const UNDO_ACTIONS = new Set(['del-recipe', 'del-custom-ex', 'del-event', 'del-todo', 'del-meal', 'del-combo', 'del-preset', 'del-body', 'del-routine', 'del-workout-sess', 'del-fixed-tpl', 'del-tx', 'del-acc', 'del-transfer']);
     const undoSnap = { pending: null, ready: null };
 
     function showToast(text, undoable = false) {
@@ -1201,11 +1207,20 @@
     }
 
     // 오늘 화면에 보여줄 할 일: 오늘 것 + 아직 못 한 지난 할 일
+    // 반복 할 일: 날짜마다 하나씩 보이는 가상 할 일. 못 해도 다음 날로 쌓이지 않고, 달력에는 안 나온다.
+    const DOW_KO = '일월화수목금토';
+    function repeatLabel(rp) { return !rp.days || !rp.days.length || rp.days.length === 7 ? '매일' : rp.days.slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(d => DOW_KO[d]).join('·'); }
+    function repeatsForDate(dStr) {
+      const dow = new Date(dStr + 'T00:00:00').getDay();
+      return (state.schedule.repeats || [])
+        .filter(rp => (!rp.start || rp.start <= dStr) && (!rp.days || !rp.days.length || rp.days.includes(dow)))
+        .map(rp => ({ id: 'rp:' + rp.id + ':' + dStr, date: dStr, text: rp.text, done: (rp.doneDates || []).includes(dStr), repeat: rp }));
+    }
     function todosForDate(selDate) {
       const today = getTodayStr();
-      return state.schedule.todos
+      return repeatsForDate(selDate).concat(state.schedule.todos
         .filter(t => t.date === selDate || (selDate === today && !t.done && t.date && t.date < today))
-        .sort((a, b) => (a.date === selDate) - (b.date === selDate) || (a.date || '').localeCompare(b.date || ''));
+        .sort((a, b) => (a.date === selDate) - (b.date === selDate) || (a.date || '').localeCompare(b.date || '')));
     }
 
     // 이번 달 고정지출 중 날짜가 지난 것을 자동으로 가계부에 넣는다
@@ -1630,6 +1645,25 @@
         </section>`;
     }
 
+    function transferListHtml() {
+      const list = (state.budget.transfers || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id)).slice(0, 10);
+      if (!list.length) return '';
+      const nm = id => { const a = state.budget.accounts.find(x => x.id === id); return a ? esc(a.name) : '(지운 통장)'; };
+      return `
+          <section class="card">
+            <h3 class="sec-title" style="font-size:17px;margin-bottom:6px;">최근 이체</h3>
+            ${list.map(tr => `
+              <div class="bg-tx" style="cursor:default;">
+                <div style="min-width:0;flex:1;">
+                  <div class="dt-food-name">${nm(tr.from)} → ${nm(tr.to)}</div>
+                  <div class="ov-item-meta">${shortDateKo(tr.date)}${tr.memo ? ' · ' + esc(tr.memo) : ''}</div>
+                </div>
+                <div class="bg-amt num">${won(tr.amount)}</div>
+                <button class="dt-x" data-action="del-transfer" data-id="${tr.id}" aria-label="삭제">${ic('x', 'ic-sm')}</button>
+              </div>`).join('')}
+          </section>`;
+    }
+
     function renderBudget() {
       const todayStr = getTodayStr();
       const ym = state.budget.currentMonth || getCurYm();
@@ -1768,7 +1802,10 @@
           <section class="card">
             <div class="sec-head">
               <h3 class="sec-title" style="font-size:17px;">보유 계좌</h3>
-              <button class="pill-btn sm primary" data-action="open-acc-modal">${ic('plus', 'ic-sm')} 계좌 추가</button>
+              <div style="display:flex;gap:6px;">
+                ${state.budget.accounts.length >= 2 ? `<button class="pill-btn sm soft" data-action="open-transfer">${ic('repeat', 'ic-sm')} 이체</button>` : ''}
+                <button class="pill-btn sm primary" data-action="open-acc-modal">${ic('plus', 'ic-sm')} 계좌 추가</button>
+              </div>
             </div>
             ${state.budget.accounts.length ? state.budget.accounts.map(a => {
               const share = totalAcc > 0 ? Math.round(((Number(a.balance) || 0) / totalAcc) * 100) : 0;
@@ -1786,6 +1823,7 @@
               `;
             }).join('') : `<p class="empty-msg">계좌 없음</p>`}
           </section>
+          ${transferListHtml()}
         `;
       }
 
@@ -1903,6 +1941,7 @@
           <div style="display:flex;gap:8px;margin-bottom:10px;">
             <input class="input" id="todoInput" placeholder="할 일 입력" />
             <button class="pill-btn primary" style="height:46px;white-space:nowrap;" data-action="add-todo">추가</button>
+            <button class="pill-btn soft" style="height:46px;white-space:nowrap;" data-action="open-repeat-modal">${ic('repeat', 'ic-sm')} 반복</button>
           </div>
           ${dayTodos.map(td => `
             <div class="feed-row" data-action="toggle-todo" data-id="${td.id}">
@@ -1910,6 +1949,7 @@
                 <span class="set-check ${td.done ? 'done' : ''}" style="width:24px;height:24px;border-radius:7px;">${td.done ? ic('check', 'ic-sm') : ''}</span>
                 <div>
                   <span style="font-weight:700;${td.done ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${esc(td.text)}</span>
+                  ${td.repeat ? `<div class="feed-meta" style="color:var(--primary);display:flex;align-items:center;gap:4px;">${ic('repeat', 'ic-sm')}<span>${repeatLabel(td.repeat)}</span></div>` : ''}
                   ${td.date !== selDate ? `<div class="feed-meta num" style="color:var(--amber);">${formatKoShort(td.date)}부터 미룬 할 일</div>` : ''}
                 </div>
               </div>
@@ -2825,6 +2865,48 @@
       `);
     }
 
+    function openRepeatModal() {
+      const days = ui.repeatDays || [];
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">반복 할 일</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><label class="label">할 일</label><input class="input" id="mRepeatText" placeholder="예: 영양제 먹기" /></div>
+        <div class="field">
+          <label class="label">요일 (안 고르면 매일)</label>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">
+            ${[1, 2, 3, 4, 5, 6, 0].map(d => `<button class="filter-chip ${days.includes(d) ? 'active' : ''}" style="justify-content:center;padding:0;height:40px;" data-action="repeat-day" data-day="${d}">${DOW_KO[d]}</button>`).join('')}
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 12px;">못 해도 다음 날로 쌓이지 않고, 그날 할 일에만 보여요.</p>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-repeat">${days.length && days.length < 7 ? days.slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(d => DOW_KO[d]).join('·') + '마다' : '매일'} 추가</button>
+      `);
+    }
+
+    function openTransferModal() {
+      const accs = state.budget.accounts;
+      const la = livingAcc();
+      const from = la ? la.id : (accs[0] && accs[0].id);
+      const to = (accs.find(a => a.id !== from) || {}).id;
+      const opts = sel => accs.map(a => `<option value="${a.id}" ${a.id === sel ? 'selected' : ''}>${esc(a.name)} (${won(a.balance)})</option>`).join('');
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title">통장 이체</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        <div class="field"><label class="label">보내는 통장</label><select class="select" id="mTrFrom">${opts(from)}</select></div>
+        <div class="field"><label class="label">받는 통장</label><select class="select" id="mTrTo">${opts(to)}</select></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="field"><label class="label">금액 (원)</label><input type="number" inputmode="numeric" class="input num" id="mTrAmt" /></div>
+          <div class="field"><label class="label">날짜</label><input type="date" class="input num" id="mTrDate" value="${getTodayStr()}" /></div>
+        </div>
+        <div class="field"><label class="label">메모</label><input class="input" id="mTrMemo" placeholder="예: 적금 넣기" /></div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 12px;">두 통장 잔액이 같이 바뀌고, 지출로는 세지 않아요.</p>
+        <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-transfer">이체 기록</button>
+      `);
+    }
+
     function openMonthBudgetModal() {
       openModal(`
         <div class="modal-head">
@@ -3107,6 +3189,31 @@
         closeModal(); render(); return;
       }
 
+      if (action === 'open-transfer') {
+        if (state.budget.accounts.length < 2) return showToast('통장이 2개 이상 있어야 해요');
+        return openTransferModal();
+      }
+      if (action === 'save-transfer') {
+        const from = document.getElementById('mTrFrom').value, to = document.getElementById('mTrTo').value;
+        const amount = Math.max(0, Math.round(Number(document.getElementById('mTrAmt').value) || 0));
+        if (from === to) return showToast('서로 다른 통장을 고르세요');
+        if (amount <= 0) return showToast('금액 입력');
+        const fa = state.budget.accounts.find(a => a.id === from), ta = state.budget.accounts.find(a => a.id === to);
+        if (!fa || !ta) return;
+        fa.balance = (Number(fa.balance) || 0) - amount;
+        ta.balance = (Number(ta.balance) || 0) + amount;
+        state.budget.transfers.push({ id: 'trf_' + Date.now(), date: document.getElementById('mTrDate').value || getTodayStr(), from, to, amount, memo: document.getElementById('mTrMemo').value.trim() });
+        saveState('이체 기록됨'); closeModal(); render(); return;
+      }
+      if (action === 'del-transfer') { // 지우면 두 통장 잔액을 되돌린다
+        const tr = state.budget.transfers.find(x => x.id === target.dataset.id);
+        if (!tr) return;
+        const fa = state.budget.accounts.find(a => a.id === tr.from), ta = state.budget.accounts.find(a => a.id === tr.to);
+        if (fa) fa.balance = (Number(fa.balance) || 0) + tr.amount;
+        if (ta) ta.balance = (Number(ta.balance) || 0) - tr.amount;
+        state.budget.transfers = state.budget.transfers.filter(x => x.id !== tr.id);
+        saveState('삭제됨'); render(); return;
+      }
       if (action === 'open-month-budget') return openMonthBudgetModal();
       if (action === 'save-month-budget') {
         state.budget.monthBudget = Math.max(0, Math.round(Number(document.getElementById('mMonthBudget').value) || 0));
@@ -3193,10 +3300,39 @@
         state.schedule.todos.push({ id: 'td_' + Date.now(), date: state.schedule.selectedDate, text, done: false });
         saveState(); render(); return;
       }
+      if (action === 'toggle-todo' && target.dataset.id.startsWith('rp:')) {
+        const [, rid, dStr] = target.dataset.id.split(':');
+        const rp = (state.schedule.repeats || []).find(x => x.id === rid);
+        if (rp) {
+          rp.doneDates = rp.doneDates || [];
+          rp.doneDates = rp.doneDates.includes(dStr) ? rp.doneDates.filter(x => x !== dStr) : rp.doneDates.concat(dStr).slice(-400);
+          saveState(); render();
+        }
+        return;
+      }
+      if (action === 'open-repeat-modal') { ui.repeatDays = []; return openRepeatModal(); }
+      if (action === 'repeat-day') {
+        const d = Number(target.dataset.day);
+        ui.repeatDays = ui.repeatDays.includes(d) ? ui.repeatDays.filter(x => x !== d) : ui.repeatDays.concat(d);
+        const keep = document.getElementById('mRepeatText').value;
+        openRepeatModal(); document.getElementById('mRepeatText').value = keep; return;
+      }
+      if (action === 'save-repeat') {
+        const text = document.getElementById('mRepeatText').value.trim();
+        if (!text) return showToast('할 일 입력');
+        state.schedule.repeats.push({ id: 'rp' + Date.now(), text, days: ui.repeatDays.length === 7 ? [] : ui.repeatDays.slice(), start: state.schedule.selectedDate || getTodayStr(), doneDates: [] });
+        saveState('반복 할 일 추가됨'); closeModal(); render(); return;
+      }
       if (action === 'toggle-todo') {
         const td = state.schedule.todos.find(x => x.id === target.dataset.id);
         if (td) { td.done = !td.done; saveState(); render(); }
         return;
+      }
+      if (action === 'del-todo' && target.dataset.id.startsWith('rp:')) { // 반복 할 일은 규칙째 지운다
+        e.stopPropagation();
+        const rid = target.dataset.id.split(':')[1];
+        state.schedule.repeats = state.schedule.repeats.filter(x => x.id !== rid);
+        saveState('삭제됨'); render(); return;
       }
       if (action === 'del-todo') { e.stopPropagation(); state.schedule.todos = state.schedule.todos.filter(x => x.id !== target.dataset.id); saveState('삭제됨'); render(); return; }
 
