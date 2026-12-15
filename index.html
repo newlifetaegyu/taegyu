@@ -666,13 +666,12 @@
     .dt-food-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dt-x { width: 44px; height: 36px; margin-right: -10px; display: grid; place-items: center; border: none; background: none; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
     .bg-cmp { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
-    .wp-row { display: grid; grid-template-columns: 34px 1fr 26px 34px; align-items: center; gap: 10px; padding: 6px 0; }
+    .wp-row { display: grid; grid-template-columns: 34px 1fr 26px; align-items: center; gap: 10px; padding: 6px 0; }
     .wp-name { font-size: 14px; font-weight: 700; }
     .wp-track { position: relative; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
     .wp-fill { height: 100%; border-radius: 99px; background: var(--primary); }
     .wp-mark { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--bg); }
     .wp-n { font-size: 14px; font-weight: 700; text-align: right; }
-    .wp-st { font-size: 12.5px; font-weight: 700; text-align: right; }
     .wo-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wo-ex-list { margin-top: 14px; border-top: 1px solid var(--border); }
     .wo-ex { padding: 13px 0; border-bottom: 1px solid var(--border); }
@@ -2158,14 +2157,11 @@
             </div>
             ${parts.map(p => {
               const n = cnt[p];
-              const st = n === 0 ? '안 함' : n < 10 ? '부족' : n <= 20 ? '적정' : '많음';
-              const col = n === 0 ? 'var(--text-muted)' : n < 10 ? 'var(--text-sub)' : n <= 20 ? 'var(--primary)' : 'var(--red)';
               return `
               <div class="wp-row">
                 <span class="wp-name">${p}</span>
-                <div class="wp-track"><div class="wp-fill" style="width:${Math.min(100, n / 20 * 100)}%;${n > 20 ? 'background:var(--red);' : ''}"></div><span class="wp-mark"></span></div>
+                <div class="wp-track"><div class="wp-fill" style="width:${Math.min(100, n / 20 * 100)}%;"></div><span class="wp-mark"></span></div>
                 <span class="wp-n num">${n}</span>
-                <span class="wp-st" style="color:${col};">${st}</span>
               </div>`;
             }).join('')}
             <div class="ov-hint" style="margin-top:8px;">근성장 기준 부위당 주 10~20세트 · 세로선이 10세트</div>
