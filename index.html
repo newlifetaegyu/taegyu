@@ -665,6 +665,14 @@
     .dt-food { display: flex; align-items: center; gap: 8px; padding: 10px 0 0; }
     .dt-food-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dt-x { width: 44px; height: 36px; margin-right: -10px; display: grid; place-items: center; border: none; background: none; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
+    .bg-head { display: flex; align-items: center; justify-content: space-between; }
+    .bg-head .ov-date { margin: 0; }
+    .bg-day { padding: 14px 0 4px; border-top: 1px solid var(--border); }
+    .bg-day-name { font-size: 13.5px; font-weight: 700; color: var(--text-sub); }
+    .bg-day-sum { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .bg-tx { display: flex; align-items: center; gap: 10px; padding: 10px 0; cursor: pointer; }
+    .bg-amt { font-size: 15px; font-weight: 700; flex-shrink: 0; }
+    .bg-amt.in { color: var(--primary); }
     .wo-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wo-ex-list { margin-top: 14px; border-top: 1px solid var(--border); }
     .wo-ex { padding: 13px 0; border-bottom: 1px solid var(--border); }
@@ -1312,22 +1320,28 @@
         return true;
       }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-      return filtered.length ? filtered.map(t => `
-        <div class="feed-row" data-action="open-tx-modal" data-id="${t.id}">
-          <div class="feed-left">
-            <span class="stat-icon" style="background:${t.type === 'income' ? 'var(--green-soft)' : 'var(--red-soft)'};color:${t.type === 'income' ? 'var(--green)' : 'var(--red)'};">
-              ${ic(t.type === 'income' ? 'plus' : 'wallet')}
-            </span>
-            <div style="min-width:0;">
-              <div class="feed-title">${esc(t.title)}</div>
-              <div class="feed-meta">${esc(t.date)} · ${esc(t.category)}</div>
+      if (!filtered.length) return `<p class="ov-empty" style="margin:4px 0;">내역이 없어요</p>`;
+      const days = [];
+      filtered.forEach(t => { const last = days[days.length - 1]; if (last && last.date === t.date) last.items.push(t); else days.push({ date: t.date, items: [t] }); });
+      return days.map((g, i) => {
+        const dayExp = g.items.filter(t => t.type !== 'income').reduce((x, t) => x + (Number(t.amount) || 0), 0);
+        return `
+          <div class="bg-day" ${i ? '' : 'style="border-top:none;padding-top:0;"'}>
+            <div class="ov-row">
+              <span class="bg-day-name">${/^\d{4}-\d{2}-\d{2}$/.test(g.date || '') ? dateLabelKo(g.date) : esc(g.date)}</span>
+              ${dayExp ? `<span class="bg-day-sum num">-${won(dayExp)}</span>` : ''}
             </div>
-          </div>
-          <div class="feed-right num" style="color:${t.type === 'income' ? 'var(--green)' : 'var(--red)'};">
-            ${t.type === 'income' ? '+' : '-'}${won(t.amount)}
-          </div>
-        </div>
-      `).join('') : `<p class="empty-msg">내역 없음</p>`;
+            ${g.items.map(t => `
+              <div class="bg-tx tap" data-action="open-tx-modal" data-id="${t.id}">
+                <div style="min-width:0;flex:1;">
+                  <div class="dt-food-name">${esc(t.title)}</div>
+                  <div class="ov-item-meta">${esc(t.category)}</div>
+                </div>
+                <div class="bg-amt num ${t.type === 'income' ? 'in' : ''}">${t.type === 'income' ? '+' : '-'}${won(t.amount)}</div>
+              </div>
+            `).join('')}
+          </div>`;
+      }).join('');
     }
 
     function renderFoodDbListHtml() {
@@ -1569,45 +1583,55 @@
         const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
         const cats = ['전체', '식비·카페', '고정비·구독', '상환', '교통·데이트', '운동·건강', '생활·기타', '급여·수입'];
 
+        const [ly, lm] = ym.split('-').map(Number);
         bodyHtml = `
-          <div class="mini-3" style="margin-top:0;margin-bottom:14px;">
-            <div class="card" style="margin-bottom:0;padding:14px 12px;"><div class="mini-lbl">총 수입</div><div class="mini-val num" style="color:var(--green);">+${won(incomeSum)}</div></div>
-            <div class="card" style="margin-bottom:0;padding:14px 12px;"><div class="mini-lbl">총 지출</div><div class="mini-val num" style="color:var(--red);">-${won(expSum)}</div></div>
-            <div class="card" style="margin-bottom:0;padding:14px 12px;"><div class="mini-lbl">월 순수지</div><div class="mini-val num" style="color:var(--primary);">${net >= 0 ? '+' : '-'}${won(Math.abs(net))}</div></div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
-            <button class="pill-btn primary" style="height:44px;" data-action="open-tx-modal">${ic('plus', 'ic-sm')} 내역 기록</button>
-            <button class="pill-btn soft" style="height:44px;" data-action="open-fixed-modal">${ic('repeat', 'ic-sm')} 고정지출 일괄등록</button>
-          </div>
+          <section class="card ov-hero rise" style="--d:0;cursor:default;">
+            <div class="ov-row">
+              <span class="ov-label">${lm}월 지출</span>
+              <button class="ov-more" data-action="open-fixed-modal">${ic('repeat', 'ic-sm')} 고정지출</button>
+            </div>
+            <div class="ov-big num"><span data-count="${Math.round(expSum)}">${Math.round(expSum).toLocaleString()}</span><small>원</small></div>
+            <div class="ov-sub">${expTxs.length ? `${expTxs.length}건 썼어요` : '아직 지출이 없어요'}</div>
+            <div class="ov-macros" style="grid-template-columns:1fr 1fr;">
+              <div>
+                <div class="ov-macro-name">수입</div>
+                <div class="ov-macro-val num" style="color:var(--primary);">+${won(incomeSum)}</div>
+              </div>
+              <div>
+                <div class="ov-macro-name">남은 돈</div>
+                <div class="ov-macro-val num" ${net < 0 ? 'style="color:var(--red);"' : ''}>${net >= 0 ? '' : '-'}${won(Math.abs(net))}</div>
+              </div>
+            </div>
+            <button class="pill-btn primary wo-big-btn tap" data-action="open-tx-modal">${ic('plus', 'ic-sm')} 내역 기록</button>
+          </section>
 
           ${sortedCats.length ? `
-            <section class="card">
-              <div class="sec-head"><h3 class="sec-title" style="font-size:16px;">카테고리별 지출</h3></div>
+            <section class="card rise" style="--d:1;">
+              <h3 class="ov-sec" style="margin-bottom:14px;">어디에 썼나요</h3>
               ${sortedCats.slice(0, 5).map(([cat, amt]) => {
                 const pct = expSum > 0 ? Math.round((amt / expSum) * 100) : 0;
                 return `
-                  <div style="margin-bottom:10px;">
-                    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+                  <div style="margin-bottom:14px;">
+                    <div class="ov-row" style="font-size:14px;font-weight:700;">
                       <span>${esc(cat)}</span>
                       <span class="num">${won(amt)} <span style="color:var(--text-muted);font-weight:600;">${pct}%</span></span>
                     </div>
-                    <div class="bar-track" style="height:6px;margin-top:5px;"><div class="bar-fill" style="width:${pct}%;background:var(--primary);"></div></div>
+                    <div class="ov-track thin"><div class="ov-fill" style="width:${pct}%;background:var(--primary);"></div></div>
                   </div>
                 `;
               }).join('')}
             </section>
           ` : ''}
 
-          <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-bottom:12px;">
-            <select class="select" style="padding:10px 9px;font-size:14px;" data-change="budget-cat">
-              ${cats.map(c => `<option value="${c}" ${state.budget.filterCategory === c ? 'selected' : ''}>${c === '전체' ? '전체 카테고리' : c}</option>`).join('')}
-            </select>
-            <input class="input" style="padding:10px 11px;" placeholder="검색" value="${esc(state.budget.searchQuery)}" data-input="budget-search" />
-          </div>
-
-          <section class="card" id="budgetTxList">
-            ${renderBudgetTxListHtml()}
+          <section class="card rise" style="--d:2;">
+            <h3 class="ov-sec" style="margin-bottom:12px;">내역</h3>
+            <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-bottom:14px;">
+              <select class="select" style="padding:10px 9px;font-size:14px;" data-change="budget-cat">
+                ${cats.map(c => `<option value="${c}" ${state.budget.filterCategory === c ? 'selected' : ''}>${c === '전체' ? '전체 카테고리' : c}</option>`).join('')}
+              </select>
+              <input class="input" style="padding:10px 11px;" placeholder="검색" value="${esc(state.budget.searchQuery)}" data-input="budget-search" />
+            </div>
+            <div id="budgetTxList">${renderBudgetTxListHtml()}</div>
           </section>
         `;
       } else if (sub === 'calendar') {
@@ -1711,11 +1735,12 @@
       }
 
       return `
-        <h1 class="page-title">가계부 · 자산</h1>
-        <div class="month-nav">
-          <button class="icon-btn" data-action="budget-month" data-delta="-1">${ic('chevLeft')}</button>
-          <span class="month-label num">${ym}</span>
-          <button class="icon-btn" data-action="budget-month" data-delta="1">${ic('chevRight')}</button>
+        <div class="ov-greet bg-head" style="padding-bottom:16px;">
+          <span class="ov-date num">${ym.split('-')[0]}년 ${Number(ym.split('-')[1])}월</span>
+          <div style="display:flex;gap:6px;">
+            <button class="icon-btn" data-action="budget-month" data-delta="-1" aria-label="이전 달">${ic('chevLeft')}</button>
+            <button class="icon-btn" data-action="budget-month" data-delta="1" aria-label="다음 달">${ic('chevRight')}</button>
+          </div>
         </div>
         <div>
           <div class="seg-tabs">
