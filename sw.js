@@ -1,6 +1,6 @@
 // 성장일지 서비스 워커: 앱 파일을 휴대폰에 저장해 두고, 인터넷이 없어도 열리게 한다.
 // 앱 파일을 바꾸면 아래 버전 숫자를 올린다.
-const CACHE = 'growth-journal-v24';
+const CACHE = 'growth-journal-v25';
 const CORE = ['./', './index.html', './manifest.json', './jua-fill.css', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const FONT_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

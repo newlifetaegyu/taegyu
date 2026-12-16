@@ -88,3 +88,8 @@ node tests/run.js
   - 홈 화면 앱: manifest, PNG 아이콘, 서비스 워커, 인터넷 없이 열기
 - 하나라도 실패하면 종료 코드 1로 끝난다. 기능을 바꾸면 테스트도 같이 고치거나 추가한다.
 - 스크린샷을 남기려면 `node tests/run.js --shots 폴더`로 실행한다.
+
+## 바디체크 (메뉴 전용 칸, id `body`)
+- 숫자 4자리 간단 잠금. 비밀번호는 소금+SHA-256 해시로 `heo_taegyu_body_pin_v1`에 둔다. 암호화는 아니다.
+- 사진·영상은 IndexedDB `heo_taegyu_body_v1`(store `media`), 날짜·메모는 `heo_taegyu_body_meta_v1`. JSON 백업(state)에는 안 들어간다.
+- 다른 칸으로 가거나 앱을 내리면(visibilitychange) 바로 다시 잠근다. "비밀번호를 잊었어요"는 바디체크 데이터를 모두 지우고 새로 정하게 한다.

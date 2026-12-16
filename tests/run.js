@@ -430,6 +430,69 @@ async function addExercise(p, name) {
     await done(p);
   }
 
+  console.log('\n[10] 바디체크 (비밀번호 · 사진/영상)');
+  {
+    const p = await openApp(browser, '2026-12-11T09:00:00');
+    const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+    const settle = async () => { for (let i = 0; i < 6; i++) { await p.clock.runFor(200); await p.waitForTimeout(60); } };
+    const pin = async digits => { for (const d of digits) await p.locator(`[data-action="body-key"][data-k="${d}"]`).dispatchEvent('click'); await settle(); };
+    const meta = () => p.evaluate(() => JSON.parse(localStorage.getItem('heo_taegyu_body_meta_v1') || '[]'));
+    check('메뉴에 바디체크 칸이 있음', (await p.locator('#drawerNav [data-tab="body"]').count()) === 1);
+    check('아래 탭에는 바디체크가 없음', (await p.locator('#tabbar [data-tab="body"]').count()) === 0);
+    await nav(p, 'body');
+    check('처음엔 비밀번호를 정하라고 함', (await mainText(p)).includes('비밀번호 4자리를 정해'));
+    await pin('1234');
+    check('한 번 더 누르라고 함', (await mainText(p)).includes('한 번 더'));
+    await pin('9999');
+    check('두 번이 다르면 다시 정하게 함', (await mainText(p)).includes('두 번 누른 숫자가 달라요'));
+    await pin('1234'); await pin('1234');
+    check('비밀번호를 정하면 바로 열림', (await mainText(p)).includes('기록 추가'));
+    const saved = await p.evaluate(() => localStorage.getItem('heo_taegyu_body_pin_v1'));
+    check('비밀번호 숫자를 그대로 저장하지 않음', !!saved && !saved.includes('1234'));
+
+    await p.locator('#bodyDate').fill('2026-12-01');
+    await p.locator('#bodyFileInput').setInputFiles([
+      { name: 'front.png', mimeType: 'image/png', buffer: PNG },
+      { name: 'pose.mp4', mimeType: 'video/mp4', buffer: Buffer.from('fake') }
+    ]);
+    await settle();
+    let m = await meta();
+    check('사진과 영상이 한 날짜로 저장됨', m.length === 1 && m[0].date === '2026-12-01' && m[0].items.map(x => x.type).join() === 'img,video', JSON.stringify(m));
+    await p.locator('#bodyDate').fill('2026-12-11');
+    await p.locator('#bodyFileInput').setInputFiles([{ name: 'b.png', mimeType: 'image/png', buffer: PNG }]);
+    await settle();
+    check('최근 날짜가 위에 오고 간격이 보임', (await mainText(p)).indexOf('2026.12.11') < (await mainText(p)).indexOf('2026.12.01') && (await mainText(p)).includes('10일 뒤'));
+    check('사진이 화면에 그려짐', (await p.locator('.bc-thumb img').count()) === 2);
+    check('영상 칸에 재생 표시', (await p.locator('.bc-thumb video').count()) === 1 && (await p.locator('.bc-badge').count()) === 1);
+    const st = await state(p);
+    check('백업(state)에는 바디체크가 들어가지 않음', !JSON.stringify(st).includes('bc') && !('body' in st));
+
+    await p.locator('[data-body-memo]').first().fill('아침 공복');
+    await p.locator('[data-body-memo]').first().dispatchEvent('change');
+    check('메모 저장', (await meta()).some(r => r.memo === '아침 공복'));
+
+    await p.locator('.bc-thumb').first().dispatchEvent('click'); await settle();
+    check('누르면 크게 보임', (await p.locator('#modalSheet .bc-view').count()) === 1);
+    await p.evaluate(() => { window.confirm = () => true; });
+    await p.locator('[data-action="body-del-item"]').dispatchEvent('click'); await settle();
+    check('사진 지우면 그 날짜 기록이 빠짐', (await meta()).length === 1);
+
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'body-list.png') });
+    await nav(p, 'overview'); await nav(p, 'body');
+    check('다른 칸에 갔다 오면 다시 잠김', (await mainText(p)).includes('비밀번호를 눌러'));
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'body-lock.png') });
+    await pin('0000');
+    check('틀리면 안 열림', (await mainText(p)).includes('비밀번호가 달라요'));
+    await pin('1234');
+    check('맞으면 열림', (await mainText(p)).includes('기록 추가'));
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); Object.defineProperty(document, 'hidden', { value: false, configurable: true }); });
+    await settle();
+    check('앱을 내리면 바로 잠김', (await mainText(p)).includes('비밀번호를 눌러'));
+    await p.locator('[data-action="body-forgot"]').dispatchEvent('click'); await settle();
+    check('비밀번호를 잊으면 전부 비우고 새로 정함', (await mainText(p)).includes('비밀번호 4자리를 정해') && (await meta()).length === 0);
+    await done(p);
+  }
+
   console.log('\n[9] 홈 화면 앱 (PWA)');
   {
     const ctx = await browser.newContext({ viewport: { width: 400, height: 860 } });

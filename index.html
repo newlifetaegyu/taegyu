@@ -278,6 +278,35 @@
     .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .sec-title { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
     .page-title { font-size: 24px; font-weight: 900; letter-spacing: -0.035em; margin: 0 0 12px; }
+    /* 바디체크 */
+    .bc-lock { text-align: center; padding: 26px 8px 10px; }
+    .bc-lock-ic { width: 54px; height: 54px; border-radius: 18px; background: var(--primary-soft); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; }
+    .bc-lock-ic svg { width: 26px; height: 26px; }
+    .bc-lock-title { font-size: 19px; font-weight: 800; margin: 14px 0 4px; }
+    .bc-lock-sub { font-size: 13px; color: var(--text-sub); min-height: 18px; margin: 0; }
+    .bc-lock-sub.err { color: var(--red); }
+    .bc-dots { display: flex; gap: 16px; justify-content: center; margin: 22px 0 26px; }
+    .bc-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text-muted); }
+    .bc-dot.on { background: var(--primary); border-color: var(--primary); }
+    .bc-pad { display: grid; grid-template-columns: repeat(3, 74px); gap: 14px 22px; justify-content: center; }
+    .bc-key { height: 74px; border-radius: 50%; background: var(--surface-2); border: none; font: inherit; font-size: 26px; font-weight: 800; color: var(--text); cursor: pointer; }
+    .bc-key:active { transform: scale(0.94); background: var(--primary-soft); }
+    .bc-key.ghost { background: transparent; font-size: 14px; color: var(--text-sub); }
+    .bc-forgot { margin-top: 22px; background: none; border: none; font: inherit; font-size: 12.5px; color: var(--text-muted); text-decoration: underline; cursor: pointer; }
+    .bc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .bc-head .page-title { margin: 0; }
+    .bc-add-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .bc-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .bc-day-date { font-size: 16px; font-weight: 800; }
+    .bc-day-gap { font-size: 12px; color: var(--text-sub); font-weight: 600; }
+    .bc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .bc-thumb { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--surface-2); border: none; padding: 0; cursor: pointer; }
+    .bc-thumb img, .bc-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .bc-badge { position: absolute; right: 6px; bottom: 6px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .bc-badge svg { width: 12px; height: 12px; }
+    .bc-memo { margin-top: 10px; }
+    .bc-view { width: 100%; max-height: 68vh; object-fit: contain; border-radius: 16px; background: #000; display: block; }
+    .bc-note { font-size: 12px; color: var(--text-muted); line-height: 1.55; margin: 8px 0 0; }
     .empty-msg { font-size: 13px; color: var(--text-muted); text-align: center; padding: 20px 8px; margin: 0; }
     .date-chip {
       padding: 7px 12px;
@@ -760,6 +789,7 @@
   <nav class="tabbar" id="tabbar" aria-label="주요 화면"></nav>
 
   <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" />
+  <input type="file" id="bodyFileInput" accept="image/*,video/*" multiple class="hidden" />
 
   <div class="modal-backdrop" id="modalBackdrop" data-action="close-modal-bg">
     <div class="modal-sheet" id="modalSheet"></div>
@@ -770,6 +800,8 @@
   <script>
     // 1. SVG ICONS
     const SVG_PATHS = {
+      lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
       menu: '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>',
       moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
       sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
@@ -1304,7 +1336,8 @@
       { id: 'schedule', label: '일정 · 할 일', icon: 'calendar' },
       { id: 'diet',     label: '식단 · 체중', icon: 'utensils' },
       { id: 'workout',  label: '운동 기록', icon: 'dumbbell' },
-      { id: 'review',   label: '월간 결산', icon: 'chart' }
+      { id: 'review',   label: '월간 결산', icon: 'chart' },
+      { id: 'body',     label: '바디체크', icon: 'lock' }
     ];
 
     function openDrawer() {
@@ -2519,6 +2552,208 @@
       `;
     }
 
+    // 12-1. 바디체크 (비밀번호 잠금 · 사진/영상)
+    // 사진·영상은 이 기기의 IndexedDB에만, 날짜·메모는 따로 된 localStorage 키에 둔다.
+    // JSON 백업(state)에는 들어가지 않는다. 간단 잠금이라 암호화는 하지 않는다.
+    const BODY_PIN_KEY = 'heo_taegyu_body_pin_v1';
+    const BODY_META_KEY = 'heo_taegyu_body_meta_v1';
+    const BODY_DB = 'heo_taegyu_body_v1';
+    const body = { unlocked: false, buf: '', stage: 'enter', first: '', msg: '', err: false, busy: false, urls: new Map() };
+
+    function bodyDb() {
+      return new Promise((res, rej) => {
+        const r = indexedDB.open(BODY_DB, 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('media');
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    }
+    async function bodyTx(mode, fn) {
+      const db = await bodyDb();
+      return new Promise((res, rej) => {
+        const tx = db.transaction('media', mode);
+        const out = fn(tx.objectStore('media'));
+        tx.oncomplete = () => { db.close(); res(out && 'result' in out ? out.result : undefined); };
+        tx.onerror = () => { db.close(); rej(tx.error); };
+      });
+    }
+    const bodyPut = (id, blob) => bodyTx('readwrite', st => st.put(blob, id));
+    const bodyGet = id => bodyTx('readonly', st => st.get(id));
+    const bodyDel = ids => bodyTx('readwrite', st => { ids.forEach(id => st.delete(id)); });
+
+    function bodyMeta() { try { return JSON.parse(localStorage.getItem(BODY_META_KEY)) || []; } catch (e) { return []; } }
+    function bodySaveMeta(list) { localStorage.setItem(BODY_META_KEY, JSON.stringify(list)); }
+    function bodyHasPin() { return !!localStorage.getItem(BODY_PIN_KEY); }
+    async function bodyHash(pin, salt) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    function bodyLock() {
+      body.unlocked = false; body.buf = ''; body.first = ''; body.msg = ''; body.err = false;
+      body.urls.forEach(u => URL.revokeObjectURL(u)); body.urls.clear();
+    }
+
+    function renderBody() {
+      if (!body.unlocked) {
+        const setting = !bodyHasPin();
+        if (setting && body.stage === 'enter') body.stage = 'set1';
+        const title = setting ? (body.stage === 'set2' ? '한 번 더 눌러 주세요' : '비밀번호 4자리를 정해 주세요') : '비밀번호를 눌러 주세요';
+        const keys = ['1','2','3','4','5','6','7','8','9','','0','del'];
+        return `
+          <section class="card bc-lock">
+            <div class="bc-lock-ic">${ic('lock')}</div>
+            <div class="bc-lock-title">${title}</div>
+            <p class="bc-lock-sub ${body.err ? 'err' : ''}">${esc(body.msg || (setting ? '바디체크에 들어갈 때마다 물어봐요' : ''))}</p>
+            <div class="bc-dots">${[0,1,2,3].map(i => `<span class="bc-dot ${i < body.buf.length ? 'on' : ''}"></span>`).join('')}</div>
+            <div class="bc-pad">${keys.map(k => k === '' ? '<span></span>'
+              : `<button class="bc-key ${k === 'del' ? 'ghost' : ''}" data-action="body-key" data-k="${k}">${k === 'del' ? '지우기' : k}</button>`).join('')}</div>
+            ${setting ? '' : '<button class="bc-forgot" data-action="body-forgot">비밀번호를 잊었어요</button>'}
+          </section>`;
+      }
+      const list = bodyMeta().slice().sort((a, b) => b.date.localeCompare(a.date));
+      const dayGap = (a, b) => Math.round((new Date(a) - new Date(b)) / 86400000);
+      return `
+        <div class="bc-head">
+          <h1 class="page-title">바디체크</h1>
+          <button class="pill-btn sm" data-action="body-lock">${ic('lock', 'ic-sm')} 잠그기</button>
+        </div>
+        <section class="card">
+          <h3 class="sec-title" style="font-size:17px;margin-bottom:12px;">기록 추가</h3>
+          <div class="bc-add-row">
+            <input class="input num" type="date" id="bodyDate" value="${getTodayStr()}" />
+            <button class="pill-btn primary" data-action="body-pick">${ic('camera', 'ic-sm')} 사진·영상</button>
+          </div>
+          <p class="bc-note">이 휴대폰에만 저장돼요. 백업 파일에는 들어가지 않아요.</p>
+        </section>
+        ${list.length ? list.map((r, i) => {
+          const prev = list[i + 1];
+          return `
+          <section class="card" data-body-rec="${r.id}">
+            <div class="bc-day-head">
+              <span class="bc-day-date num">${r.date.replace(/-/g, '.')}</span>
+              <span class="bc-day-gap num">${prev ? `지난 기록보다 ${dayGap(r.date, prev.date)}일 뒤` : '첫 기록'}</span>
+            </div>
+            <div class="bc-grid">${r.items.map(it => `
+              <button class="bc-thumb" data-action="body-view" data-rec="${r.id}" data-mid="${it.mid}">
+                <span class="bc-media" data-mid="${it.mid}" data-type="${it.type}"></span>
+                ${it.type === 'video' ? `<span class="bc-badge">${ic('play')}</span>` : ''}
+              </button>`).join('')}</div>
+            <input class="input bc-memo" data-body-memo="${r.id}" placeholder="메모 (예: 아침 공복, 펌핑 전)" value="${esc(r.memo || '')}" />
+          </section>`;
+        }).join('') : '<section class="card"><p class="empty-msg">아직 기록이 없어요. 첫 바디체크를 남겨 보세요.</p></section>'}
+      `;
+    }
+
+    async function bodyUrl(mid) {
+      if (body.urls.has(mid)) return body.urls.get(mid);
+      const blob = await bodyGet(mid);
+      if (!blob) return '';
+      const u = URL.createObjectURL(blob);
+      body.urls.set(mid, u);
+      return u;
+    }
+    async function bodyHydrate() {
+      for (const el of document.querySelectorAll('.bc-media[data-mid]')) {
+        try {
+          const u = await bodyUrl(el.dataset.mid);
+          if (!u || !el.isConnected) continue;
+          el.outerHTML = el.dataset.type === 'video'
+            ? `<video src="${u}#t=0.1" muted playsinline preload="metadata"></video>`
+            : `<img src="${u}" alt="" />`;
+        } catch (e) { /* 하나가 실패해도 나머지는 보여 준다 */ }
+      }
+    }
+
+    async function bodyKey(k) {
+      if (body.busy) return;
+      if (k === 'del') { body.buf = body.buf.slice(0, -1); render(); return; }
+      if (body.buf.length >= 4) return;
+      body.buf += k; body.err = false; body.msg = '';
+      render();
+      if (body.buf.length < 4) return;
+      body.busy = true;
+      const pin = body.buf;
+      await new Promise(r => setTimeout(r, 120));
+      try {
+        if (!bodyHasPin()) {
+          if (body.stage !== 'set2') { body.first = pin; body.stage = 'set2'; }
+          else if (pin !== body.first) { body.stage = 'set1'; body.first = ''; body.err = true; body.msg = '두 번 누른 숫자가 달라요. 다시 정해 주세요'; }
+          else {
+            const salt = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b => b.toString(16).padStart(2, '0')).join('');
+            localStorage.setItem(BODY_PIN_KEY, JSON.stringify({ salt, hash: await bodyHash(pin, salt) }));
+            body.stage = 'enter'; body.first = ''; body.unlocked = true;
+            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+          }
+        } else {
+          const saved = JSON.parse(localStorage.getItem(BODY_PIN_KEY));
+          if (await bodyHash(pin, saved.salt) === saved.hash) body.unlocked = true;
+          else { body.err = true; body.msg = '비밀번호가 달라요'; }
+        }
+      } finally {
+        body.buf = ''; body.busy = false;
+        render();
+      }
+    }
+
+    async function bodyAddFiles(files) {
+      const date = (document.getElementById('bodyDate') || {}).value || getTodayStr();
+      const list = bodyMeta();
+      let rec = list.find(r => r.date === date);
+      if (!rec) { rec = { id: 'b' + Date.now().toString(36), date, items: [], memo: '' }; list.push(rec); }
+      let n = 0;
+      for (const f of files) {
+        const type = f.type.startsWith('video') ? 'video' : f.type.startsWith('image') ? 'img' : '';
+        if (!type) continue;
+        const mid = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        try { await bodyPut(mid, f); rec.items.push({ mid, type }); n++; }
+        catch (e) { showToast('저장 공간이 부족해서 일부를 못 넣었어요'); break; }
+      }
+      if (!rec.items.length) { bodySaveMeta(list.filter(r => r !== rec)); render(); return; }
+      bodySaveMeta(list);
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      showToast(`${n}개 저장했어요`);
+      render();
+    }
+
+    async function bodyView(recId, mid) {
+      const rec = bodyMeta().find(r => r.id === recId);
+      const it = rec && rec.items.find(x => x.mid === mid);
+      if (!it) return;
+      const u = await bodyUrl(mid);
+      openModal(`
+        <div class="modal-head">
+          <h3 class="modal-title num">${rec.date.replace(/-/g, '.')}</h3>
+          <button class="pill-btn sm" data-action="close-modal">닫기</button>
+        </div>
+        ${it.type === 'video' ? `<video class="bc-view" src="${u}" controls playsinline autoplay muted></video>` : `<img class="bc-view" src="${u}" alt="" />`}
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button class="pill-btn sm danger" data-action="body-del-item" data-rec="${recId}" data-mid="${mid}">이 ${it.type === 'video' ? '영상' : '사진'} 지우기</button>
+        </div>`);
+    }
+
+    async function bodyDelItem(recId, mid) {
+      if (!confirm('지우면 되돌릴 수 없어요. 지울까요?')) return;
+      let list = bodyMeta();
+      const rec = list.find(r => r.id === recId);
+      if (!rec) return;
+      rec.items = rec.items.filter(x => x.mid !== mid);
+      if (!rec.items.length) list = list.filter(r => r !== rec);
+      bodySaveMeta(list);
+      await bodyDel([mid]).catch(() => {});
+      if (body.urls.has(mid)) { URL.revokeObjectURL(body.urls.get(mid)); body.urls.delete(mid); }
+      closeModal(); showToast('지웠어요'); render();
+    }
+
+    async function bodyForgot() {
+      if (!confirm('비밀번호를 다시 정하려면 바디체크 사진·영상과 메모를 모두 지워야 해요. 지울까요?')) return;
+      await new Promise(res => { const r = indexedDB.deleteDatabase(BODY_DB); r.onsuccess = r.onerror = r.onblocked = () => res(); });
+      localStorage.removeItem(BODY_META_KEY);
+      localStorage.removeItem(BODY_PIN_KEY);
+      bodyLock(); body.stage = 'set1';
+      showToast('바디체크를 비웠어요. 새 비밀번호를 정해 주세요');
+      render();
+    }
+
     // 13. MODALS
     function openModal(html) {
       document.getElementById('modalSheet').innerHTML = html;
@@ -3108,6 +3343,12 @@
     }
     setInterval(liveTick, 1000);
     document.addEventListener('visibilitychange', () => { if (document.hidden) liveSave(); else liveTick(); });
+    // 앱을 내리면 바디체크는 바로 다시 잠근다
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden || !body.unlocked) return;
+      bodyLock(); closeModal();
+      if (state.activeTab === 'body') render();
+    });
     window.addEventListener('pagehide', liveSave);
 
     setInterval(() => checkDateRollover(true), 30000);
@@ -3142,6 +3383,13 @@
       if (action === 'close-modal-bg') { if (e.target.id === 'modalBackdrop') closeModal(); return; }
 
       if (action === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); return; }
+      if (action === 'nav-tab' && state.activeTab === 'body' && target.dataset.tab !== 'body') bodyLock();
+      if (action === 'body-key') { bodyKey(target.dataset.k); return; }
+      if (action === 'body-lock') { bodyLock(); render(); return; }
+      if (action === 'body-forgot') { bodyForgot(); return; }
+      if (action === 'body-pick') { document.getElementById('bodyFileInput').click(); return; }
+      if (action === 'body-view') { bodyView(target.dataset.rec, target.dataset.mid); return; }
+      if (action === 'body-del-item') { bodyDelItem(target.dataset.rec, target.dataset.mid); return; }
       if (action === 'nav-tab') { state.activeTab = target.dataset.tab; closeDrawer(); saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       if (action === 'sub-tab') { state.subTabs[target.dataset.main] = target.dataset.sub; saveState(); render(); return; }
       if (action === 'flow-tab') { ui.flowTab = target.dataset.mode; render(); return; }
@@ -3922,6 +4170,18 @@
       }
     });
 
+    document.getElementById('bodyFileInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (files.length && body.unlocked) bodyAddFiles(files);
+    });
+    document.addEventListener('change', (e) => {
+      const id = e.target.dataset && e.target.dataset.bodyMemo;
+      if (!id) return;
+      const list = bodyMeta(); const rec = list.find(r => r.id === id);
+      if (rec) { rec.memo = e.target.value.trim(); bodySaveMeta(list); showToast('메모 저장'); }
+    });
+
     document.getElementById('jsonImportInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -3949,8 +4209,9 @@
       renderNavigation();
       const main = document.getElementById('appMain');
       const tab = state.activeTab || 'overview';
-      const pages = { overview: renderOverview, budget: renderBudget, schedule: renderSchedule, diet: renderDiet, workout: renderWorkout, review: renderReview };
+      const pages = { overview: renderOverview, budget: renderBudget, schedule: renderSchedule, diet: renderDiet, workout: renderWorkout, review: renderReview, body: renderBody };
       main.innerHTML = backupBannerHtml() + (pages[tab] || renderOverview)();
+      if (tab === 'body' && body.unlocked) bodyHydrate();
       const entering = tab !== lastRenderedTab;
       lastRenderedTab = tab;
       main.classList.remove('enter');
