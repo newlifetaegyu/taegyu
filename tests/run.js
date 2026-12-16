@@ -473,8 +473,9 @@ async function addExercise(p, name) {
 
     await p.locator('.bc-thumb').first().dispatchEvent('click'); await settle();
     check('누르면 크게 보임', (await p.locator('#modalSheet .bc-view').count()) === 1);
-    await p.evaluate(() => { window.confirm = () => true; });
     await p.locator('[data-action="body-del-item"]').dispatchEvent('click'); await settle();
+    check('지우기 전에 앱 안의 확인 창이 뜸', (await p.locator('#modalSheet [data-action="dialog-ok"]').count()) === 1);
+    await p.locator('[data-action="dialog-ok"]').dispatchEvent('click'); await settle();
     check('사진 지우면 그 날짜 기록이 빠짐', (await meta()).length === 1);
 
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'body-list.png') });
@@ -489,7 +490,34 @@ async function addExercise(p, name) {
     await settle();
     check('앱을 내리면 바로 잠김', (await mainText(p)).includes('비밀번호를 눌러'));
     await p.locator('[data-action="body-forgot"]').dispatchEvent('click'); await settle();
+    await p.locator('[data-action="dialog-ok"]').dispatchEvent('click'); await settle();
     check('비밀번호를 잊으면 전부 비우고 새로 정함', (await mainText(p)).includes('비밀번호 6자리를 정해') && (await meta()).length === 0);
+    await done(p);
+  }
+
+  console.log('\n[11] 백업 불러오기 검사');
+  {
+    const p = await openApp(browser, '2026-12-11T09:00:00');
+    const before = JSON.stringify(await state(p));
+    const toastAfter = async (name, text) => {
+      await p.locator('#jsonImportInput').setInputFiles({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
+      for (let i = 0; i < 5; i++) { await p.clock.runFor(100); await p.waitForTimeout(50); }
+      return p.evaluate(() => document.getElementById('toast').textContent);
+    };
+    check('깨진 JSON은 거절', (await toastAfter('a.json', '{oops')).includes('형식이 올바르지 않아요'));
+    check('성장일지가 아닌 파일은 거절', (await toastAfter('b.json', '{"hello":1}')).includes('백업 파일이 아니에요'));
+    check('거절해도 기존 기록은 그대로', JSON.stringify(await state(p)) === before);
+    await toastAfter('c.json', '{"diet":{"logs":{}},"__proto__":{"evil":1}}');
+    check('위험한 이름표는 걸러짐', await p.evaluate(() => ({}).evil === undefined));
+    await done(p);
+  }
+
+  console.log('\n[12] 앱 안의 입력 창');
+  {
+    const p = await openApp(browser, '2026-12-11T09:00:00');
+    const st = await state(p);
+    check('휴대폰 기본 입력 창(prompt)을 쓰지 않음', !(await p.content()).includes("prompt('"));
+    check('휴대폰 기본 확인 창(confirm)을 쓰지 않음', !(await p.content()).includes("confirm('"));
     await done(p);
   }
 

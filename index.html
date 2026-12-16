@@ -165,6 +165,10 @@
     .pill-btn.primary { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
     .pill-btn.soft { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
     .pill-btn.danger { background: var(--red-soft); border-color: transparent; color: var(--red); }
+    .pill-btn.danger-solid { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+    .dialog-desc { font-size: 14.5px; color: var(--text-sub); line-height: 1.55; margin: 0 0 18px; }
+    .dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dialog-actions .pill-btn { height: 46px; }
     .pill-btn.sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 10px; }
 
     /* Drawer */
@@ -764,7 +768,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <button class="icon-btn" data-action="open-drawer" aria-label="메뉴" id="menuIconSlot"></button>
+        <button class="icon-btn" data-action="open-drawer" aria-label="메뉴" aria-expanded="false" aria-controls="drawer" id="menuIconSlot"></button>
         <span class="topbar-title" id="topbarTitle">대시보드</span>
       </div>
       <div class="topbar-right">
@@ -776,7 +780,7 @@
   </header>
 
   <div class="drawer-backdrop" id="drawerBackdrop" data-action="close-drawer"></div>
-  <aside class="drawer" id="drawer">
+  <aside class="drawer" id="drawer" aria-label="전체 메뉴">
     <div class="drawer-brand">
       <div class="drawer-eyebrow"><span class="hero-badge-dot"></span> GROWTH JOURNAL</div>
       <h2 class="drawer-title">허태규 성장일지</h2>
@@ -791,11 +795,11 @@
   <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" />
   <input type="file" id="bodyFileInput" accept="image/*,video/*" multiple class="hidden" />
 
-  <div class="modal-backdrop" id="modalBackdrop" data-action="close-modal-bg">
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" data-action="close-modal-bg">
     <div class="modal-sheet" id="modalSheet"></div>
   </div>
 
-  <div class="toast" id="toast">저장됨</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">저장됨</div>
 
   <script>
     // 1. SVG ICONS
@@ -870,7 +874,7 @@
         },
         setItem(k, v) {
           mem[k] = String(v);
-          try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+          try { window.localStorage.setItem(k, String(v)); return true; } catch (e) { return false; }
         }
       };
     })();
@@ -1004,9 +1008,24 @@
       customExTarget: 'live' // 'live' | 'routine'
     };
 
-    function mergeState(parsed) {
+    // 이상한 백업 파일이 앱 내부를 망가뜨리지 못하게 위험한 이름표를 걸러 낸다
+    const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+    function isPlainObject(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+    function stripUnsafeKeys(val) {
+      if (Array.isArray(val)) return val.map(stripUnsafeKeys);
+      if (!isPlainObject(val)) return val;
+      const out = {};
+      Object.keys(val).forEach(k => { if (!UNSAFE_KEYS.has(k)) out[k] = stripUnsafeKeys(val[k]); });
+      return out;
+    }
+    function isValidBackupPayload(val) {
+      return isPlainObject(val) && ['budget', 'schedule', 'diet', 'workout', 'review'].some(k => isPlainObject(val[k]));
+    }
+
+    function mergeState(rawParsed) {
       const base = getDefaultState();
-      if (!parsed || typeof parsed !== 'object') return base;
+      if (!isPlainObject(rawParsed)) return base;
+      const parsed = stripUnsafeKeys(rawParsed);
       const s = { ...base, ...parsed };
       s.subTabs = { ...base.subTabs, ...(parsed.subTabs || {}) };
       s.meta = { ...base.meta, ...(parsed.meta || {}) };
@@ -1102,8 +1121,14 @@
       if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#101012' : '#F2F4F6');
     }
 
+    let _quotaWarned = false;
     function saveState(msg = '') {
-      safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const ok = safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (ok === false && !_quotaWarned) {
+        _quotaWarned = true;
+        showToast('저장 공간이 부족해요. JSON으로 백업해 주세요');
+        return;
+      }
       if (msg && undoSnap.pending) { undoSnap.ready = undoSnap.pending; showToast(msg, true); }
       else if (msg) showToast(msg);
     }
@@ -2584,9 +2609,60 @@
     function bodyMeta() { try { return JSON.parse(localStorage.getItem(BODY_META_KEY)) || []; } catch (e) { return []; } }
     function bodySaveMeta(list) { localStorage.setItem(BODY_META_KEY, JSON.stringify(list)); }
     function bodyHasPin() { return !!localStorage.getItem(BODY_PIN_KEY); }
+    // HTTPS 외 환경(file://, http://)에서도 같은 SHA-256 해시를 내기 위한 순수 JS 폴백
+    function sha256Fallback(str) {
+      const bytes = new TextEncoder().encode(str);
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const bitLen = bytes.length * 8;
+      const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+      const buf = new Uint8Array(padLen);
+      buf.set(bytes);
+      buf[bytes.length] = 0x80;
+      const view = new DataView(buf.buffer);
+      view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+      view.setUint32(padLen - 4, bitLen >>> 0, false);
+      const w = new Uint32Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+      for (let i = 0; i < padLen; i += 64) {
+        for (let t = 0; t < 16; t++) w[t] = view.getUint32(i + t * 4, false);
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+          const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+          w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      return H.map(x => x.toString(16).padStart(8, '0')).join('');
+    }
     async function bodyHash(pin, salt) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      const msg = salt + ':' + pin;
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return sha256Fallback(msg);
     }
     function bodyLock() {
       body.unlocked = false; body.buf = ''; body.first = ''; body.msg = ''; body.err = false;
@@ -2732,7 +2808,7 @@
     }
 
     async function bodyDelItem(recId, mid) {
-      if (!confirm('지우면 되돌릴 수 없어요. 지울까요?')) return;
+      if (!(await uiConfirm('기록 삭제', '지우면 되돌릴 수 없어요. 지울까요?', '지우기'))) return;
       let list = bodyMeta();
       const rec = list.find(r => r.id === recId);
       if (!rec) return;
@@ -2745,7 +2821,7 @@
     }
 
     async function bodyForgot() {
-      if (!confirm('비밀번호를 다시 정하려면 바디체크 사진·영상과 메모를 모두 지워야 해요. 지울까요?')) return;
+      if (!(await uiConfirm('비밀번호 재설정', '비밀번호를 다시 정하려면 바디체크 사진·영상과 메모를 모두 지워야 해요. 지울까요?', '모두 지우기'))) return;
       await new Promise(res => { const r = indexedDB.deleteDatabase(BODY_DB); r.onsuccess = r.onerror = r.onblocked = () => res(); });
       localStorage.removeItem(BODY_META_KEY);
       localStorage.removeItem(BODY_PIN_KEY);
@@ -2755,13 +2831,62 @@
     }
 
     // 13. MODALS
+    let _dialogResolve = null;
+    function _settleDialog(val) {
+      if (_dialogResolve) { const fn = _dialogResolve; _dialogResolve = null; fn(val); }
+    }
     function openModal(html) {
-      document.getElementById('modalSheet').innerHTML = html;
+      _settleDialog(null);
+      const sheet = document.getElementById('modalSheet');
+      sheet.innerHTML = html;
+      sheet.scrollTop = 0;
       document.getElementById('modalBackdrop').classList.add('open');
     }
     function closeModal() {
       document.getElementById('modalBackdrop').classList.remove('open');
+      _settleDialog(null);
     }
+    // 휴대폰 기본 확인/입력 창 대신 앱 디자인에 맞춘 창
+    function uiConfirm(title, desc, okLabel = '확인', danger = true) {
+      return new Promise(resolve => {
+        openModal(`
+          <div class="modal-head">
+            <h3 class="modal-title">${esc(title)}</h3>
+            <button class="pill-btn sm" data-action="close-modal">닫기</button>
+          </div>
+          <p class="dialog-desc">${esc(desc)}</p>
+          <div class="dialog-actions">
+            <button class="pill-btn" data-action="dialog-cancel">취소</button>
+            <button class="pill-btn ${danger ? 'danger-solid' : 'primary'}" data-action="dialog-ok">${esc(okLabel)}</button>
+          </div>`);
+        _dialogResolve = v => resolve(v === true);
+      });
+    }
+    function uiPrompt(title, defaultVal = '', placeholder = '', okLabel = '저장') {
+      return new Promise(resolve => {
+        openModal(`
+          <div class="modal-head">
+            <h3 class="modal-title">${esc(title)}</h3>
+            <button class="pill-btn sm" data-action="close-modal">닫기</button>
+          </div>
+          <input class="input" id="uiPromptInput" value="${esc(defaultVal)}" placeholder="${esc(placeholder)}" style="margin-bottom:14px;" />
+          <div class="dialog-actions">
+            <button class="pill-btn" data-action="dialog-cancel">취소</button>
+            <button class="pill-btn primary" data-action="dialog-prompt-ok">${esc(okLabel)}</button>
+          </div>`);
+        _dialogResolve = v => resolve(v === null ? null : String(v));
+        setTimeout(() => { const inp = document.getElementById('uiPromptInput'); if (inp) { inp.focus(); inp.select(); } }, 60);
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('modalBackdrop').classList.contains('open')) { closeModal(); return; }
+      if (e.key === 'Enter' && !e.isComposing && e.target && e.target.id === 'uiPromptInput') {
+        e.preventDefault();
+        const val = e.target.value;
+        document.getElementById('modalBackdrop').classList.remove('open');
+        _settleDialog(val);
+      }
+    });
 
     function updateFoodPickPreview() {
       const m = calcPickMacros();
@@ -3379,7 +3504,14 @@
 
       if (action === 'open-drawer') return openDrawer();
       if (action === 'close-drawer') return closeDrawer();
-      if (action === 'close-modal') return closeModal();
+      if (action === 'close-modal' || action === 'dialog-cancel') return closeModal();
+      if (action === 'dialog-ok') { document.getElementById('modalBackdrop').classList.remove('open'); _settleDialog(true); return; }
+      if (action === 'dialog-prompt-ok') {
+        const val = (document.getElementById('uiPromptInput') || {}).value ?? '';
+        document.getElementById('modalBackdrop').classList.remove('open');
+        _settleDialog(val);
+        return;
+      }
       if (action === 'close-modal-bg') { if (e.target.id === 'modalBackdrop') closeModal(); return; }
 
       if (action === 'toggle-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); return; }
@@ -3941,7 +4073,7 @@
       }
       if (action === 'save-live-as-routine' && ui.liveSession) {
         if (!ui.liveSession.exercises.length) return showToast('종목 없음');
-        const name = prompt('루틴 이름:');
+        uiPrompt('루틴 이름', '', '예: 등·이두 루틴').then(name => {
         if (name && name.trim()) {
           state.workout.routines.push({
             id: 'rt_' + Date.now(), name: name.trim(),
@@ -3953,6 +4085,7 @@
           });
           saveState('루틴 저장됨');
         }
+        });
         return;
       }
 
@@ -4012,8 +4145,7 @@
       }
       if (action === 'edit-ex-note' && ui.liveSession) {
         const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
-        const val = prompt('메모:', ex.note || '');
-        if (val !== null) { ex.note = val.trim(); render(); }
+        uiPrompt('메모', ex.note || '').then(val => { if (val !== null) { ex.note = val.trim(); liveSave(); render(); } });
         return;
       }
       if (action === 'add-live-set' && ui.liveSession) {
@@ -4185,10 +4317,16 @@
     document.getElementById('jsonImportInput').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      if (file.size > 20 * 1024 * 1024) { e.target.value = ''; showToast('파일 크기가 너무 커요 (최대 20MB)'); return; }
       const reader = new FileReader();
+      reader.onerror = () => showToast('파일을 읽지 못했어요');
       reader.onload = ev => {
+        let parsed;
+        try { parsed = JSON.parse(ev.target.result); }
+        catch (err) { showToast('JSON 파일 형식이 올바르지 않아요'); return; }
+        if (!isValidBackupPayload(parsed)) { showToast('올바른 성장일지 백업 파일이 아니에요'); return; }
         try {
-          state = mergeState(JSON.parse(ev.target.result));
+          state = mergeState(parsed);
           checkDateRollover(false);
           applyTheme();
           saveState('불러오기 완료');

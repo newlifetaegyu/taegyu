@@ -93,3 +93,9 @@ node tests/run.js
 - 숫자 6자리 간단 잠금. 비밀번호는 소금+SHA-256 해시로 `heo_taegyu_body_pin_v1`에 둔다. 암호화는 아니다.
 - 사진·영상은 IndexedDB `heo_taegyu_body_v1`(store `media`), 날짜·메모는 `heo_taegyu_body_meta_v1`. JSON 백업(state)에는 안 들어간다.
 - 다른 칸으로 가거나 앱을 내리면(visibilitychange) 바로 다시 잠근다. "비밀번호를 잊었어요"는 바디체크 데이터를 모두 지우고 새로 정하게 한다.
+
+## 확인·입력 창과 백업 검사 (제미나이 손질 중 안쪽만 반영)
+- 휴대폰 기본 `confirm()`/`prompt()`는 쓰지 않는다. `uiConfirm(제목, 설명, 버튼)`과 `uiPrompt(제목, 기본값)`을 쓴다. 둘 다 Promise를 돌려준다.
+- JSON 불러오기는 20MB 제한, 형식 검사(`isValidBackupPayload`), 위험한 이름표 제거(`stripUnsafeKeys`)를 거친다.
+- 저장이 실패하면(공간 부족) 한 번 "JSON으로 백업해 주세요"를 띄운다.
+- 제미나이 버전의 겉모습 변경(프리텐다드 본문 글꼴, 회색 시계, 탭 배경, 체중 그래프, 운동 화면 변경)은 넣지 않았다.
