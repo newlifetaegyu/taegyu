@@ -440,15 +440,15 @@ async function addExercise(p, name) {
     check('메뉴에 바디체크 칸이 있음', (await p.locator('#drawerNav [data-tab="body"]').count()) === 1);
     check('아래 탭에는 바디체크가 없음', (await p.locator('#tabbar [data-tab="body"]').count()) === 0);
     await nav(p, 'body');
-    check('처음엔 비밀번호를 정하라고 함', (await mainText(p)).includes('비밀번호 4자리를 정해'));
-    await pin('1234');
+    check('처음엔 비밀번호를 정하라고 함', (await mainText(p)).includes('비밀번호 6자리를 정해'));
+    await pin('123456');
     check('한 번 더 누르라고 함', (await mainText(p)).includes('한 번 더'));
-    await pin('9999');
+    await pin('999999');
     check('두 번이 다르면 다시 정하게 함', (await mainText(p)).includes('두 번 누른 숫자가 달라요'));
-    await pin('1234'); await pin('1234');
+    await pin('123456'); await pin('123456');
     check('비밀번호를 정하면 바로 열림', (await mainText(p)).includes('기록 추가'));
     const saved = await p.evaluate(() => localStorage.getItem('heo_taegyu_body_pin_v1'));
-    check('비밀번호 숫자를 그대로 저장하지 않음', !!saved && !saved.includes('1234'));
+    check('비밀번호 숫자를 그대로 저장하지 않음', !!saved && !saved.includes('123456'));
 
     await p.locator('#bodyDate').fill('2026-12-01');
     await p.locator('#bodyFileInput').setInputFiles([
@@ -481,15 +481,15 @@ async function addExercise(p, name) {
     await nav(p, 'overview'); await nav(p, 'body');
     check('다른 칸에 갔다 오면 다시 잠김', (await mainText(p)).includes('비밀번호를 눌러'));
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'body-lock.png') });
-    await pin('0000');
+    await pin('000000');
     check('틀리면 안 열림', (await mainText(p)).includes('비밀번호가 달라요'));
-    await pin('1234');
+    await pin('123456');
     check('맞으면 열림', (await mainText(p)).includes('기록 추가'));
     await p.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); Object.defineProperty(document, 'hidden', { value: false, configurable: true }); });
     await settle();
     check('앱을 내리면 바로 잠김', (await mainText(p)).includes('비밀번호를 눌러'));
     await p.locator('[data-action="body-forgot"]').dispatchEvent('click'); await settle();
-    check('비밀번호를 잊으면 전부 비우고 새로 정함', (await mainText(p)).includes('비밀번호 4자리를 정해') && (await meta()).length === 0);
+    check('비밀번호를 잊으면 전부 비우고 새로 정함', (await mainText(p)).includes('비밀번호 6자리를 정해') && (await meta()).length === 0);
     await done(p);
   }
 

@@ -2597,14 +2597,14 @@
       if (!body.unlocked) {
         const setting = !bodyHasPin();
         if (setting && body.stage === 'enter') body.stage = 'set1';
-        const title = setting ? (body.stage === 'set2' ? '한 번 더 눌러 주세요' : '비밀번호 4자리를 정해 주세요') : '비밀번호를 눌러 주세요';
+        const title = setting ? (body.stage === 'set2' ? '한 번 더 눌러 주세요' : '비밀번호 6자리를 정해 주세요') : '비밀번호를 눌러 주세요';
         const keys = ['1','2','3','4','5','6','7','8','9','','0','del'];
         return `
           <section class="card bc-lock">
             <div class="bc-lock-ic">${ic('lock')}</div>
             <div class="bc-lock-title">${title}</div>
             <p class="bc-lock-sub ${body.err ? 'err' : ''}">${esc(body.msg || (setting ? '바디체크에 들어갈 때마다 물어봐요' : ''))}</p>
-            <div class="bc-dots">${[0,1,2,3].map(i => `<span class="bc-dot ${i < body.buf.length ? 'on' : ''}"></span>`).join('')}</div>
+            <div class="bc-dots">${[0,1,2,3,4,5].map(i => `<span class="bc-dot ${i < body.buf.length ? 'on' : ''}"></span>`).join('')}</div>
             <div class="bc-pad">${keys.map(k => k === '' ? '<span></span>'
               : `<button class="bc-key ${k === 'del' ? 'ghost' : ''}" data-action="body-key" data-k="${k}">${k === 'del' ? '지우기' : k}</button>`).join('')}</div>
             ${setting ? '' : '<button class="bc-forgot" data-action="body-forgot">비밀번호를 잊었어요</button>'}
@@ -2667,10 +2667,10 @@
     async function bodyKey(k) {
       if (body.busy) return;
       if (k === 'del') { body.buf = body.buf.slice(0, -1); render(); return; }
-      if (body.buf.length >= 4) return;
+      if (body.buf.length >= 6) return;
       body.buf += k; body.err = false; body.msg = '';
       render();
-      if (body.buf.length < 4) return;
+      if (body.buf.length < 6) return;
       body.busy = true;
       const pin = body.buf;
       await new Promise(r => setTimeout(r, 120));
