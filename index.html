@@ -1123,6 +1123,7 @@
 
     let _quotaWarned = false;
     function saveState(msg = '') {
+      if (window.__resetting) return;
       const ok = safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       if (ok === false && !_quotaWarned) {
         _quotaWarned = true;
@@ -3184,7 +3185,24 @@
           <button class="pill-btn primary" style="height:46px;" data-action="export-json">${ic('download', 'ic-sm')} JSON 백업 저장</button>
           <button class="pill-btn" style="height:46px;" data-action="trigger-json-import">${ic('upload', 'ic-sm')} JSON 불러오기</button>
         </div>
+        <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
+          <button class="pill-btn danger" style="height:46px;width:100%;" data-action="reset-all">전체 초기화</button>
+          <p class="bc-note">이 휴대폰의 모든 기록(바디체크 포함)을 지우고 처음 상태로 돌아가요. 먼저 JSON 백업을 저장해 두세요.</p>
+        </div>
       `);
+    }
+
+    // 전체 초기화: 두 번 확인한 뒤 이 휴대폰의 기록을 모두 지우고 새로 연다
+    async function resetAll() {
+      if (!(await uiConfirm('전체 초기화', '운동·식단·가계부·일정·결산과 바디체크 사진·영상까지 이 휴대폰의 기록이 모두 지워져요. 되돌릴 수 없어요.', '계속'))) return;
+      const typed = await uiPrompt('확인을 위해 "초기화"라고 입력해 주세요', '', '초기화', '모두 지우기');
+      if (typed === null) return;
+      if (typed.trim() !== '초기화') { showToast('입력이 달라서 지우지 않았어요'); return; }
+      [STORAGE_KEY, ...LEGACY_KEYS, LIVE_KEY, BODY_PIN_KEY, BODY_META_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      await new Promise(res => { try { const r = indexedDB.deleteDatabase(BODY_DB); r.onsuccess = r.onerror = r.onblocked = () => res(); } catch (e) { res(); } });
+      window.__resetting = true;
+      ui.liveSession = null;
+      location.reload();
     }
 
     function openTxModal(id, presetDate = '') {
@@ -3527,6 +3545,7 @@
       if (action === 'flow-tab') { ui.flowTab = target.dataset.mode; render(); return; }
       if (action === 'open-quick-add') return openQuickAddModal();
       if (action === 'open-backup-modal') return openBackupModal();
+      if (action === 'reset-all') { resetAll(); return; }
 
       // Budget
       if (action === 'budget-month') { state.budget.currentMonth = shiftMonth(state.budget.currentMonth, Number(target.dataset.delta)); saveState(); render(); return; }

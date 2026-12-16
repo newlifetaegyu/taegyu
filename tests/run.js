@@ -521,6 +521,31 @@ async function addExercise(p, name) {
     await done(p);
   }
 
+  console.log('\n[13] 전체 초기화');
+  {
+    const p = await openApp(browser, '2026-12-11T09:00:00');
+    const settle = async () => { for (let i = 0; i < 5; i++) { await p.clock.runFor(150); await p.waitForTimeout(60); } };
+    const openReset = async () => { await click(p, '[data-action="open-backup-modal"]'); await p.locator('[data-action="reset-all"]').dispatchEvent('click'); await settle(); };
+    await openReset();
+    check('초기화 전에 확인 창이 뜸', (await p.locator('#modalSheet [data-action="dialog-ok"]').count()) === 1);
+    await p.locator('[data-action="dialog-cancel"]').dispatchEvent('click'); await settle();
+    check('취소하면 기록이 그대로', ((await state(p)).diet.logs['2026-12-11'] || []).length > 0);
+    await openReset();
+    await p.locator('[data-action="dialog-ok"]').dispatchEvent('click'); await settle();
+    await p.locator('#uiPromptInput').fill('아무거나');
+    await p.locator('[data-action="dialog-prompt-ok"]').dispatchEvent('click'); await settle();
+    check('"초기화"를 잘못 쓰면 지우지 않음', ((await state(p)).diet.logs['2026-12-11'] || []).length > 0);
+    await openReset();
+    await p.locator('[data-action="dialog-ok"]').dispatchEvent('click'); await settle();
+    await p.locator('#uiPromptInput').fill('초기화');
+    await Promise.all([p.waitForEvent('load'), p.locator('[data-action="dialog-prompt-ok"]').dispatchEvent('click')]);
+    await p.clock.runFor(800);
+    const st = await state(p);
+    check('초기화하면 모든 기록이 비어 있음', !st || (Object.keys(st.diet.logs || {}).every(k => !(st.diet.logs[k] || []).length) && !(st.budget.transactions || []).length && !(st.schedule.todos || []).length), JSON.stringify(st && st.budget.transactions));
+    check('초기화 뒤 대시보드로 열림', (await mainText(p)).length > 0);
+    await done(p);
+  }
+
   console.log('\n[9] 홈 화면 앱 (PWA)');
   {
     const ctx = await browser.newContext({ viewport: { width: 400, height: 860 } });
