@@ -935,6 +935,77 @@
       .agenda-add .pill-btn { padding-inline: 9px; }
       .agenda-add .pill-btn svg { display: none; }
     }
+    /* 책별 단어사전과 이 기기의 단어장 */
+    .lex-shelf { display:flex; align-items:center; margin:0 0 15px; border-radius:16px; border:1px solid var(--border); background:var(--surface); }
+    .lex-shelf button, .lex-meta button, .lex-tabs button, .lex-row { cursor:pointer; background:none; border:0; color:inherit; font:inherit; letter-spacing:-.025em; }
+    .lex-shelf button, .lex-meta button { display:flex; gap:7px; align-items:center; justify-content:center; min-height:44px; }
+    .lex-shelf button { flex:1; font-weight:600; min-height:50px; border-radius:15px; }
+    .lex-shelf button:active, .lex-row:active { background:var(--surface-2); }
+    .lex-shelf::before { content:""; width:1px; height:18px; order:1; background:var(--border-strong); }
+    .lex-shelf button:last-child { order:2; }
+    .lex-shelf .ic { color:var(--primary); }
+    .lex-shelf button:last-child .ic, .lex-row-top>.ic, .lex-save[aria-pressed=true] .ic { color:var(--amber); }
+    #lexSavedCount { font-size:14px; color:var(--text-sub); }
+    .lex-word { cursor:pointer; text-decoration:underline dotted color-mix(in srgb,var(--primary) 72%,var(--text-sub)) 1.5px; text-underline-offset:.26em; text-decoration-skip-ink:none; }
+    .lex-word:active, .lex-word:focus-visible { background:var(--primary-soft); border-radius:3px; }
+    #modalSheet:has(.lex-view) { padding:0; }
+    .lex-view { background:var(--surface); color:var(--text); padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 22px); font:15px/1.55 "Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Noto Sans CJK KR",sans-serif; font-synthesis:weight; overflow-wrap:anywhere; letter-spacing:-.02em; }
+    .lex-view :is(button,input,select,textarea) { font-family:inherit; }
+    .lex-view .pill-btn { font-size:15px; font-weight:600; }
+    .lex-head { position:sticky; top:0; z-index:1; background:var(--surface); margin:0 -9px 12px 0; gap:4px; }
+    .lex-head .read-tool:first-child { margin-left:-12px; }
+    .lex-head .read-tool:last-child { margin-left:auto; }
+    .lex-head .modal-title { font-size:19px; font-weight:700; }
+    .lex-tabs { display:flex; padding:4px; border-radius:15px; background:var(--surface-2); }
+    .lex-tabs button { flex:1; color:var(--text-sub); font-size:15px; border-radius:11px; min-height:44px; font-weight:600; }
+    .lex-tabs button[aria-pressed=true] { background:var(--surface); color:var(--text); box-shadow:0 1px 6px var(--border-strong); }
+    .lex-search { display:grid; grid-template-columns:minmax(0,1fr) minmax(94px,34%); gap:8px; margin-top:13px; }
+    .lex-search label { position:relative; }
+    .lex-search .ic { position:absolute; top:50%; left:12px; color:var(--text-sub); transform:translateY(-50%); pointer-events:none; }
+    .lex-search .input { height:46px; min-width:0; width:100%; font-size:16px; font-weight:400; }
+    #lexSearch { padding-inline:38px 9px; }
+    #lexBook { text-overflow:ellipsis; padding-inline:10px 6px; appearance:auto; }
+    .lex-meta { display:flex; align-items:center; justify-content:space-between; color:var(--text-sub); min-height:44px; font-size:14px; }
+    .lex-meta button { font-weight:600; color:var(--text); gap:4px; }
+    .lex-list { overflow-y:auto; overscroll-behavior:contain; height:clamp(150px,calc(84dvh - 250px),535px); }
+    .lex-row { width:100%; text-align:left; display:block; min-height:72px; padding:13px 0; border-top:1px solid var(--border-strong); }
+    .lex-row-top { display:flex; align-items:center; gap:7px; line-height:1.45; }
+    .lex-row-top strong { font-weight:650; font-size:17px; }
+    .lex-row-top small { margin-left:auto; max-width:54%; font-size:13px; color:var(--text-sub); }
+    .lex-desc { margin-top:4px; display:block; font-size:14px; color:var(--text-sub); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+    .lex-empty { display:flex; flex-direction:column; text-align:center; align-items:center; justify-content:center; min-height:100%; gap:10px; color:var(--text-sub); }
+    .lex-empty .ic { width:30px; height:30px; margin-bottom:3px; }
+    .lex-empty strong { color:var(--text); font-size:17px; }
+    .lex-place { font-size:14px; color:var(--text-sub); }
+    .lex-term-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:5px; }
+    .lex-term-head h4 { margin:0; font-size:26px; line-height:1.36; letter-spacing:-.035em; }
+    .lex-term-head span { display:block; color:var(--text-sub); font-size:15px; margin-top:4px; }
+    .lex-save { flex:none; gap:6px; padding-inline:13px; }
+    .lex-save[aria-pressed=true] { background:var(--amber-soft); color:var(--text); border-color:transparent; }
+    .lex-meaning { font-size:18px; margin:18px 0; line-height:1.72; }
+    .lex-example { padding:15px 16px; background:var(--surface-2); border-radius:15px; font-size:16px; line-height:1.65; }
+    .lex-example strong, .lex-caution strong { color:var(--text); font-size:14px; font-weight:700; }
+    .lex-example p { margin:4px 0 0; }
+    .lex-caution { color:var(--text-sub); line-height:1.7; margin:14px 0 0; }
+    .lex-caution strong { margin-right:4px; }
+    .lex-confirm { background:var(--surface-2); border-radius:12px; padding:12px; margin-top:12px; }
+    .lex-confirm p { margin:0 0 10px; }
+    .lex-note label { display:block; margin:20px 0 7px; font-weight:650; }
+    .lex-note .input { font-size:16px; width:100%; font-weight:400; line-height:1.6; }
+    .lex-note small { display:block; color:var(--text-sub); margin-top:3px; font-size:13px; }
+    .lex-view .read-source { margin-top:6px; }
+    .lex-view .read-source summary { color:var(--text-sub); }
+    .lex-view .read-source a { display:inline-flex; align-items:center; gap:4px; text-decoration:underline; text-underline-offset:3px; }
+    .lex-foot { display:flex; gap:10px; margin-top:6px; }
+    .lex-foot button, .lex-more { flex:1; width:100%; min-height:46px; }
+    .lex-more { margin-top:14px; }
+    @media (max-width:365px) {
+      .lex-view { padding-inline:15px; }
+      .lex-search { grid-template-columns:minmax(0,1fr) 92px; gap:6px; }
+      #lexBook { padding-inline:7px 3px; }
+      .read-controls .read-tool:is([data-action=read-toc],[data-action=read-note]) svg { display:none; }
+      .lex-foot button { padding-inline:6px; }
+    }
     /* 독서 · 서재 */
     .shelf, .read-head, .read-foot, .read-jump, .read-opts, .read-preview {
       font-family:"Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Noto Sans CJK KR",sans-serif;
@@ -1059,6 +1130,7 @@
   <script>
     // 1. SVG ICONS
     const SVG_PATHS = {
+      lookup: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
       openBook: '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
       toc: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
       ridge: '<circle cx="16.5" cy="6.5" r="3"/><path d="M2 17 9 7l8 11m-4-6 2-1 7 8H2m0 3h20"/>',
@@ -1389,7 +1461,8 @@
       const pos = p => isPlainObject(p) && Number.isSafeInteger(p.chapter) && p.chapter >= 0 &&
         Number.isSafeInteger(p.offset) && p.offset >= 0;
       const known = id => BOOKS.some(b => b.id === id);
-      return isPlainObject(r) && isPlainObject(r.books) && (!r.last || known(r.last)) &&
+      return isPlainObject(r) && isPlainObject(r.books) &&
+        (r.words===undefined || validWords(r.words)) && (r.wordHints===undefined || typeof r.wordHints==='boolean') && (!r.last || known(r.last)) &&
         Number.isInteger(r.size) && r.size >= 15 && r.size <= 26 && typeof r.serif === 'boolean' &&
         (r.leading===undefined || [1.6,1.8,2.05].includes(r.leading)) &&
         (r.palette===undefined || ['auto','light','dark'].includes(r.palette)) &&
@@ -1403,6 +1476,10 @@
       const jacket = b => `<span aria-hidden="true" class="shelf-jacket" style="--paper:var(--${b.color}-soft);--ink:var(--${b.color})">${ic(b.art)}</span>`;
       return `<div class="shelf">
       <div class="shelf-cap"><h2>철학 서재</h2><span class="shelf-count">총 ${BOOKS.length}권</span></div>
+      <div class="lex-shelf">
+        <button data-action="lex-start">${ic('lookup')} 단어사전</button>
+        <button data-action="lex-saved">${ic('star')} 내 단어장 <span id="lexSavedCount">${wordList().length}</span></button>
+      </div>
       ${lead && record ? `<section class="card shelf-lead rise">
         ${jacket(lead)}
         <div><span class="shelf-label">최근 읽은 책 · ${record.progress}%</span>
@@ -1656,6 +1733,7 @@
         routines: Array.isArray(parsed.workout?.routines) ? parsed.workout.routines : [],
         logs: (parsed.workout?.logs && typeof parsed.workout.logs === 'object') ? parsed.workout.logs : {}
       };
+      if (parsed.reading?.words!==undefined && !validWords(parsed.reading.words)) throw Error('단어장 형식 오류');
       s.reading = validReading(parsed.reading) ? parsed.reading : base.reading;
       s.review = {
         ...base.review,
@@ -1971,7 +2049,7 @@
       const hasData = state.budget.transactions.length || Object.keys(state.diet.logs || {}).length || Object.keys(state.workout.logs || {}).length || state.schedule.events.length;
       const otherData = state.schedule.todos.length || state.schedule.repeats.length || state.diet.bodyLogs.length
         || state.budget.accounts.length || Object.keys(state.review.notes).length
-        || Object.values(state.reading.books).some(b => b.note || b.marks.length);
+        || wordList().length || Object.values(state.reading.books).some(b => b.note || b.marks.length);
       if ((!hasData && !otherData) || ui.liveSession || storageIssues.size) return '';
       const DAY = 86400000, now = Date.now();
       const last = state.meta.lastBackupAt ? new Date(state.meta.lastBackupAt).getTime() : 0;
@@ -3433,6 +3511,254 @@
       };
     }
     // 한 번에 한 장만 펼치고, 기기별 쪽 번호 대신 해당 장의 글자 위치를 기억한다.
+    // 단어의 위치는 교정본의 장 번호와 UTF-16 글자 위치다. 책갈피와 같은 기준을 쓴다.
+    const wordList = () => state.reading.words || [];
+    function wordKey(w) { return w.book + ':' + w.term; }
+    function validWords(words) {
+      return Array.isArray(words) && words.every(w => isPlainObject(w) &&
+        (w.book==='' || BOOKS.some(b=>b.id===w.book)) && typeof w.term==='string' && w.term.trim() &&
+        typeof w.note==='string' && (!w.book || (Number.isSafeInteger(w.chapter) && w.chapter>=0 &&
+          Number.isSafeInteger(w.offset) && w.offset>=0))) &&
+        new Set(words.map(wordKey)).size===words.length;
+    }
+    const wordBook = id => BOOKS.find(b=>b.id===id)?.title || '직접 추가';
+    const savedWord = w => wordList().find(v=>wordKey(v)===wordKey(w));
+    let lexicon=null, lexRequest=null, wordView=null;
+    function loadLexicon() {
+      if (lexicon) return Promise.resolve(lexicon);
+      if (lexRequest) return lexRequest;
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),8000);
+      lexRequest=fetch('./books/glossary.json?rev=1',{signal:controller.signal}).then(res=>{
+        if (!res.ok) throw Error();
+        return res.json();
+      }).then(data=>{
+        if (data.version!==1 || data.revision!==2 || !Array.isArray(data.entries) ||
+            !BOOKS.every(b=>Array.isArray(data.titles?.[b.id]) && data.entries.some(w=>w.book===b.id))) throw Error();
+        const byKey=new Map(), chapters=new Map();
+        for (const [index,w] of data.entries.entries()) {
+          if (!w.term || !w.meaning || !w.example || !Array.isArray(w.points) || !w.points.length ||
+              !w.refs?.length || !w.refs.every(k=>/^https:\/\//.test(data.sources[k]?.[1]))) throw Error();
+          byKey.set(wordKey(w),w);
+          for (const [chapter,offset] of w.points) {
+            const key=w.book+':'+chapter;
+            if (!Number.isSafeInteger(offset) || offset<0 || !data.titles[w.book]?.[chapter]) throw Error();
+            if (!chapters.has(key)) chapters.set(key,[]);
+            chapters.get(key).push({index,offset,term:w.term});
+          }
+        }
+        for (const hits of chapters.values()) hits.sort((a,b)=>a.offset-b.offset);
+        lexicon={...data,byKey,chapters};
+        return lexicon;
+      }).catch(()=>null).finally(()=>{clearTimeout(timer);lexRequest=null;});
+      return lexRequest;
+    }
+    function enableWordLinks(session) {
+      if (!session?.flow || !lexicon || session.wordReady || session!==reader ||
+          state.reading.wordHints===false) return;
+      showChapter(session.record.chapter,session.record.offset,false);
+    }
+    // 사전 응답이 늦거나 없어도 독서는 시작한다. 표시할 때 본문 글자와 공백을 보존한다.
+    function readerText(r,c) {
+      r.wordReady=!!lexicon && state.reading.wordHints!==false && lexicon.revision===r.data.revision;
+      const hits=(r.wordReady && lexicon.chapters.get(r.book.id+':'+r.record.chapter)) || [];
+      let i=0, pos=0;
+      return c.paragraphs.flatMap(readingParagraphs).map(p=>{
+        let start=0, content='';
+        while (i<hits.length && hits[i].offset<pos+p.length) {
+          const {offset,index,term}=hits[i++], j=offset-pos;
+          if (j<start || !p.startsWith(term,j)) continue;
+          content+=esc(p.slice(start,j))+`<span class="lex-word" role="button" aria-label="${esc(term)} 뜻 보기" tabindex="-1" data-action="lex-term" data-index="${index}" data-offset="${offset}">${esc(term)}</span>`;
+          start=j+term.length;
+        }
+        pos+=p.length;
+        return '<p>'+content+esc(p.slice(start))+'</p>';
+      }).join('');
+    }
+    function wordHeader(title,back=false) {
+      return `<div class="modal-head lex-head">${back?'<button class="read-tool" data-action="lex-back" aria-label="목록으로">'+ic('chevLeft')+'</button>':''}
+        <h3 class="modal-title">${esc(title)}</h3>
+        <button class="read-tool" data-action="close-modal" aria-label="닫기">${ic('x')}</button></div>`;
+    }
+    function wordModal(content) {
+      openModal(`<section class="lex-view" data-theme="${reader ? readingPalette() : state.theme}">${content}</section>`);
+      document.getElementById('modalSheet').scrollTop=0;
+    }
+    const foldWord = s => s.toLowerCase().replaceAll('爲','為').normalize('NFD').replace(/[\u0300-\u036f\s]/g,'').normalize('NFC');
+    async function wordIndex(saved=false) {
+      const view=wordView={saved,book:saved?'':reader?.book.id||'',query:'',count:40,scroll:0};
+      if (!lexicon) {
+        wordModal(wordHeader('단어사전')+'<p role="status">단어를 불러오고 있어요…</p>');
+        await loadLexicon();
+        enableWordLinks(reader);
+        if (view!==wordView || !document.querySelector('#modalBackdrop.open .lex-view')) return;
+      }
+      wordBrowser();
+    }
+    function wordBrowser() {
+      const v=wordView;
+      wordModal(wordHeader('단어사전')+`
+        <div class="lex-tabs">
+          <button data-action="lex-tab" data-saved="0" aria-pressed="${!v.saved}">전체 단어${lexicon?' '+lexicon.entries.length:''}</button>
+          <button data-action="lex-tab" data-saved="1" aria-pressed="${v.saved}">내 단어장 ${wordList().length}</button>
+        </div>
+        <div class="lex-search">
+          <label>${ic('lookup')}<input type="search" class="input" id="lexSearch" placeholder="${v.saved?'단어, 메모 검색':'단어, 원어 검색'}" aria-label="단어 검색" value="${esc(v.query)}" autocomplete="off"></label>
+          <select class="input" id="lexBook" aria-label="책 선택"><option value="">모든 책</option>
+            ${BOOKS.map(b=>`<option value="${b.id}" ${b.id===v.book?'selected':''}>${b.title}</option>`).join('')}
+          </select>
+        </div>
+        ${lexicon?'':`<p class="lex-notice" role="status">사전을 불러오지 못했어요. 저장한 메모는 볼 수 있어요. <button data-action="lex-retry" class="pill-btn sm">다시 시도</button></p>`}
+        <div class="lex-meta"><span id="lexCount" role="status"></span>
+          ${v.saved?`<button data-action="lex-add">${ic('plus','ic-sm')} 직접 추가</button>`:''}
+        </div>
+        <div class="lex-list" id="lexList"></div>`);
+      wordResults();
+      document.getElementById('lexList').scrollTop=v.scroll;
+    }
+    function wordResults() {
+      const v=wordView, q=foldWord(v.query);
+      const starred=new Map(wordList().map(w=>[wordKey(w),w]));
+      const words=v.saved?wordList().map(w=>lexicon?.byKey.get(wordKey(w))||w):lexicon?.entries||[];
+      const rows=[];
+      for (const w of words) {
+        if (v.book && w.book!==v.book) continue;
+        const saved=starred.get(wordKey(w)), term=foldWord(w.term);
+        const score=!q||term===q ? 0 : term.startsWith(q)?1 : term.includes(q)?2 :
+          foldWord((w.original||'')+' '+(w.aliases||'')).includes(q)?3 :
+          v.saved && foldWord(saved?.note||'').includes(q)?4 : 5;
+        if (score<5) rows.push({w,saved,score});
+      }
+      rows.sort((a,b)=>a.score-b.score || (v.saved?0:a.w.term.localeCompare(b.w.term,'ko')));
+      v.rows=rows;
+      document.getElementById('lexCount').textContent=`${q?'검색 결과':v.saved?'최근 저장순':'가나다순'} · ${rows.length}개`;
+      const list=document.getElementById('lexList');
+      if (!rows.length) {
+        const empty=!q && !v.book && v.saved;
+        list.innerHTML=`<div class="lex-empty">${ic(empty?'star':'lookup')}
+          <strong>${empty?'아직 저장한 단어가 없어요':'조건에 맞는 단어가 없어요'}</strong>
+          ${empty?'책에서 점선이 있는 단어를 누르고<br>별표로 저장해 보세요.':
+          v.book?'<button class="pill-btn" data-action="lex-all">모든 책에서 찾기</button>':
+          !v.saved && q?'<button class="pill-btn" data-action="lex-add">내 단어장에 직접 추가</button>':'다른 검색어로 찾아보세요.'}</div>`;
+        return;
+      }
+      list.innerHTML=rows.slice(0,v.count).map(({w,saved},i)=>`
+        <button class="lex-row" data-action="lex-row" data-row="${i}">
+          <span class="lex-row-top"><strong>${esc(w.term)}</strong>${saved?ic('star','ic-sm',true):''}
+            <small>${wordBook(w.book)}</small></span>
+          <span class="lex-desc">${esc((v.saved && saved.note) || w.meaning || '내 메모 보기')}</span>
+        </button>`).join('')+(rows.length>v.count?'<button class="pill-btn lex-more" data-action="lex-more">더 보기</button>':'');
+    }
+    function wordDetail(w,point,fromList) {
+      const v=wordView;
+      v.current=w;
+      v.point=point;
+      v.fromList=fromList;
+      const saved=savedWord(w), hasEntry=!!w.meaning;
+      const chapter=lexicon?.titles[w.book]?.[point?.[0]];
+      const location=chapter ? `${wordBook(w.book)} · ${chapter}` : wordBook(w.book);
+      const actions=hasEntry||saved?`<button class="pill-btn lex-save" data-action="lex-save" aria-pressed="${!!saved}" aria-label="${saved?'단어장 저장 해제':'내 단어장에 저장'}">${ic('star','',!!saved)}${saved?'저장됨':'저장'}</button>`:'';
+      wordModal(wordHeader(fromList?(v.saved?'내 단어장':'단어사전'):'단어 뜻',fromList)+`
+        <div class="lex-place">${esc(location)}</div>
+        <div class="lex-term-head"><div><h4>${esc(w.term)}</h4>${w.original?`<span>${esc(w.original)}</span>`:''}</div>${actions}</div>
+        <div id="lexConfirm"></div>
+        ${hasEntry?`<p class="lex-meaning">${esc(w.meaning)}</p>
+          <div class="lex-example"><strong>예를 들어</strong><p>${esc(w.example)}</p></div>
+          ${w.caution?`<p class="lex-caution"><strong>참고</strong> ${esc(w.caution)}</p>`:''}`:''}
+        ${saved?`<div class="lex-note">
+          <label for="lexMemo">내 말로 풀어 쓰기</label>
+          <textarea rows="2" id="lexMemo" class="input" maxlength="2000" placeholder="이 단어를 나는 어떻게 이해했나요?">${esc(saved.note)}</textarea>
+          <small id="lexStatus" role="status">이 기기에 자동 저장돼요.</small></div>`:''}
+        ${hasEntry?`<details class="read-source"><summary>풀이 근거와 출처</summary>
+          <p>이 책의 문맥에 맞춰 AI가 쉽게 풀어 썼어요. 예시는 이해를 돕기 위해 덧붙였어요.</p>
+          ${w.refs.map(key=>{const [title,url]=lexicon.sources[key];return `<div><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ${ic('arrowRight','ic-sm')}</a></div>`;}).join('')}</details>`:''}
+        <div class="lex-foot">${fromList && hasEntry?`<button class="pill-btn" data-action="lex-jump">${ic('openBook')} 본문에서 보기</button>`:
+          !fromList?`<button class="pill-btn" data-action="lex-start">${ic('lookup')} 사전 검색</button>
+          <button class="pill-btn" data-action="lex-saved">${ic('star')} 내 단어장</button>`:''}</div>`);
+    }
+    function wordAdd() {
+      wordModal(wordHeader('직접 추가',true)+`
+        <div class="lex-note"><label for="lexNew">단어</label><input class="input" maxlength="80" id="lexNew" value="${esc(wordView.query.trim().slice(0,80))}" placeholder="기억할 단어">
+        <label for="lexNewNote">나의 뜻과 메모</label><textarea class="input" rows="4" maxlength="2000" id="lexNewNote" placeholder="직접 적은 내용은 내 단어장에만 표시돼요."></textarea>
+        <small id="lexAddError" role="alert"></small></div>
+        <button class="pill-btn primary lex-more" data-action="lex-create">내 단어장에 저장</button>`);
+    }
+    function storeWords(next) {
+      const prev=state.reading.words;
+      state.reading.words=next;
+      if (!saveState()) {state.reading.words=prev;return false;}
+      const n=document.getElementById('lexSavedCount');
+      if (n) n.textContent=next.length;
+      return true;
+    }
+    function wordAction(action,target) {
+      const v=wordView, d=target.dataset;
+      if (action==='lex-term') {
+        if (!reader?.flow || !window.getSelection().isCollapsed) return;
+        const w=lexicon.entries[Number(d.index)];
+        wordView={};
+        return wordDetail(w,[reader.record.chapter,Number(d.offset)],false);
+      }
+      if (action==='lex-start' || action==='lex-saved') return wordIndex(action==='lex-saved');
+      if (action==='lex-retry') return wordIndex(v.saved);
+      if (action==='lex-back') return wordBrowser();
+      if (action==='lex-tab') {
+        if (v.saved === (d.saved==='1')) return;
+        v.saved=d.saved==='1'; v.scroll=0;v.count=40;v.book=v.saved?'':reader?.book.id||'';
+        return wordBrowser();
+      }
+      if (action==='lex-all') {v.book='';v.scroll=0;return wordBrowser();}
+      if (action==='lex-more') {
+        const list=document.getElementById('lexList'), top=list.scrollTop, first=v.count;
+        v.count+=40;wordResults();list.scrollTop=top;
+        list.querySelector(`[data-row="${first}"]`)?.focus({preventScroll:true});
+        return;
+      }
+      if (action==='lex-row' || action==='lex-add') {
+        v.scroll=document.getElementById('lexList').scrollTop;
+        if (action==='lex-add') return wordAdd();
+        const {w,saved}=v.rows[Number(d.row)];
+        const point=saved && w.points?.find(([c,o])=>c===saved.chapter && o===saved.offset);
+        return wordDetail(w,point||w.points?.[0],true);
+      }
+      if (action==='lex-create') {
+        const term=document.getElementById('lexNew').value.trim(), note=document.getElementById('lexNewNote').value.trim();
+        const msg=document.getElementById('lexAddError');
+        if (!term) {msg.textContent='단어를 입력해 주세요.';return;}
+        if (wordList().some(w=>!w.book && foldWord(w.term)===foldWord(term))) {
+          msg.textContent='이미 직접 추가한 단어예요. 내 단어장에서 메모를 수정할 수 있어요.';return;
+        }
+        if (storeWords([{book:'',term,note},...wordList()])) return wordIndex(true);
+        msg.textContent='저장 공간을 확인한 뒤 다시 시도해 주세요.';return;
+      }
+      const w=v.current, saved=savedWord(w);
+      if (action==='lex-save') {
+        if (saved) {
+          document.getElementById('lexConfirm').innerHTML=`<div class="lex-confirm" role="alert">
+            <p>${saved.note?'내 메모도 함께 삭제돼요. ':''}단어장에서 지울까요?</p>
+            <button class="pill-btn" data-action="lex-cancel">취소</button>
+            <button class="pill-btn danger" data-action="lex-remove">지우기</button></div>`;
+          return;
+        }
+        const [chapter,offset]=v.point;
+        if (storeWords([{book:w.book,term:w.term,note:'',chapter,offset},...wordList()])) wordDetail(w,v.point,v.fromList);
+        return;
+      }
+      if (action==='lex-cancel') {document.getElementById('lexConfirm').replaceChildren();return;}
+      if (action==='lex-remove' && saved) {
+        if (!storeWords(wordList().filter(x=>x!==saved))) return;
+        if (v.fromList && (v.saved || !w.meaning)) return wordBrowser();
+        return wordDetail(w,v.point,v.fromList);
+      }
+      if (action==='lex-jump') {
+        closeModal();
+        const [chapter,offset]=v.point;
+        if (reader?.book.id===w.book) return showChapter(chapter,offset);
+        if (reader) leaveBook();
+        return openBook(w.book,{chapter,offset});
+      }
+    }
+
     let reader = null;
     const readPanel = () => document.getElementById('readPanel');
     function readTool(action,label,icon,extra='') {
@@ -3470,12 +3796,13 @@
       }
       record.revision = data.revision;
     }
-    async function openBook(id) {
+    async function openBook(id, jump=null) {
       const book = BOOKS.find(b => b.id === id);
       if (!book) return;
       const panel = readPanel();
       const session = {book, scroll:reader?.scroll ?? window.scrollY};
       reader = session;
+      if (state.reading.wordHints!==false && !lexicon) loadLexicon().then(()=>enableWordLinks(session));
       panel.hidden = false;
       panel.classList.remove('read-quiet');
       const back = readTool('shelf','서재로 돌아가기',ic('chevLeft')+'서재');
@@ -3515,6 +3842,7 @@
           <div class="read-controls">
             ${readTool('prev','이전 쪽',ic('chevLeft'))}
             ${readTool('toc','목차와 책갈피',ic('toc')+'목차')}
+            <button class="read-tool" data-action="lex-start" aria-label="단어사전">사전</button>
             ${readTool('settings','글자와 화면 설정','글자')}
             ${readTool('note','생각 메모',ic('note')+'메모')}
             ${readTool('next','다음 쪽',ic('chevRight'))}
@@ -3535,7 +3863,7 @@
         if (e.cancelable) e.preventDefault();
         turnPage(dx<0 ? 1 : -1);
       },{passive:false});
-      showChapter(record.chapter,record.offset);
+      showChapter(jump?.chapter??record.chapter,jump?.offset??record.offset);
       session.observer = new ResizeObserver(()=>{
         if (reader === session && session.flow.clientWidth && session.flow.clientHeight) layoutPage();
       });
@@ -3560,19 +3888,25 @@
       const match=title.match(/^((?:제\d+권\s*·\s*)?제\d+\s*[장편])\s+(?:·\s*)?(.+)$/);
       return match ? `<h2><span>${esc(match[1])}</span>${esc(match[2])}</h2>` : `<h2>${esc(title)}</h2>`;
     }
-    function showChapter(index,offset=0) {
+    function showChapter(index,offset=0,save=true) {
       const r=reader, flow=r.flow;
       r.record.chapter=Math.min(r.data.chapters.length-1,Math.max(0,index));
       const c=r.data.chapters[r.record.chapter];
-      flow.innerHTML=readingHeading(c.title)+c.paragraphs.flatMap(readingParagraphs).map(p=>`<p>${esc(p)}</p>`).join('');
+      flow.innerHTML=readingHeading(c.title)+readerText(r,c);
       r.lines=[];
       r.length=0;
+      // 단어 링크 안과 밖의 텍스트를 모두 세고 제목은 제외한다.
       for (const el of flow.querySelectorAll('p')) {
-        r.lines.push({node:el.firstChild,start:r.length});
-        r.length+=el.firstChild.length;
+        const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          const node=walk.currentNode;
+          r.lines.push({node,start:r.length});
+          r.length+=node.length;
+        }
       }
+      r.wordLinks=flow.querySelectorAll('.lex-word');
       r.record.offset=Math.min(r.length-1,Math.max(0,offset));
-      layoutPage(true);
+      layoutPage(save);
     }
     // 현재 글자에 해당하는 열과 각 열의 첫 글자를 브라우저가 배치한 행을 통해 찾는다.
     function pageAt(offset) {
@@ -3619,6 +3953,11 @@
       r.flow.scrollLeft=Math.round(page*r.stride);
       const start=firstOnPage(page),end=firstOnPage(page+1);
       if (!keepOffset) rec.offset=start;
+      for (const el of r.wordLinks) {
+        const pos=Number(el.dataset.offset);
+        const tab=pos<end && pos+el.textContent.length>start ? 0 : -1;
+        if (el.tabIndex!==tab) el.tabIndex=tab;
+      }
       const total=r.starts.at(-1);
       rec.progress=Math.floor((r.starts[rec.chapter]+start)*100/total);
       const last=page===r.pages-1 && rec.chapter===r.data.chapters.length-1;
@@ -3684,9 +4023,11 @@
           ${choices('font',r.serif,[[false,'고딕'],[true,'명조']])}</div>
         <div class="read-opts">줄 간격
           ${choices('leading',r.leading||1.8,[[1.6,'좁게'],[1.8,'기본'],[2.05,'넓게']])}</div>
+        <div class="read-opts fonts">단어 점선
+          ${choices('hints',r.wordHints!==false,[[true,'켜기'],[false,'끄기']])}</div>
         <div class="read-opts">책 배경
           ${choices('theme',r.palette||'auto',[['auto','앱 설정'],['light','밝게'],['dark','어둡게']])}</div>
-        <p class="shelf-label">본문의 오른쪽을 누르면 다음 쪽, 왼쪽을 누르면 이전 쪽으로 넘어가요. 가운데를 누르면 메뉴가 숨거나 다시 나타나요.</p>
+        <p class="shelf-label">점선이 있는 단어를 누르면 이 책에서 쓰인 뜻을 볼 수 있어요. 본문의 오른쪽을 누르면 다음 쪽, 왼쪽을 누르면 이전 쪽으로 넘어가요. 가운데를 누르면 메뉴가 숨거나 다시 나타나요.</p>
         <details class="read-source"><summary>번역과 출처 · ${reader.book.title}</summary>
           <p>${esc(reader.book.author)} · 성장일지 교정본</p>
           <p>${esc(data.edition)}</p>
@@ -3738,6 +4079,12 @@
         else rec.marks.splice(r.markIndex,1);
         setPage(r.page,true);
         return;
+      }
+      if (action==='read-hints') {
+        state.reading.wordHints=data.value==='true';
+        showChapter(rec.chapter,rec.offset);
+        if (state.reading.wordHints && !lexicon) loadLexicon().then(()=>enableWordLinks(r));
+        return readSettings();
       }
       if (action==='read-size') state.reading.size=Math.max(15,Math.min(26,state.reading.size+Number(data.delta)));
       if (action==='read-font') state.reading.serif=data.value==='true';
@@ -5085,6 +5432,7 @@
       if (!target) return;
       const action = target.dataset.action;
 
+      if (action.startsWith('lex-')) return wordAction(action,target);
       if (action.startsWith('read-')) return readerAction(action,target,e);
       if (action === 'undo-delete') {
         if (!undoSnap.ready) return;
@@ -6101,6 +6449,19 @@
         const upEl = document.getElementById(`up_${exIdx}_${sIdx}`);
         if (upEl) upEl.innerHTML = isOverload(st, pSet) ? '<span class="up-tag">+UP</span>' : '';
       }
+      if (inp.id==='lexSearch') {
+        wordView.query=inp.value; wordView.count=40;
+        document.getElementById('lexList').scrollTop=0;
+        return wordResults();
+      }
+      if (inp.id==='lexMemo') {
+        const w=savedWord(wordView.current);
+        if (w) {
+          w.note=inp.value;
+          document.getElementById('lexStatus').textContent=saveState()?'이 기기에 저장했어요.':'저장하지 못했어요. 저장 공간을 확인해 주세요.';
+        }
+        return;
+      }
       if (inp.id==='readMemo' && reader?.record) {
         reader.record.note=inp.value;
         document.getElementById('readerNoteStatus').textContent=saveState()?'이 기기에 저장했어요.':'저장하지 못했어요. 저장 공간을 확인해 주세요.';
@@ -6115,6 +6476,11 @@
     });
 
     document.addEventListener('change', (e) => {
+      if (e.target.id==='lexBook') {
+        wordView.book=e.target.value; wordView.count=40;
+        document.getElementById('lexList').scrollTop=0;
+        return wordResults();
+      }
       if (e.target.dataset.change === 'budget-cat') {
         state.budget.filterCategory = e.target.value;
         const el = document.getElementById('budgetTxList');
