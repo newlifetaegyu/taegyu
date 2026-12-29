@@ -1,9 +1,9 @@
 // 성장일지 서비스 워커: 앱 파일을 휴대폰에 저장해 두고, 인터넷이 없어도 열리게 한다.
 // 앱 파일을 바꾸면 아래 버전 숫자를 올린다.
-const CACHE = 'growth-journal-v33';
+const CACHE = 'growth-journal-v34';
 const CORE = ['./', './index.html', './manifest.json', './jua-fill.css', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // 본문은 앱 데이터와 별도로 보관한다. 한 권의 응답 실패가 앱 설치를 막지 않게 한다.
-const READING = ["peace", "tao", "contract", "war", "diamond", "gita", "mind", "yoga", "hegel", "wage"].map(id => './books/'+id+'.json');
+const READING = ["peace", "tao", "contract", "war", "diamond", "gita", "mind", "yoga", "hegel", "wage"].map(id => './books/'+id+'.json?rev=2');
 const FONT_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {

@@ -1393,7 +1393,8 @@
         Number.isInteger(r.size) && r.size >= 15 && r.size <= 26 && typeof r.serif === 'boolean' &&
         (r.leading===undefined || [1.6,1.8,2.05].includes(r.leading)) &&
         (r.palette===undefined || ['auto','light','dark'].includes(r.palette)) &&
-        Object.entries(r.books).every(([id,p]) => known(id) && pos(p) && typeof p.note === 'string' &&
+        Object.entries(r.books).every(([id,p]) => known(id) && pos(p) &&
+          (p.revision===undefined || [1,2].includes(p.revision)) && typeof p.note === 'string' &&
           Number.isFinite(p.progress) && p.progress >= 0 && p.progress <= 100 && Array.isArray(p.marks) && p.marks.every(pos));
     }
     function renderReading() {
@@ -3449,6 +3450,26 @@
       window.scrollTo(0,scroll);
       document.querySelector(`[data-action="read-open"][data-book="${book.id}"]`)?.focus({preventScroll:true});
     }
+    // 제1판의 장 번호는 유지했다. 번역 길이가 달라진 문단 안에서는 상대 위치를 사용한다.
+    function updateReadingPosition(record, data) {
+      if (record.revision === data.revision) return;
+      for (const point of [record, ...record.marks]) {
+        const ends = data.chapters[point.chapter]?.previousEnds;
+        if (!ends || !point.offset) continue;
+        let before = 0, after = 0;
+        for (let i = 0; i < ends.length; i += 2) {
+          const oldEnd = ends[i], newEnd = ends[i+1];
+          if (point.offset < oldEnd || i+2 === ends.length) {
+            const ratio = (point.offset-before) / (oldEnd-before);
+            point.offset = Math.min(newEnd-1, after + Math.floor(ratio*(newEnd-after)));
+            break;
+          }
+          before = oldEnd;
+          after = newEnd;
+        }
+      }
+      record.revision = data.revision;
+    }
     async function openBook(id) {
       const book = BOOKS.find(b => b.id === id);
       if (!book) return;
@@ -3463,10 +3484,10 @@
       panel.focus({preventScroll:true});
       let data;
       try {
-        const res = await fetch(`./books/${id}.json`);
+        const res = await fetch(`./books/${id}.json?rev=2`);
         if (!res.ok) throw Error();
         data = await res.json();
-        if (data.id !== id || !Array.isArray(data.chapters) || !data.chapters.length ||
+        if (data.id !== id || data.revision !== 2 || !Array.isArray(data.chapters) || !data.chapters.length ||
           !data.chapters.every(c => typeof c.title==='string' && Array.isArray(c.paragraphs) && c.paragraphs.length &&
             c.paragraphs.every(p => typeof p==='string' && p.trim()))) throw Error();
       } catch {
@@ -3476,6 +3497,7 @@
       }
       if (reader !== session) return;
       const record = state.reading.books[id] ||= {chapter:0,offset:0,progress:0,note:'',marks:[]};
+      updateReadingPosition(record, data);
       state.reading.last = id;
       session.record = record;
       session.data = data;
@@ -3666,9 +3688,13 @@
           ${choices('theme',r.palette||'auto',[['auto','앱 설정'],['light','밝게'],['dark','어둡게']])}</div>
         <p class="shelf-label">본문의 오른쪽을 누르면 다음 쪽, 왼쪽을 누르면 이전 쪽으로 넘어가요. 가운데를 누르면 메뉴가 숨거나 다시 나타나요.</p>
         <details class="read-source"><summary>번역과 출처 · ${reader.book.title}</summary>
-          <p>${esc(reader.book.author)} · ${esc(data.credit)}</p>
-          <p>한국어 위키문헌 기여자 · ${esc(data.edition)} 외국어 대역과 별도 각주를 제외하고 화면에 맞게 문단과 목차를 정리했습니다.</p>
-          ${data.license==='PD'?'원문 및 번역문은 해당 판본에 퍼블릭 도메인으로 표시되어 있습니다.':
+          <p>${esc(reader.book.author)} · 성장일지 교정본</p>
+          <p>${esc(data.edition)}</p>
+          <p>AI가 번역과 교정에 참여했습니다. 전문 번역가의 감수는 거치지 않았습니다.</p>
+          <p><a target="_blank" rel="noopener noreferrer" href="${esc(data.reference.url)}">${esc(data.reference.title)} 보기</a></p>
+          <p>기존 한국어판 · ${esc(data.credit)} · 한국어 위키문헌 기여자</p>
+          <p>외국어 대역과 별도 각주는 제외하고 문단과 목차를 정리했습니다.</p>
+          ${data.license==='PD'?'위키문헌에서 기존 판본을 퍼블릭 도메인으로 표시하고 있습니다.':
             `<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/${data.license}/deed.ko">CC BY-SA ${data.license} · 저작자표시-동일조건변경허락</a>`}
           <p>편집한 한글 본문은 위 라이선스를 따릅니다. 아래에서 판본과 기여 이력을 확인할 수 있습니다.</p>
           ${data.sources.map(s=>`<div><a target="_blank" rel="noopener noreferrer" href="${url}Special:PermanentLink/${Number(s.rev)}">${esc(s.title)}</a>

@@ -34,6 +34,26 @@ module.exports = async function(p,assert) {
     assert.deepEqual(data,{count:counts[id],korean:true,cited:true},id);
     await action('read-shelf').click();
   }
+  // 이전 번역으로 읽던 사람의 문단 위치와 책갈피를 단 한 번만 변환한다.
+  await p.evaluate(()=>{
+    const point = {chapter:5, offset:477};
+    state.reading.books.contract = {...point, progress:8, note:'소수의 동의', marks:[{...point}]};
+  });
+  await open('contract');
+  const migrated = () => p.evaluate(()=>{
+    const {record, data} = reader;
+    const passage = data.chapters[record.chapter].paragraphs.join('').slice(record.offset);
+    return [record.revision, record.chapter, passage.startsWith('그로티우스는'), record.note,
+      record.marks.length, record.marks[0].offset === record.offset, reader.markIndex];
+  });
+  const expected = [2,5,true,'소수의 동의',1,true,0];
+  assert.deepEqual(await migrated(),expected,'새 번역에서 같은 대목에 복귀');
+  await action('read-shelf').click();
+  await p.reload();
+  await shelf();
+  await open('contract');
+  assert.deepEqual(await migrated(),expected,'오프라인 재진입 시 중복 변환 방지');
+  await action('read-shelf').click();
   await open('peace');
   await touch(.87);
   assert.deepEqual(await pos(),[0,1],'오른쪽 탭 한 번에 정확히 한 쪽');
