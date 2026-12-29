@@ -486,6 +486,7 @@
       cursor: pointer;
       text-align: center;
     }
+    [data-action="set-pick-qty"] { padding-inline:2px; white-space:nowrap; }
     .meal-pick-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
     .qty-stepper {
@@ -1157,7 +1158,7 @@
     }
     function serving(f, amount = f.g) {
       const scale = n => n * amount / 100;
-      return { foodId:f.id, name:foodLabel(f), g:amount, u:'배', wu:f.wu,
+      return { foodId:f.id, name:foodLabel(f), g:amount, u:'인분', wu:f.wu,
         cal:scale(f.cal), carbs:scale(f.carbs), protein:scale(f.protein),
         fat:scale(f.fat), sugar:scale(f.sugar), src:f.src, method:f.method, sourceDate:f.date };
     }
@@ -1673,7 +1674,8 @@
           wu = m[2].toLowerCase() === 'g' ? 'g' : 'ml';
         }
       }
-      const u = item.u || '개';
+      // 예전 즐겨찾기의 기준량과 영양값은 그대로 두고 표시 단위만 맞춘다.
+      const u = item.u === '배' ? '인분' : (item.u || '개');
       return { ...item, g, u, wu };
     }
 
@@ -3899,6 +3901,7 @@
       if (!f) return;
       const meal = ui.pickFoodMeal || getSmartMealType();
       const hasGram = f.g > 0;
+      const isServing = f.u === '인분';
       const wu = f.wu === 'ml' ? 'ml' : 'g';
       const m = calcPickMacros();
 
@@ -3920,7 +3923,7 @@
         <div class="qty-stepper">
           <button class="step-btn" data-action="step-pick-qty" data-delta="-1">-</button>
           <div style="position:relative;">
-            <input type="number" step="any" inputmode="decimal" aria-label="${f.foodId ? '섭취 배수' : '섭취 개수'}" min="0" class="input num" id="pickQtyInput" value="${foodAmount(ui.pickQty)}" data-input="pick-qty" style="text-align:center;font-weight:800;padding-right:36px;" />
+            <input type="number" step="any" inputmode="decimal" aria-label="${isServing ? '섭취량 (인분)' : '섭취 개수'}" min="0" class="input num" id="pickQtyInput" value="${foodAmount(ui.pickQty)}" data-input="pick-qty" style="text-align:center;font-weight:800;padding-right:44px;" />
             <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:13px;font-weight:700;">${esc(f.u || '개')}</span>
           </div>
           <button class="step-btn" data-action="step-pick-qty" data-delta="1">+</button>
@@ -3951,10 +3954,10 @@
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-          <label class="label" style="margin:0;">${f.foodId ? '1배 = ' + foodAmount(f.g) + wu : '수량 / 무게'}</label>
+          <label class="label" style="margin:0;">${isServing && hasGram ? '1인분 = ' + foodAmount(f.g) + wu : '수량 / 무게'}</label>
           ${hasGram ? `
             <div class="seg-tabs" style="margin:0;">
-              <button class="seg-btn ${ui.pickMode === 'count' ? 'active' : ''}" style="padding:5px 11px;font-size:12px;" data-action="set-pick-mode" data-mode="count">${f.foodId ? '배수' : '개수 (' + esc(f.u || '개') + ')'}</button>
+              <button class="seg-btn ${ui.pickMode === 'count' ? 'active' : ''}" style="padding:5px 11px;font-size:12px;" data-action="set-pick-mode" data-mode="count">${isServing ? '인분' : '개수 (' + esc(f.u || '개') + ')'}</button>
               <button class="seg-btn ${ui.pickMode === 'gram' ? 'active' : ''}" style="padding:5px 11px;font-size:12px;" data-action="set-pick-mode" data-mode="gram">${wu === 'ml' ? '용량' : '무게'} (${wu})</button>
             </div>
           ` : ''}

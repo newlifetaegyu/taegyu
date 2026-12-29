@@ -57,7 +57,12 @@ test('검색량·즐겨찾기·식단 세트 환산과 이전 기록 보존', ()
   click('fav-db-food',{fid,amount:'150'});
   const favorite = run('state.diet.presets.at(-1)');
   assert.equal(favorite.g,150);
+  assert.equal(favorite.u,'인분');
+  // 이전 버전에서 저장한 즐겨찾기를 열어도 기존 분량을 따른다.
+  favorite.u='배';
   click('pick-preset-food',{pid:favorite.id});
+  assert.equal(run('ui.pickFoodItem.u'),'인분');
+  assert.equal(favorite.u,'배');
   assert.equal(run('calcPickMacros().cal'),191);
   click('set-pick-mode',{mode:'gram'});
   input({dataset:{input:'pick-gram'},value:'100'});
