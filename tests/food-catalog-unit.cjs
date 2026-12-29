@@ -89,6 +89,89 @@ test('검색량·즐겨찾기·식단 세트 환산과 이전 기록 보존', ()
   assert.ok(run('isValidBackupPayload(state)'));
 });
 
+test('예전 식단을 반으로 줄인 뒤 다시 늘려도 원래 영양값과 날짜를 유지한다', () => {
+  const {run,click,input,localStorage} = harness({[storage]:JSON.stringify(fixture)});
+  click('nav-tab',{tab:'diet'});
+  run('state.diet.selectedDate="2026-12-10"');
+  const item = () => JSON.parse(localStorage.getItem(storage)).diet.logs['2026-12-10'][0];
+  click('edit-meal',{id:'ml_t1'});
+  click('set-pick-mode',{mode:'gram'});
+  assert.equal(run('ui.pickGram'),210);
+  input({dataset:{input:'pick-gram'},value:'105'});
+  click('confirm-pick-food');
+  assert.deepEqual([item().name,item().cal,item().protein],['백미밥 0.5공기 (105g)',157,2.8]);
+  click('edit-meal',{id:'ml_t1'});
+  click('set-pick-mode',{mode:'count'});
+  assert.equal(run('ui.pickQty'),0.5);
+  click('set-pick-qty',{qty:'1'});
+  run('state.diet.selectedDate="2026-12-11"');
+  click('confirm-pick-food');
+  const {portion,...rest} = item();
+  assert.deepEqual(rest,fixture.diet.logs['2026-12-10'][0]);
+  assert.equal(portion.g,210);
+  assert.ok(run('isValidBackupPayload(state)'));
+  assert.equal(run('state.diet.logs["2026-12-10"][0].portion.qty=0; isValidBackupPayload(state)'),false);
+  click('edit-meal',{id:'ml_t2'});
+  assert.equal(run('ui.pickFoodItem.g'),0);
+  assert.equal(run('ui.pickFoodItem.u'),'인분');
+  click('set-pick-qty',{qty:'2'});
+  click('confirm-pick-food');
+  const eggs = JSON.parse(localStorage.getItem(storage)).diet.logs['2026-12-11'];
+  assert.deepEqual(eggs.map(e=>[e.name,e.cal]),[['삶은 계란 2개',150]]);
+});
+
+test('목록과 일치하는 예전 기록만 기준량을 복원하고, 다르면 그때의 영양값을 쓴다', () => {
+  const {run,click} = harness();
+  click('nav-tab',{tab:'diet'});
+  const fid = run('foods().finder.search("햇반").items[0].id');
+  click('pick-db-food',{fid,amount:'105'});
+  click('confirm-pick-food');
+  const row = run('state.diet.logs[state.diet.selectedDate][0]');
+  delete row.portion;
+  click('edit-meal',{id:row.id});
+  assert.equal(run('ui.pickQty'),0.5);
+  assert.equal(run('ui.pickFoodItem.g'),210);
+  click('close-modal');
+  row.cal = 170;
+  click('edit-meal',{id:row.id});
+  assert.equal(run('ui.pickFoodItem.g'),105);
+  click('set-pick-qty',{qty:'2'});
+  click('confirm-pick-food');
+  const changed = run('state.diet.logs[state.diet.selectedDate][0]');
+  assert.equal(changed.cal,340);
+  assert.match(changed.name,/햇반 \(210g\)$/);
+  assert.equal(changed.foodId,fid);
+});
+
+test('직접 입력한 음식 수정 시 즐겨찾기를 보존하고, 저장 실패 시 원래 기록으로 복구한다', () => {
+  const {run,click,field,input,localStorage} = harness();
+  click('nav-tab',{tab:'diet'});
+  field('mMealName','수제 만두');
+  field('mMealType','점심');
+  field('mMealQty',2);
+  for (const key of ['Cal','Carb','Pro','Fat','Sugar']) field('mMeal'+key,key==='Cal'?81:1).validity={badInput:false};
+  click('save-meal');
+  const rows = run('state.diet.logs[state.diet.selectedDate]');
+  const original = rows[0];
+  click('edit-meal',{id:original.id});
+  assert.equal(run('ui.pickQty'),2);
+  input({dataset:{input:'pick-qty'},value:'0'});
+  click('confirm-pick-food');
+  assert.equal(rows[0],original);
+  click('set-pick-qty',{qty:'3'});
+  const setItem = localStorage.setItem;
+  localStorage.setItem = () => { throw Error('저장 공간 부족'); };
+  click('confirm-pick-food');
+  assert.equal(rows[0],original);
+  assert.equal(run('ui.editingMeal.entry'),original);
+  localStorage.setItem = setItem;
+  click('confirm-pick-food');
+  assert.equal(rows.length,1);
+  assert.deepEqual([rows[0].name,rows[0].cal,rows[0].id],['수제 만두 3개',243,original.id]);
+  assert.equal(run('state.diet.presets.at(-1).cal'),81);
+  assert.equal(run('ui.editingMeal'),null);
+});
+
 test('둘러보기는 20개씩 표시하고 검색·분류 변경 시 처음으로 돌아간다', () => {
   const {run,click,read,input} = harness();
   click('nav-tab',{tab:'diet'});

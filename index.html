@@ -697,7 +697,11 @@
     .dt-meal-kcal { font-size: 14px; font-weight: 700; color: var(--primary); }
     .dt-meal-kcal.none { color: var(--text-muted); font-weight: 600; font-size: 13px; }
     .dt-food { display: flex; align-items: center; gap: 8px; padding: 10px 0 0; }
-    .dt-food-name { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dt-food-edit { display:flex; flex:1; min-width:0; min-height:44px; align-items:center; gap:8px; border:0; padding:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+    .dt-food-edit .ov-item-meta { display:block; overflow-wrap:anywhere; }
+    .dt-food-hint { color:var(--primary); font-size:12px; font-weight:700; flex-shrink:0; }
+    .dt-food-name { display:block; font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dt-food .dt-x { height:44px; }
     .dt-x { width: 44px; height: 36px; margin-right: -10px; display: grid; place-items: center; border: none; background: none; color: var(--text-muted); cursor: pointer; flex-shrink: 0; }
     .bg-cmp { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
     .wp-row { display: grid; grid-template-columns: 34px 1fr 26px; align-items: center; gap: 10px; padding: 6px 0; }
@@ -1388,6 +1392,7 @@
       liveSession: null,
       editingWorkoutId: null,
       pickFoodItem: null,
+      editingMeal: null,
       pickFoodMeal: getSmartMealType(),
       pickMode: 'count', // 'count' | 'gram'
       pickQty: 1,
@@ -1447,8 +1452,9 @@
       if ((schedule.repeats || []).some(r => !Array.isArray(r.days) || !Array.isArray(r.doneDates)
           || !r.doneDates.every(date) || r.days.some(d => !Number.isInteger(d) || d < 0 || d > 6))) return false;
       if (diet.goals && (!isPlainObject(diet.goals) || !numeric(diet.goals,nutrients))) return false;
-      if ((diet.combos || []).some(c => !items(c.items) || !c.items.every(i => numeric(i,nutrients)))) return false;
-      if (![...Object.values(diet.logs).flat(), ...(diet.presets || []), ...(diet.recipes || [])].every(m => numeric(m,nutrients))) return false;
+      const validFood = m => numeric(m,nutrients) && (m.portion == null || validPortion(m.portion));
+      if ((diet.combos || []).some(c => !items(c.items) || !c.items.every(validFood))) return false;
+      if (![...Object.values(diet.logs).flat(), ...(diet.presets || []), ...(diet.recipes || [])].every(validFood)) return false;
       if ((diet.bodyLogs || []).some(b => !date(b.date) || !numeric(b,['weight','muscle','fat']))) return false;
       if ((budget.fixedTemplates || []).some(t => !numeric(t,['day','amount']))) return false;
       if (budget.transactions.some(t => !numeric(t,['amount']))) return false;
@@ -1679,6 +1685,41 @@
       return { ...item, g, u, wu };
     }
 
+    // 반올림한 합계를 다시 곱하지 않도록, 기록 당시의 1회 기준값을 보관한다.
+    function mealPortion(f, qty, mode = 'count') {
+      const {name, g, u, wu, src, method, sourceDate, direct, original} = f;
+      return {name, g:Number(g) || 0, u, wu, src, method, sourceDate, direct, original, qty, mode,
+        cal:Number(f.cal || 0), carbs:Number(f.carbs || 0), protein:Number(f.protein || 0),
+        fat:Number(f.fat || 0), sugar:Number(f.sugar || 0)};
+    }
+    function validPortion(p) {
+      return isPlainObject(p) && typeof p.name === 'string' && typeof p.u === 'string'
+        && ['g','ml'].includes(p.wu) && (p.mode === 'count' || (p.mode === 'gram' && p.g > 0))
+        && Number.isFinite(p.qty) && p.qty > 0 && ['g','cal','carbs','protein','fat','sugar'].every(k =>
+          Number.isFinite(p[k]) && p[k] >= 0 && Number.isFinite(p[k] * p.qty));
+    }
+    function recordedPortion(entry) {
+      if (validPortion(entry.portion)) return entry.portion;
+      // 구버전에는 표시 이름과 합계만 있다. 식품과 영양값이 모두 일치할 때만 목록 기준량을 복원한다.
+      const name = String(entry.name || '');
+      const weight = name.match(/\s+\((\d+(?:\.\d+)?)\s*(g|ml|cc)\)$/i);
+      const row = entry.foodId && weight && foods().byId.get(entry.foodId);
+      if (row && weight[2].toLowerCase() === row.wu && name.slice(0,weight.index) === foodLabel(row)) {
+        const base = serving(row);
+        const qty = Number(weight[1]) / base.g;
+        if (qty > 0 && Object.entries(nutritionAt(base,qty)).every(([k,v]) => v === Number(entry[k]))) {
+          return mealPortion(base,qty);
+        }
+      }
+      const base = inferFoodMeta({...entry, name, u:'인분', original:true});
+      if (entry.foodId && weight) {
+        base.name = name.slice(0,weight.index);
+        base.g = Number(weight[1]);
+        base.wu = weight[2].toLowerCase() === 'g' ? 'g' : 'ml';
+      }
+      return mealPortion(base,1);
+    }
+
     function foodAmount(v) {
       return Number(Number(v).toFixed(4));
     }
@@ -1687,7 +1728,8 @@
       const ratio = mode === 'gram' && f.g ? gram / f.g : qty;
       const total = mode === 'gram' ? gram : qty * f.g;
       const unit = f.wu === 'ml' ? 'ml' : 'g';
-      if (f.foodId) return `${raw} (${foodAmount(total)}${unit})`;
+      if (f.foodId && f.g) return `${raw} (${foodAmount(total)}${unit})`;
+      if (f.direct && !f.g) return ratio === 1 ? raw : `${raw} ${foodAmount(ratio)}개`;
       if (ratio === 1 && mode === 'count') return raw;
       // 기준 무게·개수의 숫자만 바꿔 상품명이나 '작은' 등의 설명을 보존한다.
       let changedCount = false, changedWeight = false;
@@ -2732,11 +2774,14 @@
                   </div>
                   ${mLogs.map(item => `
                     <div class="dt-food">
-                      <div style="min-width:0;flex:1;">
-                        <div class="dt-food-name">${esc(item.name)}</div>
-                        <div class="ov-item-meta num">${item.cal} kcal · 탄 ${item.carbs} · 단 ${item.protein} · 지 ${item.fat}</div>
-                      </div>
-                      <button class="dt-x" data-action="del-meal" data-id="${item.id}" aria-label="삭제">${ic('x', 'ic-sm')}</button>
+                      <button type="button" class="dt-food-edit" data-action="edit-meal" data-id="${esc(item.id)}" aria-label="${esc(item.name)} 분량 수정">
+                        <span style="min-width:0;flex:1;">
+                          <span class="dt-food-name">${esc(item.name)}</span>
+                          <span class="ov-item-meta num">${item.cal} kcal · 탄 ${item.carbs} · 단 ${item.protein} · 지 ${item.fat}</span>
+                        </span>
+                        <span class="dt-food-hint">수정</span>
+                      </button>
+                      <button type="button" class="dt-x" data-action="del-meal" data-id="${esc(item.id)}" aria-label="${esc(item.name)} 삭제">${ic('x', 'ic-sm')}</button>
                     </div>
                   `).join('')}
                 </div>
@@ -3819,6 +3864,8 @@
       sheet.focus({preventScroll:true});
     }
     function closeModal(value = null) {
+      ui.editingMeal = null;
+      ui.pickFoodItem = null;
       const layer = document.getElementById('modalBackdrop');
       if (layer.classList.contains('open')) {
         layer.querySelector('[data-bc-panel="archive"]')?.reset();
@@ -3937,7 +3984,7 @@
 
       openModal(`
         <div class="modal-head">
-          <h3 class="modal-title">식단 추가</h3>
+          <h3 class="modal-title">${ui.editingMeal ? '식단 수정' : '식단 추가'}</h3>
           <button class="pill-btn sm" data-action="close-modal">닫기</button>
         </div>
         <div style="padding:14px;border-radius:16px;background:var(--surface-2);margin-bottom:14px;">
@@ -3946,6 +3993,7 @@
             ${m.cal} kcal <span style="color:var(--text-sub);font-weight:600;">· 탄 ${m.carbs} · 단 ${m.protein} · 지 ${m.fat} · 당 ${m.sugar}g</span>
           </div>
           ${sourceInfo(f)}
+          ${f.original ? '<div class="ov-item-meta">처음 기록한 양을 1인분으로 계산해요.</div>' : ''}
         </div>
 
         <label class="label">끼니</label>
@@ -3954,7 +4002,7 @@
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
-          <label class="label" style="margin:0;">${isServing && hasGram ? '1인분 = ' + foodAmount(f.g) + wu : '수량 / 무게'}</label>
+          <label class="label" style="margin:0;">${hasGram ? '1' + esc(f.u || '개') + ' = ' + foodAmount(f.g) + wu : '섭취량 (' + esc(f.u || '개') + ')'}</label>
           ${hasGram ? `
             <div class="seg-tabs" style="margin:0;">
               <button class="seg-btn ${ui.pickMode === 'count' ? 'active' : ''}" style="padding:5px 11px;font-size:12px;" data-action="set-pick-mode" data-mode="count">${isServing ? '인분' : '개수 (' + esc(f.u || '개') + ')'}</button>
@@ -3965,7 +4013,7 @@
 
         ${amountControls}
 
-        <button class="pill-btn primary" style="width:100%;height:46px;font-size:15px;margin-top:6px;" data-action="confirm-pick-food">${meal}에 추가</button>
+        <button class="pill-btn primary" style="width:100%;height:46px;font-size:15px;margin-top:6px;" data-action="confirm-pick-food">${ui.editingMeal ? '수정 저장' : meal + '에 추가'}</button>
       `);
     }
 
@@ -4959,24 +5007,33 @@
           return el.validity.badInput || Number(el.value) < 0 || !Number.isFinite(Number(el.value) * qty * 10);
         })) return showToast('영양 정보에 0 이상 숫자를 입력해 주세요');
         const rawName = document.getElementById('mMealName').value.trim();
-        const cal = Math.round((Number(document.getElementById('mMealCal').value) || 0) * qty);
-        const carbs = Math.round((Number(document.getElementById('mMealCarb').value) || 0) * qty * 10) / 10;
-        const protein = Math.round((Number(document.getElementById('mMealPro').value) || 0) * qty * 10) / 10;
-        const fat = Math.round((Number(document.getElementById('mMealFat').value) || 0) * qty * 10) / 10;
-        const sugar = Math.round((Number(document.getElementById('mMealSugar').value) || 0) * qty * 10) / 10;
         if (!rawName) return showToast('음식명 입력');
-        const name = qty === 1 ? rawName : `${rawName} ${qty}개`;
-        const dStr = state.diet.selectedDate;
-        if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
-        state.diet.logs[dStr].push({ id: 'ml_' + Date.now(), mealType, name, cal, carbs, protein, fat, sugar });
-        state.diet.selectedMealTypeForPreset = mealType;
         // 직접 입력한 음식은 '자주 먹는 음식'에 1개 기준으로 기억해 두고, 다음에 같은 값으로 넣게 한다
         const per = id => Number(document.getElementById(id).value) || 0;
         const known = state.diet.presets.find(p => !p.foodId && p.name === rawName);
         const vals = { cal: per('mMealCal'), carbs: per('mMealCarb'), protein: per('mMealPro'), fat: per('mMealFat'), sugar: per('mMealSugar') };
+        const portion = mealPortion(inferFoodMeta({name:rawName, direct:true, ...vals}), qty);
+        const name = formatScaledFoodName(portion, 'count', qty, portion.g);
+        const dStr = state.diet.selectedDate;
+        if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
+        state.diet.logs[dStr].push({ id:'ml_' + Date.now(), mealType, name, portion, ...nutritionAt(portion,qty) });
+        state.diet.selectedMealTypeForPreset = mealType;
         if (known) Object.assign(known, vals);
         else state.diet.presets.push({ id: 'pr_' + Date.now(), name: rawName, g: 0, u: '개', wu: 'g', ...vals });
         saveState(known ? '추가됨' : '추가됨 · 자주 먹는 음식에 기억함'); closeModal(); render(); return;
+      }
+      if (action === 'edit-meal') {
+        const date = state.diet.selectedDate;
+        const entry = state.diet.logs[date]?.find(item => item.id === target.dataset.id);
+        if (!entry) return showToast('수정할 기록을 찾지 못했어요');
+        const portion = recordedPortion(entry);
+        ui.editingMeal = {date, entry};
+        ui.pickFoodItem = {...portion, foodId:entry.foodId};
+        ui.pickFoodMeal = entry.mealType;
+        ui.pickMode = portion.mode;
+        ui.pickQty = portion.qty;
+        ui.pickGram = portion.qty * portion.g;
+        return openFoodPickModal();
       }
       if (action === 'del-meal') {
         const dStr = state.diet.selectedDate;
@@ -5050,17 +5107,30 @@
         const m = calcPickMacros();
         if (m.ratio <= 0 || !Object.values(m).every(Number.isFinite)) return showToast('수량 또는 무게 입력');
         const mealType = ui.pickFoodMeal || getSmartMealType();
-        const dStr = state.diet.selectedDate;
-        if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
-        state.diet.logs[dStr].push({
-          id: 'ml_' + Date.now(),
-          mealType,
+        const portion = mealPortion(f,m.ratio,ui.pickMode);
+        if (!validPortion(portion)) return showToast('수량 또는 무게를 확인해 주세요');
+        const changes = {
+          mealType, portion,
           ...(f.foodId ? { foodId:f.foodId } : {}),
           name: formatScaledFoodName(f, ui.pickMode, ui.pickQty, ui.pickGram),
           cal: m.cal, carbs: m.carbs, protein: m.protein, fat: m.fat, sugar: m.sugar
-        });
+        };
+        if (ui.editingMeal) {
+          const {date,entry} = ui.editingMeal;
+          const rows = state.diet.logs[date];
+          const index = rows?.indexOf(entry) ?? -1;
+          if (index < 0) return showToast('원래 기록이 변경됐어요. 다시 열어 주세요');
+          rows[index] = {...entry,...changes};
+          if (!saveState('식단을 수정했어요')) {
+            rows[index] = entry;
+            return;
+          }
+          closeModal(); render(); return;
+        }
+        const dStr = state.diet.selectedDate;
+        if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
+        state.diet.logs[dStr].push({id:'ml_' + Date.now(), ...changes});
         state.diet.selectedMealTypeForPreset = mealType;
-        ui.pickFoodItem = null;
         ui.foodSearch = ''; ui.foodCat = '전체'; ui.browseFoods = false; ui.foodPage = 0;
         saveState(`${mealType} 추가됨`); closeModal(); render(); return;
       }
@@ -5104,6 +5174,7 @@
         const items = ui.comboDraftItems.map(it => ({
           name: formatScaledFoodName(it.base, 'count', it.qty, it.base.g),
           foodId: it.base.foodId,
+          portion: mealPortion(it.base,it.qty),
           ...nutritionAt(it.base,it.qty)
         }));
         state.diet.combos.push({ id: 'cb_' + Date.now(), name, items });
