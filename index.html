@@ -26,7 +26,7 @@
       --border-strong: rgba(255, 255, 255, 0.13);
       --text: #F4F5F7;
       --text-sub: #9EA4B0;
-      --text-muted: #6B7280;
+      --text-muted: #929CAB;
       --primary: #3182F6;
       --primary-soft: rgba(49, 130, 246, 0.15);
       --green: #00C896;
@@ -55,7 +55,7 @@
       --border-strong: rgba(25, 31, 40, 0.13);
       --text: #191F28;
       --text-sub: #4E5968;
-      --text-muted: #8B95A1;
+      --text-muted: #5F6978;
       --primary: #3182F6;
       --primary-soft: rgba(49, 130, 246, 0.10);
       --green: #03B26C;
@@ -762,6 +762,161 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.has-undo { pointer-events: auto; display: flex; align-items: center; gap: 14px; padding: 6px 6px 6px 18px; }
     .toast-undo { height: 34px; padding: 0 12px; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #FFFFFF; font: inherit; font-weight: 800; cursor: pointer; }
+
+    /* 작은 화면과 키보드 사용자 */
+    .tab-btn { font-size: 12.5px; color: var(--text-sub); }
+    .tab-btn.active { color: var(--text); }
+    .icon-btn { min-width: 44px; min-height: 44px; }
+    .pill-btn, .seg-btn, button.ov-more, .toast-undo { min-height: 44px; }
+    .pill-btn.sm { min-height: 40px; font-size: 13px; }
+    .modal-head .pill-btn, .dialog-actions button { min-height: 44px; flex-shrink: 0; }
+    .modal-head { gap: 10px; }
+    .modal-sheet { max-height: 90dvh; overscroll-behavior: contain; }
+    .modal-sheet input, .modal-sheet select, .field, .grid-2 > *, .ov-row > * { min-width: 0; }
+    .field input[type="date"], .field input[type="time"] { max-width:100%; }
+    .drawer-dismiss { position:absolute; top:16px; right:14px; font-size:22px; }
+    .drawer { overscroll-behavior: contain; }
+    body:has(.drawer.open), body:has(.modal-backdrop.open) { overflow:hidden; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    #modalSheet:focus, #appMain:focus { outline:none; }
+    .toast { max-width: calc(100% - 24px); white-space: normal; text-align:center; overflow-wrap:anywhere; }
+    .ov-item-text, .ov-hint, .stat-val, .feed-title, .feed-meta, .dialog-desc, .modal-title { overflow-wrap:anywhere; }
+    .ov-item-text { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+    .ov-item-meta, .ov-more { flex-shrink:0; }
+    .ov-greet { padding-bottom: 15px; }
+    .ov-greet .ov-more { min-width: 55px; }
+    .ov-greet .ov-date { margin-bottom: 6px; }
+    .ov-more { color:var(--text-sub); }
+    .ov-hero { padding: 17px; }
+    .ov-macros { margin-top:15px; padding-top:13px; }
+    .week-link, .live-resume { color: var(--text); font:inherit; cursor:pointer; text-align:left; width:100%; }
+    .week-values { display:block; color:var(--text-sub); margin:8px 0 0; font-size:14px; line-height:1.6; }
+    .live-resume { display:flex; align-items:center; gap:12px; background:var(--primary-soft); border-color:var(--primary-soft); }
+    .live-resume > svg, .live-resume > span:last-child { color:var(--primary); }
+    .live-resume small { display:block; margin-top:5px; color:var(--text-sub); font-size:13px; }
+    .live-resume > span:last-child { margin-left:auto; display:flex; align-items:center; gap:2px; flex-shrink:0; }
+    .wide-action { width:100%; margin-top:14px; }
+    #homeSort .ov-item:first-child button { visibility:hidden; }
+    .storage-issue:not([hidden]) { min-height:0; background:var(--amber-soft); display:flex; align-items:center; gap:6px; padding:10px 12px; font-size:13px; }
+    .storage-issue button { flex-shrink:0; padding:0 9px; }
+    .backup-note { font-size:14px; line-height:1.55; color:var(--text-sub); }
+    .backup-note.warn { background:var(--amber-soft); color:var(--text); border-radius:12px; padding:12px; margin:0 0 6px; }
+    .review-summary h2 { margin:0; }
+    .review-summary p, .review-label, .review-metric .stat-hint { color:var(--text-sub); font-size:13px; line-height:1.55; }
+    .review-summary p { margin:8px 0 0; }
+    .review-summary summary { padding:12px 0; font-size:14px; cursor:pointer; color:var(--primary); }
+    .review-summary { padding-bottom:9px; }
+    .review-label { margin:0 0 8px 4px; }
+    .review-metric { margin-bottom:0; padding:15px; }
+    .review-metric .stat-val { font-size:clamp(17px,5vw,22px); margin:6px 0; }
+    .review-question { display:block; margin-top:17px; color:var(--text-sub); font-size:14px; }
+    .review-question textarea { display:block; margin-top:6px; min-height:82px; line-height:1.5; resize:vertical; }
+    .month-trend { display:grid; grid-template-columns:repeat(6,1fr); gap:5px; margin:8px 0; }
+    .month-trend div { display:grid; align-content:end; text-align:center; gap:5px; font-size:12px; color:var(--text-sub); }
+    .month-trend.quarter { grid-template-columns:repeat(3, 1fr); }
+    .month-trend.quarter > div:nth-child(-n+3) { display:none; }
+    .month-trend.quarter span { max-width:40px; }
+    .month-trend strong { color:var(--text); font-size:14px; }
+    .month-trend span { width:60%; justify-self:center; border-radius:5px; background:var(--primary); }
+    @media(max-width:374px){
+      .container { padding-inline:11px; }
+      .topbar-inner { padding-inline:10px; }
+      .topbar-clock { display:none; }
+      .ov-macros { gap:6px; }
+      .ov-macro-val { font-size:14px; }
+      .ov-mini, .review-metric { padding:13px; }
+      .ov-mid { font-size:20px; }
+      .live-resume { padding:14px 10px; gap:7px; font-size:14px; }
+      .review-question textarea { font-size:16px; }
+      .modal-sheet { padding-inline:13px; }
+    }
+
+    .bc-add-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bc-add-row > *, [data-bc-panel] .field { min-width: 0; }
+    [data-bc-panel] .field { display: grid; gap: 6px; margin: 10px 0; font-size: 14px; }
+    [data-bc-panel] [role="status"] { color: var(--text); }
+    .bc-lock .bc-note { font-size: 13px; color: var(--text-sub); max-width: 342px; margin: 8px auto; }
+    .bc-key { aspect-ratio: 1; height: auto; }
+    .bc-pad { grid-template-columns: repeat(3, minmax(0, 74px)); }
+    .bc-memo[aria-invalid] { border-color: var(--red); }
+    @media (max-height: 770px) {
+      .bc-pad { grid-template-columns: repeat(3, minmax(0, 58px)); gap: 9px 20px; }
+      .bc-lock { padding-top: 10px; }
+      .bc-dots { margin: 16px 0; }
+    }
+
+    /* 식단 선택·주간 체중 */
+    .dt-search-line { display:flex; gap:8px; margin:10px 0 0; }
+    .dt-search-line input { flex:1; min-width:0; }
+    .dt-search-line button, .dt-meal-name, .dt-copy, .dt-search .pill-btn, .dt-recent .rt-chip, .meal-pick-btn, [data-action="set-pick-mode"].seg-btn { min-height:44px; }
+    .dt-meal-name { display:inline-flex; align-items:center; gap:6px; color:var(--text); padding:0 10px 0 0; background:none; border:none; }
+    .dt-meal-name .ic { color:var(--primary); }
+    .dt-copy { width:100%; }
+    #foodFilters[hidden] { display:none; }
+    #foodDbList { max-height:min(380px,42dvh); overflow-y:auto; }
+    #foodDbList:not(:empty), .dt-search .ov-hint { margin-top:12px; }
+    .dt-recent { display:flex; overflow-x:auto; padding-top:8px; gap:8px; }
+    .dt-recent .rt-chip { flex:none; max-width:90%; text-align:left; overflow-wrap:anywhere; white-space:normal; }
+    .dt-weight { padding:14px; margin-bottom:12px; background:var(--surface-2); border-radius:16px; }
+    .dt-weight strong { font-size:24px; display:block; margin:4px 0; }
+
+    /* 운동 기록 */
+    .wo-duration { display:flex; gap:8px; align-items:center; margin-top:12px; }
+    .wo-duration input { width:108px; }
+    .live-set-grid { grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 44px 48px; gap:5px; }
+    .live-set-grid>* { min-width:0; overflow-wrap:anywhere; }
+    .live-set-grid .set-input { height:44px; padding:0 1px; appearance:textfield; }
+    .live-set-grid .set-input::-webkit-inner-spin-button { appearance:none; }
+    .live-set-grid .set-check, .live-set-grid .wo-remove-set { width:44px; height:44px; }
+    .wo-remove-set { display:grid; place-items:center; justify-self:end; border:none; background:transparent; color:var(--text-sub); }
+    .wo-remove-set:active { color:var(--red); }
+    .wo-trends { padding-bottom:8px; }
+    .wo-trends summary { font-size:14px; color:var(--primary); padding:12px 0; cursor:pointer; }
+    .wo-trend { display:flex; align-items:flex-end; padding:10px 0; overflow-x:auto; gap:6px; }
+    .wo-trend>div { flex:1 0 44px; font-size:12px; color:var(--text-sub); display:grid; justify-items:center; gap:5px; }
+    .wo-trend i { width:22px; background:var(--primary); border-radius:5px; }
+    .wo-trend span:first-child { color:var(--text); }
+    .wo-ex-title,.wo-ex-name,.wo-ex-list,.dt-search .feed-title { overflow-wrap:anywhere; }
+    [data-action="edit-ex-note"] { height:auto; min-height:40px; white-space:normal; overflow-wrap:anywhere; }
+    [data-action="cycle-rest-target"] { flex-shrink:0; }
+    @media (max-width:380px) {
+      .live-set-grid { grid-template-columns:20px minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr) 44px 46px; gap:3px; }
+      .live-set-grid .set-input { font-size:16px; }
+      [data-action="set-pick-mode"].seg-btn { padding-inline:6px !important; }
+    }
+
+    /* 가계부와 일정 */
+    .balance-month { margin-top: 14px; }
+    .balance-month > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 14px; }
+    .balance-month span { overflow-wrap: anywhere; }
+    .balance-month strong { white-space: nowrap; }
+    .balance-month .bar-track { margin-top: 5px; height: 6px; }
+    .cal-grid button.cal-day { color: var(--text); font-family: inherit; min-width: 0; }
+    .cal-grid .cal-tag { font-size: 11px; }
+    .agenda-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+    .agenda-header .month-nav, .agenda-header .seg-tabs { margin-bottom: 0; gap: 3px; }
+    .agenda-header .month-nav { margin-right: auto; }
+    .agenda-header .seg-btn { min-width: 38px; padding: 8px; }
+    .agenda-header .pill-btn { min-height: 42px; }
+    .agenda-add { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 7px; margin: 8px 0 10px; }
+    .agenda-add input { min-width: 0; }
+    .agenda-add .pill-btn { min-height: 46px; padding-inline: 13px; white-space: nowrap; }
+    .agenda-task.feed-row { padding: 4px 6px 4px 12px; gap: 4px; }
+    .agenda-task .dt-x { margin: 0; height: 44px; }
+    .agenda-toggle { display: flex; flex: 1; min-width: 0; text-align: left; gap: 10px; align-items: center; min-height: 46px; font: inherit; padding: 4px 0; background: none; border: none; color: var(--text); cursor: pointer; }
+    .agenda-toggle .set-check { width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; }
+    .agenda-text { overflow-wrap: anywhere; }
+    .agenda-checked { color: var(--text-sub); text-decoration: line-through; }
+    .agenda-frequency { color: var(--primary); display: flex; align-items: center; gap: 4px; }
+    .agenda-origin { color: var(--amber); display: block; }
+    .agenda-done summary { cursor: pointer; padding-block: 12px; color: var(--text-sub); }
+    @media (max-width: 374px) {
+      .agenda-header .month-label { font-size: 15px; min-width: 0; }
+      .agenda-header .seg-btn { min-width: 30px; }
+      .agenda-header .pill-btn { padding-inline: 8px; }
+      .agenda-add .pill-btn { padding-inline: 9px; }
+      .agenda-add .pill-btn svg { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -774,21 +929,27 @@
       <div class="topbar-right">
         <span class="topbar-clock num" id="topbarClock"></span>
         <button class="icon-btn" data-action="toggle-theme" id="themeBtn" aria-label="테마"></button>
-        <button class="pill-btn" data-action="open-backup-modal" id="backupTopBtn"></button>
+        <button class="pill-btn" data-action="open-backup-modal" id="backupTopBtn" aria-label="백업"></button>
       </div>
     </div>
   </header>
 
   <div class="drawer-backdrop" id="drawerBackdrop" data-action="close-drawer"></div>
-  <aside class="drawer" id="drawer" aria-label="전체 메뉴">
+  <aside inert class="drawer" id="drawer" aria-label="전체 메뉴">
     <div class="drawer-brand">
       <div class="drawer-eyebrow"><span class="hero-badge-dot"></span> GROWTH JOURNAL</div>
       <h2 class="drawer-title">허태규 성장일지</h2>
     </div>
+    <button class="icon-btn drawer-dismiss" data-action="close-drawer" aria-label="메뉴 닫기">×</button>
     <nav class="nav-list" id="drawerNav"></nav>
   </aside>
 
-  <main class="container" id="appMain"></main>
+  <div id="storageIssue" class="container storage-issue" role="alert" hidden>
+    <span id="storageDetails"></span>
+    <button type="button" class="pill-btn" data-action="open-backup-modal">백업</button>
+    <button type="button" class="pill-btn" id="retryStorage" data-action="retry-storage">다시 저장</button>
+  </div>
+  <main class="container" id="appMain" tabindex="-1"></main>
 
   <nav class="tabbar" id="tabbar" aria-label="주요 화면"></nav>
 
@@ -865,11 +1026,23 @@
     const STORAGE_KEY = 'heo_taegyu_growth_journal_v4';
     const LEGACY_KEYS = ['heo_taegyu_growth_journal_v3', 'heo_taegyu_growth_journal_v2', 'heo_taegyu_growth_journal_v1'];
 
+    const storageIssues = new Map();
+    let unreadableJournal = null;
+    function storageIssue(key, message) {
+      if (storageIssues.get(key) === message) return;
+      if (message) storageIssues.set(key, message); else storageIssues.delete(key);
+      const bar = document.getElementById('storageIssue');
+      bar.hidden = !storageIssues.size;
+      document.getElementById('storageDetails').textContent = [...storageIssues.values()].join(' ');
+      document.getElementById('retryStorage').hidden = !!unreadableJournal;
+    }
     const safeStorage = (() => {
       const mem = {};
       return {
         getItem(k) {
-          try { const v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+          try { const v = window.localStorage.getItem(k); if (v !== null) return v; } catch (e) {
+            storageIssue('read', '이 브라우저에서 저장소에 접근할 수 없어요. 창을 닫기 전에 백업하세요.');
+          }
           return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
         },
         setItem(k, v) {
@@ -892,7 +1065,7 @@
           filterCategory: '전체',
           filterCostType: '전체',
           searchQuery: '',
-          assetGoal: 20000000,
+          assetGoal: 0,
           monthBudget: 0, // 한 달 지출 예산 (0이면 안 정함)
           accounts: [],
           transactions: [],
@@ -945,14 +1118,17 @@
       liveSync();
     }
     function liveSave() {
+      if (window.__resetting) return;
       try {
         if (ui.liveSession) {
           liveSync();
-          safeStorage.setItem(LIVE_KEY, JSON.stringify({ session: ui.liveSession, editingWorkoutId: ui.editingWorkoutId, date: state.workout.selectedDate }));
+          const ok = safeStorage.setItem(LIVE_KEY, JSON.stringify({ session: ui.liveSession, editingWorkoutId: ui.editingWorkoutId, date: ui.liveSession.date }));
+          storageIssue('live', ok ? '' : '운동 임시 저장 실패. 화면을 닫지 말고 저장 공간을 확인하세요.');
         } else {
           window.localStorage.removeItem(LIVE_KEY);
+          storageIssue('live', '');
         }
-      } catch (e) {}
+      } catch (e) { storageIssue('live', '운동 임시 기록을 저장하거나 정리하지 못했어요.'); }
     }
     function liveRestore() {
       try {
@@ -1018,8 +1194,48 @@
       Object.keys(val).forEach(k => { if (!UNSAFE_KEYS.has(k)) out[k] = stripUnsafeKeys(val[k]); });
       return out;
     }
-    function isValidBackupPayload(val) {
-      return isPlainObject(val) && ['budget', 'schedule', 'diet', 'workout', 'review'].some(k => isPlainObject(val[k]));
+    function isValidBackupPayload(data) {
+      if (!isPlainObject(data) || !['budget','schedule','diet','workout'].every(k => isPlainObject(data[k]))) return false;
+      const items = rows => Array.isArray(rows) && rows.every(isPlainObject);
+      const validId = id => typeof id === 'number' || (typeof id === 'string' && /^[\w.:-]+$/.test(id));
+      const validTree = (obj, depth = 0) => {
+        if (!obj || typeof obj !== 'object') return true;
+        if (depth > 20) return false;
+        return Object.entries(obj).every(([key,v]) => !UNSAFE_KEYS.has(key)
+          && (!/^(id|accountId|accId|fixedId)$/.test(key) || !v || validId(v)) && validTree(v,depth+1));
+      };
+      if (!validTree(data)) return false;
+      // 날짜·수량 등 화면에서 숫자로 취급하는 값과 중첩된 목록도 교체 전에 확인한다.
+      const numeric = (row, names) => names.every(k => row[k] == null ||
+        (['string','number'].includes(typeof row[k]) && Number.isFinite(Number(row[k]))));
+      const nutrients = ['cal','carbs','protein','fat','sugar','g'];
+      const {diet, workout, schedule, budget, review} = data;
+      if (!items(budget.transactions) || !items(schedule.todos) || !items(schedule.events)) return false;
+      const optional = [budget.accounts,budget.transfers,budget.fixedTemplates,budget.netWorthSnapshots,
+        diet.presets,diet.recipes,diet.bodyLogs,diet.combos,schedule.repeats,workout.routines,workout.customExercises];
+      if (!optional.every(rows => rows === undefined || items(rows))) return false;
+      const date = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
+        Number.isFinite(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
+      const logs = xs => isPlainObject(xs) && Object.entries(xs).every(([day, rows]) => date(day) && items(rows));
+      if (!logs(diet.logs) || !logs(workout.logs)) return false;
+      if (review && (!isPlainObject(review) || (review.notes && !isPlainObject(review.notes)))) return false;
+      if ([schedule.selectedDate,budget.selectedCalDate,diet.selectedDate,workout.selectedDate].some(d => d != null && !date(d))) return false;
+      if ([schedule.calendarMonth,budget.currentMonth,review?.currentMonth].some(m => m != null && !/^\d{4}-(0[1-9]|1[0-2])$/.test(m))) return false;
+      if ([...budget.transactions,...schedule.events,...schedule.todos].some(r => !date(r.date))) return false;
+      if ((schedule.repeats || []).some(r => !Array.isArray(r.days) || !Array.isArray(r.doneDates)
+          || !r.doneDates.every(date) || r.days.some(d => !Number.isInteger(d) || d < 0 || d > 6))) return false;
+      if (diet.goals && (!isPlainObject(diet.goals) || !numeric(diet.goals,nutrients))) return false;
+      if ((diet.combos || []).some(c => !items(c.items) || !c.items.every(i => numeric(i,nutrients)))) return false;
+      if (![...Object.values(diet.logs).flat(), ...(diet.presets || []), ...(diet.recipes || [])].every(m => numeric(m,nutrients))) return false;
+      if ((diet.bodyLogs || []).some(b => !date(b.date) || !numeric(b,['weight','muscle','fat']))) return false;
+      if ((budget.fixedTemplates || []).some(t => !numeric(t,['day','amount']))) return false;
+      if (budget.transactions.some(t => !numeric(t,['amount']))) return false;
+      if (schedule.events.some(t => t.time != null && typeof t.time !== 'string')) return false;
+      if (typeof budget.searchQuery !== 'undefined' && typeof budget.searchQuery !== 'string') return false;
+      if (typeof diet.recipeSearch !== 'undefined' && typeof diet.recipeSearch !== 'string') return false;
+      if ((workout.routines || []).some(r => !items(r.exercises))) return false;
+      return Object.values(workout.logs).every(rows => rows.every(w => numeric(w,['durationMin']) && items(w.exercises)
+        && w.exercises.every(ex => items(ex.sets) && ex.sets.every(st => numeric(st,['w','r'])))));
     }
 
     function mergeState(rawParsed) {
@@ -1078,8 +1294,20 @@
       if (!raw) {
         for (const lk of LEGACY_KEYS) { raw = safeStorage.getItem(lk); if (raw) break; }
       }
-      if (!raw) return mergeState(getDefaultState());
-      try { return mergeState(JSON.parse(raw)); } catch (e) { return mergeState(getDefaultState()); }
+      if (!raw) {
+        const initial = getDefaultState();
+        initial.diet.usesExampleGoals = true;
+        return initial;
+      }
+      try {
+        const decoded = JSON.parse(raw);
+        if (!isPlainObject(decoded) || !['schedule','diet','budget','workout','review'].some(k => isPlainObject(decoded[k]))) throw Error();
+        return mergeState(decoded);
+      } catch (e) {
+        unreadableJournal = raw;
+        storageIssue('read', '저장된 기록을 읽을 수 없어 덮어쓰기를 중지했어요. 원본을 내려받은 뒤 백업을 불러오세요.');
+        return getDefaultState();
+      }
     }
 
     let state = loadState();
@@ -1121,17 +1349,25 @@
       if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#101012' : '#F2F4F6');
     }
 
-    let _quotaWarned = false;
     function saveState(msg = '') {
-      if (window.__resetting) return;
-      const ok = safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (ok === false && !_quotaWarned) {
-        _quotaWarned = true;
-        showToast('저장 공간이 부족해요. JSON으로 백업해 주세요');
-        return;
+      if (window.__resetting) return false;
+      if (unreadableJournal) {
+        if (msg) showToast('원본을 보호 중이에요. 저장하지 못했어요');
+        return false;
       }
+      captureAccountMonth();
+      const ok = safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      storageIssue('journal', ok ? '' : '저장 실패. 창을 닫기 전에 백업하고 저장 공간을 확인하세요.');
+      const status = document.getElementById('noteStatus');
+      if (status) status.textContent = ok ? '저장됨' : '저장 실패';
+      if (!ok) {
+        showToast('저장하지 못했어요. 백업해 주세요');
+        return false;
+      }
+      storageIssue('read', '');
       if (msg && undoSnap.pending) { undoSnap.ready = undoSnap.pending; showToast(msg, true); }
       else if (msg) showToast(msg);
+      return true;
     }
 
     // 삭제 직전 상태를 잠깐 들고 있다가 '되돌리기'를 누르면 되살린다
@@ -1220,17 +1456,29 @@
       return { ...item, g, u, wu };
     }
 
+    function foodAmount(v) {
+      return Number(Number(v).toFixed(4));
+    }
     function formatScaledFoodName(f, mode, qty, gram) {
-      const baseName = String(f.name || '');
-      if (mode === 'gram' && f.g > 0) {
-        const cleaned = baseName.replace(/\s*\(\d+(?:\.\d+)?\s*(?:g|ml|cc)\)/i, '').replace(/\s+\d+(?:\.\d+)?\s*(?:g|ml|cc)\b/i, '').trim();
-        return `${cleaned} (${gram}${f.wu || 'g'})`;
-      }
-      if (qty === 1) return baseName;
-      if (/\b1(개|장|공기|그릇|팩|스쿱|토막|줄|캔|봉|잔|병|뚝배기|조각|마리|모|접시|큰술|인분)/.test(baseName)) {
-        return baseName.replace(/\b1(개|장|공기|그릇|팩|스쿱|토막|줄|캔|봉|잔|병|뚝배기|조각|마리|모|접시|큰술|인분)/, `${qty}$1`);
-      }
-      return `${baseName} × ${qty}${f.u || '개'}`;
+      const raw = String(f.name || '');
+      const ratio = mode === 'gram' && f.g ? gram / f.g : qty;
+      const total = mode === 'gram' ? gram : qty * f.g;
+      const unit = f.wu === 'ml' ? 'ml' : 'g';
+      if (ratio === 1 && mode === 'count') return raw;
+      // 기준 무게·개수의 숫자만 바꿔 상품명이나 '작은' 등의 설명을 보존한다.
+      let changedCount = false, changedWeight = false;
+      let name = raw.replace(/(\d+(?:\.\d+)?)\s*(g|ml|cc)\b/i, (match, n) => {
+        if (!f.g || Number(n) !== f.g) return match;
+        changedWeight = true;
+        return `${foodAmount(total)}${unit}`;
+      });
+      name = name.replace(/(^|\s)(\d+(?:\.\d+)?)(개|장|공기|그릇|팩|스쿱|토막|줄|캔|봉|잔|병|뚝배기|조각|마리|모|접시|큰술|인분|세트)/, (_, space, n, u) => {
+        changedCount = true;
+        return `${space}${foodAmount(Number(n) * ratio)}${u}`;
+      });
+      if (!changedCount && !changedWeight && ratio !== 1) name += ` × ${foodAmount(ratio)}${f.u || '개'}`;
+      if (f.g > 0 && !changedWeight) name += ` (${foodAmount(total)}${unit})`;
+      return name;
     }
 
     function calcPickMacros() {
@@ -1314,7 +1562,9 @@
     // 마지막 백업이 7일 넘었으면 화면 위에 알림 (나중에를 누르면 3일 동안 숨김)
     function backupBannerHtml() {
       const hasData = state.budget.transactions.length || Object.keys(state.diet.logs || {}).length || Object.keys(state.workout.logs || {}).length || state.schedule.events.length;
-      if (!hasData || ui.liveSession) return '';
+      const otherData = state.schedule.todos.length || state.schedule.repeats.length || state.diet.bodyLogs.length
+        || state.budget.accounts.length || Object.keys(state.review.notes).length;
+      if ((!hasData && !otherData) || ui.liveSession || storageIssues.size) return '';
       const DAY = 86400000, now = Date.now();
       const last = state.meta.lastBackupAt ? new Date(state.meta.lastBackupAt).getTime() : 0;
       if (last && now - last < 7 * DAY) return '';
@@ -1366,13 +1616,28 @@
       { id: 'body',     label: '바디체크', icon: 'lock' }
     ];
 
+    function setBackgroundInert(value) {
+      for (const node of document.querySelectorAll('.topbar, #appMain, #storageIssue, #tabbar')) node.inert = value;
+    }
     function openDrawer() {
-      document.getElementById('drawer').classList.add('open');
+      const drawer = document.getElementById('drawer');
+      document.getElementById('menuIconSlot').setAttribute('aria-expanded','true');
+      setBackgroundInert(true);
+      drawer.inert = false;
+      drawer.classList.add('open');
       document.getElementById('drawerBackdrop').classList.add('open');
+      drawer.querySelector('.nav-item.active, .nav-item')?.focus({preventScroll:true});
     }
     function closeDrawer() {
-      document.getElementById('drawer').classList.remove('open');
+      const drawer = document.getElementById('drawer');
+      if (!drawer.classList.contains('open')) return;
+      const menu = document.getElementById('menuIconSlot');
+      drawer.classList.remove('open');
+      drawer.inert = true;
+      setBackgroundInert(false);
       document.getElementById('drawerBackdrop').classList.remove('open');
+      menu.setAttribute('aria-expanded','false');
+      menu.focus({preventScroll:true});
     }
 
     function renderNavigation() {
@@ -1382,7 +1647,7 @@
       document.getElementById('backupTopBtn').innerHTML = `${ic('upload', 'ic-sm')} <span>백업</span>`;
       const tabs = [['overview', 'home', '홈'], ['diet', 'utensils', '식단'], ['workout', 'dumbbell', '운동'], ['schedule', 'calendar', '일정'], ['budget', 'wallet', '지출']];
       document.getElementById('tabbar').innerHTML = tabs.map(([id, icon, label]) => `
-        <button class="tab-btn ${state.activeTab === id ? 'active' : ''}" data-action="nav-tab" data-tab="${id}">${ic(icon)}<span>${label}</span></button>
+        <button class="tab-btn ${state.activeTab === id ? 'active' : ''}" data-action="nav-tab" data-tab="${id}" ${state.activeTab === id ? 'aria-current="page"' : ''}>${ic(icon)}<span>${label}</span></button>
       `).join('');
       document.getElementById('drawerNav').innerHTML = NAV_ITEMS.map(item => `
         <button class="nav-item ${item.id === state.activeTab ? 'active' : ''}" data-action="nav-tab" data-tab="${item.id}">
@@ -1422,6 +1687,7 @@
 
     function renderFoodDbListHtml() {
       const q = ui.foodSearch.trim().toLowerCase();
+      if (!q && ui.foodCat === '전체' && !ui.browseFoods) return '';
       const filteredFoods = FOOD_DB.filter(f => {
         if (ui.foodCat !== '전체' && f.cat !== ui.foodCat) return false;
         if (q && !f.name.toLowerCase().includes(q)) return false;
@@ -1438,7 +1704,7 @@
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
               <button class="pill-btn sm soft" data-action="pick-db-food" data-fid="${f.id}">선택</button>
-              <button class="icon-btn" style="width:32px;height:32px;color:${isFav ? 'var(--amber)' : 'var(--text-muted)'};" data-action="fav-db-food" data-fid="${f.id}">${ic('star', 'ic-sm', isFav)}</button>
+              <button class="icon-btn" style="width:32px;height:32px;color:${isFav ? 'var(--amber)' : 'var(--text-muted)'};" aria-label="${esc(f.name)} 즐겨찾기" aria-pressed="${isFav}" data-action="fav-db-food" data-fid="${f.id}">${ic('star', 'ic-sm', isFav)}</button>
             </div>
           </div>
         `;
@@ -1534,12 +1800,42 @@
     }
 
     // 7. TAB 1: DASHBOARD
+    const homeBlocks = { agenda: '오늘 할 일', food: '오늘 식단', stats: '운동 및 지출', week: '이번 주 요약' };
+    function homeOrder() {
+      const saved = Array.isArray(state.meta.homeOrder) ? state.meta.homeOrder : [];
+      const keys = Object.keys(homeBlocks);
+      return [...new Set([...saved.filter(k => keys.includes(k)), ...keys])];
+    }
+    function openHomeOrder() {
+      openModal(`<div class="modal-head"><h3 class="modal-title">홈 카드 순서</h3><button class="pill-btn sm" data-action="close-modal">닫기</button></div>
+        <p class="feed-meta">위로 누르면 카드가 한 칸씩 올라가요.</p>
+        <div id="homeSort">${homeOrder().map(key => `<div class="ov-item" data-home="${key}">
+          <span class="ov-item-text">${homeBlocks[key]}</span>
+          <button class="pill-btn" aria-label="${homeBlocks[key]} 위로" data-action="move-home">위로</button></div>`).join('')}</div>
+        <button class="pill-btn primary wide-action" data-action="save-home">순서 저장</button>`);
+    }
+    function homeWeek() {
+      const now = new Date(getTodayStr() + 'T12:00:00');
+      const days = [];
+      do {
+        days.push(`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`);
+        now.setDate(now.getDate()-1);
+      } while (now.getDay() !== 0);
+      const done = days.reduce((sum, day) => sum + repeatsForDate(day).filter(t => t.done).length,0)
+        + state.schedule.todos.filter(t => t.done && days.includes(t.date)).length;
+      const meals = days.filter(day => state.diet.logs[day]?.length).length;
+      const workouts = days.filter(day => state.workout.logs[day]?.length).length;
+      return `<button class="card tap week-link" data-action="nav-tab" data-tab="review" data-today="true">
+        <span class="ov-row"><span class="ov-sec">이번 주</span><span class="ov-more">월간 결산 ${ic('chevRight','ic-sm')}</span></span>
+        <span class="week-values">할 일 ${done}개 완료 · 운동 ${workouts}일 · 식단 ${meals}일</span>
+      </button>`;
+    }
     function renderOverview() {
-      const curYM = state.budget.currentMonth || getCurYm();
+      const curYM = getCurYm();
       const monthTx = state.budget.transactions.filter(t => (t.date || '').startsWith(curYM));
       const monthExpense = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
 
-      const selDate = state.schedule.selectedDate || getTodayStr();
+      const selDate = getTodayStr();
       const todayEvents = state.schedule.events.filter(e => e.date === selDate);
       const todayTodos = todosForDate(selDate).filter(t => !t.done);
       const todayScheduleCount = todayEvents.length + todayTodos.length;
@@ -1548,7 +1844,7 @@
       const todayKcal = todayMeals.reduce((s, m) => s + (Number(m.cal) || 0), 0);
       const todayPro = todayMeals.reduce((s, m) => s + (Number(m.protein) || 0), 0);
 
-      const allWoDates = Object.keys(state.workout.logs || {}).sort().reverse();
+      const allWoDates = Object.keys(state.workout.logs || {}).filter(d => d <= selDate).sort().reverse();
       let latestWo = null, latestWoDate = '';
       for (const d of allWoDates) {
         const list = state.workout.logs[d] || [];
@@ -1571,19 +1867,34 @@
       const todayWoVol = todayWos.reduce((s, w) => s + calcSessionVolume(w), 0);
       const todayWoSets = todayWos.reduce((s, w) => s + calcSessionSets(w), 0);
 
-      return `
-        <div class="ov-greet rise" style="--d:0">
-          <div class="ov-date">${dateLabelKo(getTodayStr())}</div>
-          <div class="ov-streak num">${ic('flame', 'ic-sm')} ${streak}일 연속 기록 중</div>
-        </div>
-
-        <section class="card ov-hero tap rise" style="--d:1" data-action="nav-tab" data-tab="diet">
+      const ls = ui.liveSession;
+      const blocks = {
+        agenda: `<section class="card rise" style="--d:1">
+          <div class="ov-row" style="margin-bottom:6px;">
+            <h3 class="ov-sec">오늘 할 일 <span class="num">${todayScheduleCount}</span></h3>
+            <button class="ov-more tap" data-action="nav-tab" data-tab="schedule" data-today="true">${todayScheduleCount ? '전체 보기' : '할 일 추가'} ${ic('chevRight', 'ic-sm')}</button>
+          </div>
+          ${todayEvents.slice(0,2).map(ev => `
+            <div class="ov-item">
+              <span class="ov-dot" style="background:var(--primary);"></span>
+              <span class="ov-item-text">${esc(ev.title)}</span>
+              ${ev.time ? `<span class="ov-item-meta num">${esc(ev.time)}</span>` : ''}
+            </div>`).join('')}
+          ${todayTodos.slice(0,4).map(td => `
+            <button class="ov-item ov-todo" data-action="toggle-todo" data-id="${esc(td.id)}">
+              <span class="ov-check"></span>
+              <span class="ov-item-text">${esc(td.text || td.title || '')}</span>
+              ${td.date && td.date < selDate ? `<span class="ov-item-meta" style="color:var(--amber);">미룬 일</span>` : ''}
+            </button>`).join('')}
+          ${todayScheduleCount ? '' : `<p class="ov-empty">오늘 남은 일이 없어요.</p>`}
+        </section>`,
+        food: `<section class="card ov-hero tap rise" role="button" tabindex="0" data-today="true" style="--d:2" data-action="nav-tab" data-tab="diet">
           <div class="ov-row">
             <span class="ov-label">오늘 먹은 칼로리</span>
             <span class="ov-more">식단 ${ic('chevRight', 'ic-sm')}</span>
           </div>
           <div class="ov-big num"><span data-count="${Math.round(todayKcal)}">${Math.round(todayKcal).toLocaleString()}</span><small>kcal</small></div>
-          <div class="ov-sub">${kcalLeft >= 0
+          <div class="ov-sub">${!todayMeals.length ? '첫 끼를 기록해 보세요' : state.diet.usesExampleGoals ? '식단에서 내 목표를 정해 보세요' : kcalLeft >= 0
             ? `목표까지 <b class="num">${kcalLeft.toLocaleString()}kcal</b> 남았어요`
             : `목표보다 <b class="num" style="color:var(--red);">${(-kcalLeft).toLocaleString()}kcal</b> 더 먹었어요`}</div>
           <div class="ov-track"><div class="ov-fill" style="width:${Math.min(100, kcalPct)}%;background:${kcalLeft >= 0 ? 'var(--primary)' : 'var(--red)'};"></div></div>
@@ -1595,10 +1906,9 @@
                 <div class="ov-track thin"><div class="ov-fill" style="width:${Math.min(100, m.goal ? m.cur / m.goal * 100 : 0)}%;background:${m.color};"></div></div>
               </div>`).join('')}
           </div>
-        </section>
-
-        <div class="grid-2 rise" style="--d:3">
-          <div class="card ov-mini tap" data-action="nav-tab" data-tab="workout">
+        </section>`,
+        stats: `<div class="grid-2 rise" style="--d:3">
+          <div class="card ov-mini tap" role="button" tabindex="0" data-today="true" data-action="nav-tab" data-tab="workout">
             <div class="ov-label">${todayWos.length ? '오늘 운동' : '최근 운동'}</div>
             ${todayWos.length ? `
               <div class="ov-mid num"><span data-count="${todayWoMin}">${todayWoMin}</span><small>분</small></div>
@@ -1607,11 +1917,11 @@
               <div class="ov-mid num">${daysSince(latestWoDate)}</div>
               <div class="ov-hint num">${calcSessionVolume(latestWo).toLocaleString()}kg · ${calcSessionSets(latestWo)}세트</div>
             ` : `
-              <div class="ov-mid">기록 없음</div>
-              <div class="ov-hint">첫 운동을 시작해 보세요</div>
+              <div class="ov-mid">${ui.liveSession ? '진행 중' : '기록 없음'}</div>
+              <div class="ov-hint">${ui.liveSession ? '작성 중인 운동이 있어요' : '첫 운동을 시작해 보세요'}</div>
             `}
           </div>
-          <div class="card ov-mini tap" data-action="nav-tab" data-tab="budget">
+          <div class="card ov-mini tap" role="button" tabindex="0" data-today="true" data-action="nav-tab" data-tab="budget">
             <div class="ov-label">이번 달 지출</div>
             <div class="ov-mid num"><span data-count="${Math.round(monthExpense)}">${Math.round(monthExpense).toLocaleString()}</span><small>원</small></div>
             <div class="ov-hint num">${livingAcc()
@@ -1620,28 +1930,20 @@
               ? (state.budget.monthBudget >= monthExpense ? `예산 ${won(state.budget.monthBudget - monthExpense)} 남음` : `<span style="color:var(--red);">예산 ${won(monthExpense - state.budget.monthBudget)} 초과</span>`)
               : `${monthTx.length}건`}</div>
           </div>
+        </div>`,
+        week: homeWeek()
+      };
+      return `<div class="ov-greet ov-row rise" style="--d:0">
+        <div><div class="ov-date">${dateLabelKo(selDate)}</div>
+          <div class="ov-streak num">${streak ? ic('flame','ic-sm') + ' ' + streak + '일 연속 기록 중' : '오늘 한 가지부터 시작해요'}</div>
         </div>
-
-        <section class="card rise" style="--d:4">
-          <div class="ov-row" style="margin-bottom:6px;">
-            <h3 class="ov-sec">오늘 할 일 <span class="num">${todayScheduleCount}</span></h3>
-            <button class="ov-more tap" data-action="nav-tab" data-tab="schedule">일정 ${ic('chevRight', 'ic-sm')}</button>
-          </div>
-          ${todayEvents.map(ev => `
-            <div class="ov-item">
-              <span class="ov-dot" style="background:var(--primary);"></span>
-              <span class="ov-item-text">${esc(ev.title)}</span>
-              ${ev.time ? `<span class="ov-item-meta num">${esc(ev.time)}</span>` : ''}
-            </div>`).join('')}
-          ${todayTodos.map(td => `
-            <button class="ov-item ov-todo" data-action="toggle-todo" data-id="${td.id}">
-              <span class="ov-check"></span>
-              <span class="ov-item-text">${esc(td.text || td.title || '')}</span>
-              ${td.date && td.date < selDate ? `<span class="ov-item-meta" style="color:var(--amber);">미룬 일</span>` : ''}
-            </button>`).join('')}
-          ${todayScheduleCount ? '' : `<p class="ov-empty">오늘 남은 일이 없어요</p>`}
-        </section>
-
+        <button class="ov-more" data-action="open-home-order">순서 편집</button>
+      </div>
+      ${ls ? `<button class="card live-resume" data-action="nav-tab" data-tab="workout">
+        ${ic('dumbbell')} <span>${ls.manual ? '운동 기록 작성 중' : ls.paused ? '운동 일시정지' : '운동 중'}
+          <small>${shortDateKo(ls.date)} · <span id="liveClockVal" class="num">${formatDurationMMSS(ls.elapsedSec)}</span></small></span>
+        <span>이어하기 ${ic('chevRight','ic-sm')}</span></button>` : ''}
+      ${homeOrder().map(key => blocks[key]).join('')}
       `;
     }
 
@@ -1680,11 +1982,11 @@
         return `
         <section class="card tap" data-action="open-acc-modal" data-id="${la.id}" style="cursor:pointer;">
           <div class="sec-head" style="margin-bottom:8px;">
-            <span style="font-size:13px;font-weight:700;color:var(--text-sub);">생활비 · ${esc(la.name)}</span>
-            <span class="num" style="font-size:13px;font-weight:700;color:var(--text-sub);">이번 달 ${won(spent)} 씀</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text-sub);">현재 생활비 · ${esc(la.name)}</span>
+            <span class="num" style="font-size:13px;font-weight:700;color:var(--text-sub);">${Number(ym.slice(5))}월 ${won(spent)} 씀</span>
           </div>
           <div class="num" style="font-size:24px;font-weight:800;letter-spacing:-0.03em;color:${bal < 0 ? 'var(--red)' : 'var(--text)'};">${bal >= 0 ? `${won(bal)} 남음` : `${won(-bal)} 부족`}</div>
-          <div class="bar-track" style="height:8px;margin-top:10px;"><div class="bar-fill" style="width:${pct}%;background:${bal < 0 ? 'var(--red)' : 'var(--primary)'};"></div></div>
+          ${ym === getCurYm() ? `<div class="bar-track" style="height:8px;margin-top:10px;"><div class="bar-fill" style="width:${pct}%;background:${bal < 0 ? 'var(--red)' : 'var(--primary)'};"></div></div>` : ''}
         </section>`;
       }
       const plan = Number(state.budget.monthBudget) || 0;
@@ -1723,6 +2025,42 @@
           </section>`;
     }
 
+    // 계좌를 등록한 달부터 실제로 확인한 잔액만 월별로 보관한다.
+    function captureAccountMonth() {
+      const { accounts, netWorthSnapshots } = state.budget;
+      if (!accounts.length) return;
+      const date = getTodayStr(), month = date.slice(0, 7);
+      const total = accounts.reduce((sum, item) => sum + (Number(item.balance) || 0), 0);
+      const i = netWorthSnapshots.findIndex(row => row?.date?.slice?.(0, 7) === month && Number.isFinite(row?.total));
+      if (i < 0) netWorthSnapshots.push({ date, total });
+      else if (netWorthSnapshots[i].date !== date || netWorthSnapshots[i].total !== total) {
+        netWorthSnapshots[i] = { ...netWorthSnapshots[i], date, total };
+      }
+    }
+
+    function balanceHistoryHtml() {
+      const rows = state.budget.netWorthSnapshots
+        .filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r?.date) && Number.isFinite(r?.total))
+        .sort((a,b) => b.date.localeCompare(a.date)).slice(0, 6);
+      if (!rows.length) return '';
+      const max = Math.max(1, ...rows.map(row => Math.abs(row.total)));
+      return `<section class="card">
+        <h3 class="sec-title">월별 계좌 잔액</h3>
+        <p class="feed-meta">각 달에 마지막으로 기록한 합계예요. 기록이 없는 달은 건너뛰어요.</p>
+        ${rows.map(({date, total}) => `<div class="balance-month">
+          <div><span>${formatDotDate(date)}</span><strong class="num">${won(total)}</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${100 * Math.abs(total) / max}%;background:var(--${total < 0 ? 'red' : 'primary'})"></div></div>
+        </div>`).join('')}
+      </section>`;
+    }
+
+    function ledgerDate() {
+      const month = state.budget.currentMonth || getCurYm();
+      const selected = state.budget.selectedCalDate || '';
+      if (selected.startsWith(month + '-')) return selected;
+      return month === getCurYm() ? getTodayStr() : month + '-01';
+    }
+
     function renderBudget() {
       const todayStr = getTodayStr();
       const ym = state.budget.currentMonth || getCurYm();
@@ -1735,7 +2073,7 @@
 
       let bodyHtml = '';
       if (sub === 'ledger') {
-        const catTotals = {};
+        const catTotals = Object.create(null);
         expTxs.forEach(t => { const c = t.category || '기타'; catTotals[c] = (catTotals[c] || 0) + (Number(t.amount) || 0); });
         const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
         const cats = ['전체', '식비·카페', '고정비·구독', '상환', '교통·데이트', '운동·건강', '생활·기타', '급여·수입'];
@@ -1756,7 +2094,7 @@
           ${sortedCats.length ? `
             <section class="card">
               <div class="sec-head"><h3 class="sec-title" style="font-size:16px;">카테고리별 지출</h3></div>
-              ${sortedCats.slice(0, 5).map(([cat, amt]) => {
+              ${sortedCats.map(([cat, amt]) => {
                 const pct = expSum > 0 ? Math.round((amt / expSum) * 100) : 0;
                 return `
                   <div style="margin-bottom:10px;">
@@ -1787,8 +2125,7 @@
         const firstDow = new Date(y, m - 1, 1).getDay();
         const daysInMonth = new Date(y, m, 0).getDate();
         const dows = ['일', '월', '화', '수', '목', '금', '토'];
-        let selCal = state.budget.selectedCalDate || todayStr;
-        if (!selCal.startsWith(ym)) selCal = `${ym}-01`;
+        const selCal = ledgerDate();
 
         let cells = dows.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join('');
         for (let i = 0; i < firstDow; i++) cells += `<div class="cal-day empty"></div>`;
@@ -1800,14 +2137,14 @@
           const dInc = dayTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
 
           let tags = '';
-          if (dInc > 0) tags += `<div class="cal-tag tag-green">+${dInc >= 10000 ? Math.round(dInc/10000)+'만' : Math.round(dInc/1000)+'천'}</div>`;
-          if (dExp > 0) tags += `<div class="cal-tag tag-red">-${dExp >= 10000 ? Math.round(dExp/10000)+'만' : Math.round(dExp/1000)+'천'}</div>`;
+          if (dInc > 0) tags += `<span class="cal-tag tag-green">+${dInc >= 10000 ? Math.round(dInc/10000)+'만' : Math.round(dInc/1000)+'천'}</span>`;
+          if (dExp > 0) tags += `<span class="cal-tag tag-red">-${dExp >= 10000 ? Math.round(dExp/10000)+'만' : Math.round(dExp/1000)+'천'}</span>`;
 
           cells += `
-            <div class="cal-day ${dStr === selCal ? 'selected' : ''} ${dStr === todayStr ? 'today' : ''}" data-action="select-budget-cal" data-date="${dStr}">
+            <button class="cal-day ${dStr === selCal ? 'selected' : ''} ${dStr === todayStr ? 'today' : ''}" data-action="select-budget-cal" data-date="${dStr}" aria-pressed="${dStr === selCal}" aria-label="${dateLabelKo(dStr)} 수입 ${won(dInc)} 지출 ${won(dExp)}">
               <span class="cal-num num">${d}</span>
               ${tags}
-            </div>
+            </button>
           `;
         }
 
@@ -1835,22 +2172,22 @@
         `;
       } else {
         const totalAcc = state.budget.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
-        const assetGoal = Number(state.budget.assetGoal) || 20000000;
-        const goalPct = Math.min(100, Math.round((totalAcc / assetGoal) * 100));
+        const assetGoal = Math.max(0, Number(state.budget.assetGoal) || 0);
+        const goalPct = assetGoal ? Math.max(0, Math.min(100, Math.round(totalAcc / assetGoal * 100))) : 0;
         const saveRate = incomeSum > 0 ? Math.max(0, Math.round((net / incomeSum) * 100)) : 0;
 
         bodyHtml = `
           <section class="card">
             <div class="sec-head" style="margin-bottom:8px;">
-              <span style="font-size:13px;font-weight:700;color:var(--text-sub);display:inline-flex;align-items:center;gap:6px;">${ic('target', 'ic-sm')} 자산 목표</span>
-              <button class="pill-btn sm soft" data-action="open-asset-goal">목표 수정</button>
+              <span style="font-size:13px;font-weight:700;color:var(--text-sub);display:inline-flex;align-items:center;gap:6px;">${ic('target', 'ic-sm')} 현재 계좌 잔액</span>
+              <button class="pill-btn sm soft" data-action="open-asset-goal">${assetGoal ? '목표 수정' : '목표 정하기'}</button>
             </div>
             <div class="num" style="font-size:29px;font-weight:900;color:var(--primary);margin-bottom:4px;">${won(totalAcc)}</div>
-            <div class="num" style="font-size:13px;color:var(--text-sub);display:flex;justify-content:space-between;">
+            ${assetGoal ? `<div class="num" style="font-size:13px;color:var(--text-sub);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap">
               <span>목표 ${won(assetGoal)} (${goalPct}%)</span>
               <span>잔여 ${won(Math.max(0, assetGoal - totalAcc))}</span>
             </div>
-            <div class="bar-track" style="height:8px;margin-top:10px;"><div class="bar-fill" style="width:${goalPct}%;background:var(--primary);"></div></div>
+            <div class="bar-track" style="height:8px;margin-top:10px;"><div class="bar-fill" style="width:${goalPct}%;background:var(--primary);"></div></div>` : '<p class="feed-meta">아직 목표가 없어요. 모으고 싶은 금액을 정해 보세요.</p>'}
             <div class="mini-3" style="margin-top:14px;margin-bottom:0;">
               <div class="mini-box"><div class="mini-lbl">저축률</div><div class="mini-val num" style="color:var(--green);">${saveRate}%</div></div>
               <div class="mini-box"><div class="mini-lbl">보유 계좌</div><div class="mini-val num">${state.budget.accounts.length}개</div></div>
@@ -1883,14 +2220,15 @@
             }).join('') : `<p class="empty-msg">계좌 없음</p>`}
           </section>
           ${transferListHtml()}
+          ${balanceHistoryHtml()}
         `;
       }
 
       return `
         <div class="month-nav">
-          <button class="icon-btn" data-action="budget-month" data-delta="-1">${ic('chevLeft')}</button>
+          <button class="icon-btn" aria-label="이전 달" data-action="budget-month" data-delta="-1">${ic('chevLeft')}</button>
           <span class="month-label num">${ym.slice(0, 4)}년 ${Number(ym.slice(5, 7))}월</span>
-          <button class="icon-btn" data-action="budget-month" data-delta="1">${ic('chevRight')}</button>
+          <button class="icon-btn" aria-label="다음 달" data-action="budget-month" data-delta="1">${ic('chevRight')}</button>
         </div>
         <div>
           <div class="seg-tabs">
@@ -1904,21 +2242,80 @@
     }
 
     // 9. TAB 3: SCHEDULE
+    // 입력 중인 문장은 날짜별로 현재 탭에만 보관한다.
+    const todoDrafts = new Map();
+    document.addEventListener('input', e => {
+      const input = e.target;
+      if (input.id !== 'todoInput') return;
+      if (input.value) todoDrafts.set(input.dataset.date, input.value);
+      else todoDrafts.delete(input.dataset.date);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.target.id === 'todoInput' && e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+        e.preventDefault();
+        document.querySelector('[data-action="add-todo"]')?.click();
+      }
+    });
+
+    function shiftAgendaDay(date, delta) {
+      const d = new Date(date + 'T00:00:00Z');
+      d.setUTCDate(d.getUTCDate() + delta);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function agendaWeek(date) {
+      const offset = (new Date(date + 'T00:00:00Z').getUTCDay() + 6) % 7;
+      return Array.from({ length: 7 }, (_, i) => shiftAgendaDay(date, i - offset));
+    }
+
+    function weeklyHabitsHtml(days, today) {
+      const progress = new Map();
+      days.filter(day => day <= today).forEach(day => {
+        repeatsForDate(day).forEach(item => {
+          const id = item.repeat.id;
+          if (!progress.has(id)) progress.set(id, { text: item.text, done: 0, total: 0 });
+          const result = progress.get(id);
+          result.total++;
+          if (item.done) result.done++;
+        });
+      });
+      if (!progress.size) return '';
+      return `<section class="card">
+        <h3 class="sec-title">반복 할 일 실천율</h3>
+        <p class="feed-meta">${formatKoShort(days[0])} ~ ${formatKoShort(days[6] < today ? days[6] : today)} · 예정된 날만 계산해요</p>
+        ${Array.from(progress.values(), ({text, done, total}) => `<div class="balance-month">
+          <div><span>${esc(text)}</span><strong class="num">${done}/${total}회 · ${Math.round(done / total * 100)}%</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="background:var(--primary);width:${done / total * 100}%"></div></div>
+        </div>`).join('')}
+      </section>`;
+    }
+
+    function todoRowHtml(td, selDate) {
+      return `<div class="feed-row agenda-task">
+        <button class="agenda-toggle" data-action="toggle-todo" data-id="${esc(td.id)}" aria-pressed="${!!td.done}">
+          <span aria-hidden="true" class="set-check ${td.done ? 'done' : ''}">${td.done ? ic('check', 'ic-sm') : ''}</span>
+          <span class="agenda-text">
+            <span class="${td.done ? 'agenda-checked' : ''}">${esc(td.text)}</span>
+            ${td.repeat ? `<span class="feed-meta agenda-frequency">${ic('repeat', 'ic-sm')}${repeatLabel(td.repeat)}</span>` : ''}
+            ${td.date !== selDate ? `<span class="feed-meta agenda-origin">${formatKoShort(td.date)}부터 미룬 할 일</span>` : ''}
+          </span>
+        </button>
+        <button class="dt-x" data-action="del-todo" data-id="${esc(td.id)}" aria-label="${td.repeat ? '반복 일정 전체 삭제' : '할 일 삭제'}">${ic('x', 'ic-sm')}</button>
+      </div>`;
+    }
+
     function renderSchedule() {
       const todayStr = getTodayStr();
-      const ym = state.schedule.calendarMonth || getCurYm();
       const selDate = state.schedule.selectedDate || todayStr;
-      const [y, m] = ym.split('-').map(Number);
-
-      const firstDow = new Date(y, m - 1, 1).getDay();
-      const daysInMonth = new Date(y, m, 0).getDate();
-      const dows = ['일', '월', '화', '수', '목', '금', '토'];
-
-      let cells = dows.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join('');
+      const ym = selDate.slice(0, 7), [y, m] = ym.split('-').map(Number);
+      const week = agendaWeek(selDate), weekly = state.schedule.weekView !== false;
+      const firstDow = weekly ? 0 : new Date(y, m - 1, 1).getDay();
+      const days = weekly ? week : Array.from({length: new Date(y, m, 0).getDate()}, (_, i) => `${ym}-${String(i+1).padStart(2, '0')}`);
+      const dows = weekly ? '월화수목금토일' : '일월화수목금토';
+      let cells = Array.from(dows, d => `<div class="cal-dow ${d === '일' ? 'sun' : (d === '토' ? 'sat' : '')}">${d}</div>`).join('');
       for (let i = 0; i < firstDow; i++) cells += `<div class="cal-day empty"></div>`;
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dStr = `${ym}-${String(d).padStart(2, '0')}`;
+      for (const dStr of days) {
+        const d = Number(dStr.slice(-2));
         const wos = state.workout.logs[dStr] || [];
         const dayExp = state.budget.transactions.filter(t => t.date === dStr && t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
         const evs = state.schedule.events.filter(e => e.date === dStr);
@@ -1926,35 +2323,60 @@
         let tagHtml = '';
         if (wos.length > 0) {
           const firstPart = (wos[0].exercises && wos[0].exercises[0]) ? wos[0].exercises[0].part : '운동';
-          tagHtml += `<div class="cal-tag tag-green">${esc(firstPart)}</div>`;
+          tagHtml += `<span class="cal-tag tag-green">${esc(firstPart)}</span>`;
         } else if (evs.length > 0) {
-          tagHtml += `<div class="cal-tag tag-blue">${esc(evs[0].title)}</div>`;
+          tagHtml += `<span class="cal-tag tag-blue">${esc(evs[0].title)}</span>`;
         }
         if (dayExp > 0) {
-          tagHtml += `<div class="cal-tag tag-red">-${dayExp >= 10000 ? Math.round(dayExp / 10000) + '만' : Math.round(dayExp / 1000) + '천'}</div>`;
+          tagHtml += `<span class="cal-tag tag-red">-${dayExp >= 10000 ? Math.round(dayExp / 10000) + '만' : Math.round(dayExp / 1000) + '천'}</span>`;
         }
 
         cells += `
-          <div class="cal-day ${dStr === selDate ? 'selected' : ''} ${dStr === todayStr ? 'today' : ''}" data-action="select-cal-date" data-date="${dStr}">
+          <button class="cal-day ${dStr === selDate ? 'selected' : ''} ${dStr === todayStr ? 'today' : ''}" data-action="select-cal-date" data-date="${dStr}" aria-label="${dateLabelKo(dStr)} · 일정 ${evs.length}개 · 운동 ${wos.length}건" aria-pressed="${dStr === selDate}">
             <span class="cal-num num">${d}</span>
             ${tagHtml}
-          </div>
+          </button>
         `;
       }
 
-      const dayEvents = state.schedule.events.filter(e => e.date === selDate);
+      const dayEvents = state.schedule.events.filter(e => e.date === selDate)
+        .sort((a,b) => (a.time || '24:00').localeCompare(b.time || '24:00'));
       const dayWorkouts = state.workout.logs[selDate] || [];
       const dayExpTotal = state.budget.transactions.filter(t => t.date === selDate && t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
       const dayTodos = todosForDate(selDate);
-
+      const pending = dayTodos.filter(td => !td.done), done = dayTodos.filter(td => td.done);
+      const unit = weekly ? '주' : '달';
       return `
-        <div class="month-nav">
-          <button class="icon-btn" data-action="cal-month" data-delta="-1">${ic('chevLeft')}</button>
-          <span class="month-label num">${ym.slice(0, 4)}년 ${Number(ym.slice(5, 7))}월</span>
-          <button class="icon-btn" data-action="cal-month" data-delta="1">${ic('chevRight')}</button>
+        <div class="agenda-header">
+          <div class="month-nav">
+            <button class="icon-btn" aria-label="이전 ${unit}" data-action="cal-month" data-delta="-1">${ic('chevLeft')}</button>
+            <span class="month-label num">${y}년 ${m}월</span>
+            <button class="icon-btn" aria-label="다음 ${unit}" data-action="cal-month" data-delta="1">${ic('chevRight')}</button>
+          </div>
+          <button class="pill-btn sm soft" data-action="cal-today">오늘</button>
+          <div class="seg-tabs">
+            <button class="seg-btn ${weekly ? 'active' : ''}" data-action="cal-view" data-view="week" aria-pressed="${weekly}">주</button>
+            <button class="seg-btn ${weekly ? '' : 'active'}" data-action="cal-view" data-view="month" aria-pressed="${!weekly}">월</button>
+          </div>
         </div>
+        <section class="card" style="padding:10px 8px;"><div class="cal-grid">${cells}</div></section>
 
-        <section class="card" style="padding:14px 10px;"><div class="cal-grid">${cells}</div></section>
+        <section class="card">
+          <div class="sec-head">
+            <h3 class="sec-title" style="font-size:17px;">${selDate === todayStr ? '오늘' : formatKoShort(selDate)} 할 일</h3>
+            ${dayTodos.length ? `<span class="feed-meta num">${done.length}/${dayTodos.length} 완료</span>` : ''}
+          </div>
+          <div class="agenda-add">
+            <input class="input" id="todoInput" placeholder="할 일 입력" aria-label="할 일 입력" data-date="${selDate}" value="${esc(todoDrafts.get(selDate) || '')}" enterkeyhint="done" />
+            <button class="pill-btn primary" data-action="add-todo">추가</button>
+            <button class="pill-btn soft" data-action="open-repeat-modal">${ic('repeat', 'ic-sm')} 반복</button>
+          </div>
+          ${pending.map(td => todoRowHtml(td, selDate)).join('')}
+          ${done.length ? `<details class="agenda-done">
+            <summary>완료한 할 일 ${done.length}개</summary>
+            ${done.map(td => todoRowHtml(td, selDate)).join('')}
+          </details>` : ''}
+        </section>
 
         <section class="card">
           <div class="sec-head">
@@ -1965,7 +2387,7 @@
           ${dayWorkouts.map(w => {
             const parts = [...new Set((w.exercises || []).map(e => e.part).filter(Boolean))].join(' · ') || '운동';
             return `
-              <div class="feed-row" data-action="nav-tab" data-tab="workout">
+              <div class="feed-row" data-action="agenda-view-log" data-tab="workout">
                 <div>
                   <div class="feed-meta">${esc(w.time || '')}</div>
                   <div style="font-size:14px;font-weight:800;color:var(--green);">${esc(parts)} · ${w.durationMin || 0}분</div>
@@ -1976,7 +2398,7 @@
           }).join('')}
 
           ${dayExpTotal > 0 ? `
-            <div class="feed-row" data-action="nav-tab" data-tab="budget">
+            <div class="feed-row" data-action="agenda-view-log" data-tab="budget">
               <div><div style="font-size:14px;font-weight:800;color:var(--red);">지출 -${won(dayExpTotal)}</div></div>
               <span class="badge badge-red">가계부</span>
             </div>
@@ -1995,31 +2417,58 @@
           ${(!dayWorkouts.length && dayExpTotal <= 0 && !dayEvents.length) ? `<p class="empty-msg">일정이 없어요</p>` : ''}
         </section>
 
-        <section class="card">
-          <h3 class="sec-title" style="font-size:17px;margin-bottom:12px;">할 일</h3>
-          <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <input class="input" id="todoInput" placeholder="할 일 입력" />
-            <button class="pill-btn primary" style="height:46px;white-space:nowrap;" data-action="add-todo">추가</button>
-            <button class="pill-btn soft" style="height:46px;white-space:nowrap;" data-action="open-repeat-modal">${ic('repeat', 'ic-sm')} 반복</button>
-          </div>
-          ${dayTodos.map(td => `
-            <div class="feed-row" data-action="toggle-todo" data-id="${td.id}">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <span class="set-check ${td.done ? 'done' : ''}" style="width:24px;height:24px;border-radius:7px;">${td.done ? ic('check', 'ic-sm') : ''}</span>
-                <div>
-                  <span style="font-weight:700;${td.done ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${esc(td.text)}</span>
-                  ${td.repeat ? `<div class="feed-meta" style="color:var(--primary);display:flex;align-items:center;gap:4px;">${ic('repeat', 'ic-sm')}<span>${repeatLabel(td.repeat)}</span></div>` : ''}
-                  ${td.date !== selDate ? `<div class="feed-meta num" style="color:var(--amber);">${formatKoShort(td.date)}부터 미룬 할 일</div>` : ''}
-                </div>
-              </div>
-              <button class="dt-x" data-action="del-todo" data-id="${td.id}" aria-label="삭제">${ic('x', 'ic-sm')}</button>
-            </div>
-          `).join('')}
-        </section>
+        ${weeklyHabitsHtml(week, todayStr)}
       `;
     }
 
     // 10. TAB 4: DIET
+    function dietDayOffset(date, days) {
+      const d = new Date(date + 'T12:00:00');
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+    function recentFoodChoices(date) {
+      const unique = new Map();
+      for (const day of Object.keys(state.diet.logs).filter(d => d <= date).sort().reverse()) {
+        for (const food of [...state.diet.logs[day]].reverse()) {
+          if (food.name && !unique.has(food.name)) unique.set(food.name, food);
+          if (unique.size === 5) return [...unique.values()];
+        }
+      }
+      return [...unique.values()];
+    }
+    // 같은 끼니에 이미 복사한 항목은 또 넣지 않는다. 원래 같은 음식이 여러 건이면 그 개수까지 허용한다.
+    function previousMealsToCopy(date) {
+      const key = m => JSON.stringify([m.mealType, m.name, m.cal, m.carbs, m.protein, m.fat, m.sugar]);
+      const counts = new Map();
+      (state.diet.logs[date] || []).forEach(m => counts.set(key(m), (counts.get(key(m)) || 0) + 1));
+      return (state.diet.logs[dietDayOffset(date, -1)] || []).filter(m => {
+        const k = key(m), count = counts.get(k) || 0;
+        if (!count) return true;
+        counts.set(k, count - 1);
+        return false;
+      });
+    }
+    function weightAverageHtml(date) {
+      const weights = new Map();
+      for (const row of state.diet.bodyLogs) {
+        const value = Number(row.weight);
+        if (value > 0 && Number.isFinite(value)) weights.set(row.date, value);
+      }
+      const week = n => {
+        const values = Array.from({length: 7}, (_,i) => weights.get(dietDayOffset(date, -n-i))).filter(Boolean);
+        return { days: values.length, avg: values.length ? values.reduce((a,b) => a+b, 0) / values.length : null };
+      };
+      const current = week(0), prev = week(7);
+      if (!current.days) return '<p class="ov-empty">선택한 날까지 최근 7일간 기록이 없어요</p>';
+      const diff = prev.days ? Number((current.avg - prev.avg).toFixed(1)) : null;
+      return `<div class="dt-weight">
+        <div class="ov-label">최근 7일 평균 · ${current.days}일 기록</div>
+        <strong class="num">${current.avg.toFixed(1)} kg</strong>
+        <div class="ov-hint">${prev.days ? `이전 7일 (${prev.days}일 기록) 대비 ${diff > 0 ? '+' : ''}${diff.toFixed(1)} kg` : '이전 7일은 기록이 없어요'}</div>
+      </div>`;
+    }
+
     function renderDiet() {
       const dStr = state.diet.selectedDate || getTodayStr();
       const sub = state.subTabs.diet || 'meals';
@@ -2036,6 +2485,8 @@
       let subContent = '';
       if (sub === 'meals') {
         const meals = ['아침', '점심', '저녁', '간식'];
+        const currentMeal = state.diet.selectedMealTypeForPreset || getSmartMealType();
+        const recent = recentFoodChoices(dStr);
         const foodCats = ['전체', '밥·면·빵', '단백질·육류', '수산·해산물', '계란·유제품', '한식·국·찌개', '외식·배달', '편의점·간편', '채소·과일·견과', '음료·카페·소스'];
 
         const kcalLeft = Math.round(goals.cal - sumCal);
@@ -2050,12 +2501,12 @@
           <section class="card ov-hero rise" style="--d:0;cursor:default;">
             <div class="ov-row">
               <span class="ov-label">먹은 칼로리</span>
-              <button class="ov-more" data-action="open-diet-goals">목표 ${Number(goals.cal).toLocaleString()}kcal ${ic('chevRight', 'ic-sm')}</button>
+              <button class="ov-more" data-action="open-diet-goals">${state.diet.usesExampleGoals ? '기본 목표 변경' : '목표'} ${Number(goals.cal).toLocaleString()}kcal ${ic('chevRight', 'ic-sm')}</button>
             </div>
             <div class="ov-big num"><span data-count="${Math.round(sumCal)}">${Math.round(sumCal).toLocaleString()}</span><small>kcal</small></div>
-            <div class="ov-sub">${kcalLeft >= 0
+            <div class="ov-sub">${state.diet.usesExampleGoals ? '예시 목표예요. 나에게 맞게 바꿔 보세요.' : kcalLeft >= 0
               ? `목표까지 <b class="num">${kcalLeft.toLocaleString()}kcal</b> 남았어요`
-              : `목표보다 <b class="num" style="color:var(--red);">${(-kcalLeft).toLocaleString()}kcal</b> 더 먹었어요`}${proLeft > 0 ? ` · 단백질 <b class="num">${proLeft}g</b> 더` : ''}</div>
+              : `목표보다 <b class="num" style="color:var(--red);">${(-kcalLeft).toLocaleString()}kcal</b> 더 먹었어요`}${!state.diet.usesExampleGoals && proLeft > 0 ? ` · 단백질 <b class="num">${proLeft}g</b> 더` : ''}</div>
             <div class="ov-track"><div class="ov-fill" style="width:${Math.min(100, kcalPct)}%;background:${kcalLeft >= 0 ? 'var(--primary)' : 'var(--red)'};"></div></div>
             <div class="ov-macros">
               ${macros.map(m => `
@@ -2066,7 +2517,23 @@
                 </div>`).join('')}
             </div>
             <div class="ov-hint num" style="margin-top:12px;">당 ${sumSugar}g</div>
-            <button class="pill-btn primary wo-big-btn tap" data-action="open-meal-modal">${ic('plus', 'ic-sm')} 직접 입력</button>
+          </section>
+
+          <section class="card rise dt-search" style="--d:1;">
+            <div class="ov-row">
+              <label for="foodSearchBox" class="ov-sec" id="mealSearchHeading">${esc(currentMeal)}에 추가</label>
+              <button class="pill-btn sm soft" data-action="open-meal-modal">${ic('plus','ic-sm')} 직접 입력</button>
+            </div>
+            <div class="dt-search-line">
+              <input class="input" type="search" id="foodSearchBox" placeholder="음식 이름" value="${esc(ui.foodSearch)}" data-input="food-search" />
+              <button class="pill-btn" data-action="browse-foods" aria-expanded="${!!ui.browseFoods}">${ui.browseFoods ? '접기' : '둘러보기'}</button>
+            </div>
+            <div class="chip-row" id="foodFilters" ${ui.browseFoods ? '' : 'hidden'}>
+              ${foodCats.map(c => `<button class="filter-chip ${ui.foodCat === c ? 'active' : ''}" data-action="food-cat" data-cat="${c}">${c}</button>`).join('')}
+            </div>
+            <div id="foodDbList">${renderFoodDbListHtml()}</div>
+            ${recent.length ? `<div class="ov-hint">최근 먹은 음식</div>
+              <div class="dt-recent">${recent.map((food,idx) => `<button class="rt-chip" data-action="pick-recent-meal" data-idx="${idx}">${esc(food.name)}</button>`).join('')}</div>` : ''}
           </section>
 
           <section class="card rise" style="--d:1;">
@@ -2076,7 +2543,7 @@
               return `
                 <div class="dt-meal" ${i ? '' : 'style="border-top:none;padding-top:0;"'}>
                   <div class="ov-row">
-                    <span class="dt-meal-name">${mealType}</span>
+                    <button class="dt-meal-name" data-action="focus-meal-search" data-meal="${mealType}" aria-label="${mealType}에 음식 추가">${mealType} ${ic("plus","ic-sm")}</button>
                     <span class="num dt-meal-kcal ${mLogs.length ? '' : 'none'}">${mLogs.length ? Math.round(mCal).toLocaleString() + ' kcal' : '기록 없음'}</span>
                   </div>
                   ${mLogs.map(item => `
@@ -2091,6 +2558,7 @@
                 </div>
               `;
             }).join('')}
+            ${previousMealsToCopy(dStr).length ? '<button class="pill-btn dt-copy" data-action="copy-last-meals">전날 식단 복사</button>' : ''}
           </section>
 
           <section class="card rise" style="--d:2;">
@@ -2122,17 +2590,6 @@
               : `<button class="rt-chip tap" data-action="pick-preset-food" data-pid="${pr.id}">${esc(pr.name)} <span class="rt-n num">${Math.round(pr.cal)}</span></button>`).join('')}</div>`
               : `<p class="ov-empty">직접 입력한 음식이 여기에 모여요</p>`}
           </section>
-
-          <section class="card rise" style="--d:4;">
-            <h3 class="ov-sec" style="margin-bottom:12px;">음식 검색</h3>
-            <input class="input" id="foodSearchBox" placeholder="음식 이름" value="${esc(ui.foodSearch)}" data-input="food-search" />
-            <div class="chip-row">
-              ${foodCats.map(c => `<button class="filter-chip ${ui.foodCat === c ? 'active' : ''}" data-action="food-cat" data-cat="${c}">${c}</button>`).join('')}
-            </div>
-            <div id="foodDbList" style="max-height:380px;overflow-y:auto;">
-              ${renderFoodDbListHtml()}
-            </div>
-          </section>
         `;
       } else if (sub === 'recipes') {
         subContent = `
@@ -2153,6 +2610,7 @@
               <h3 class="sec-title" style="font-size:17px;">체중 기록</h3>
               <button class="pill-btn sm primary" data-action="open-body-modal">${ic('plus', 'ic-sm')} 추가</button>
             </div>
+            ${weightAverageHtml(dStr)}
             ${sortedBody.length ? sortedBody.map(b => `
               <div class="feed-row">
                 <div>
@@ -2161,7 +2619,7 @@
                 </div>
                 <button class="pill-btn sm danger" data-action="del-body" data-id="${b.id}">삭제</button>
               </div>
-            `).join('') : `<p class="empty-msg">기록 없음</p>`}
+            `).join('') : `<p class="empty-msg">체중을 추가하면 주간 평균을 비교할 수 있어요</p>`}
           </section>
         `;
       }
@@ -2172,7 +2630,7 @@
         </div>
         <div>
           <div class="seg-tabs">
-            <button class="seg-btn ${sub === 'meals' ? 'active' : ''}" data-action="sub-tab" data-main="diet" data-sub="meals">식단 · DB</button>
+            <button class="seg-btn ${sub === 'meals' ? 'active' : ''}" data-action="sub-tab" data-main="diet" data-sub="meals">식단 기록</button>
             <button class="seg-btn ${sub === 'recipes' ? 'active' : ''}" data-action="sub-tab" data-main="diet" data-sub="recipes">레시피</button>
             <button class="seg-btn ${sub === 'body' ? 'active' : ''}" data-action="sub-tab" data-main="diet" data-sub="body">체중</button>
           </div>
@@ -2185,6 +2643,7 @@
     function getPreviousSetsForExercise(exName) {
       const dates = Object.keys(state.workout.logs || {}).sort().reverse();
       for (const d of dates) {
+        if (d > (ui.liveSession?.date || state.workout.selectedDate)) continue;
         const sessions = state.workout.logs[d] || [];
         for (const sess of sessions) {
           if (ui.editingWorkoutId && sess.id === ui.editingWorkoutId) continue;
@@ -2299,6 +2758,32 @@
           </section>`;
     }
 
+    function exerciseUnit(name, part) {
+      if (/초 기록/.test(name)) return '초';
+      return part === '유산소' || /\(분\)/.test(name) ? '분' : '회';
+    }
+    function exerciseTrendHtml(info) {
+      const days = Object.keys(info.days).sort().slice(-6);
+      const unit = exerciseUnit(info.name, info.part);
+      if (days.length < 2) return '<p class="ov-hint">하루 더 기록하면 변화가 보여요</p>';
+      function series(label, key, suffix) {
+        const peak = Math.max(...days.map(day => info.days[day][key]));
+        return `<p class="ov-hint">${label} (${suffix})</p>
+          <div class="wo-trend">${days.map(day => {
+            const value = info.days[day][key];
+            return `<div class="num" aria-label="${esc(day)} ${value}${suffix}">
+              <span>${value.toLocaleString('ko-KR')}</span>
+              <i style="height:${peak ? value / peak * 48 : 0}px"></i>
+              <span>${esc(day.slice(5).replace('-', '/'))}</span>
+            </div>`;
+          }).join('')}</div>`;
+      }
+      return `<details class="wo-trends">
+        <summary>최근 ${days.length}일의 운동 기록</summary>
+        ${info.maxW > 0 ? series('최대 중량', 'weight', 'kg') + series('총 운동량', 'volume', 'kg') : series('하루 합계', 'count', unit)}
+      </details>`;
+    }
+
     function renderWorkout() {
       const dStr = state.workout.selectedDate || getTodayStr();
       const sub = state.subTabs.workout || 'log';
@@ -2313,24 +2798,27 @@
         return `
           <div class="ov-greet wo-head">
             <div class="ov-row">
-              <span class="ov-streak"><span class="wo-live-dot ${ls.paused ? 'paused' : ''}"></span>${ls.paused ? '일시정지' : '운동 중'}</span>
+              <span class="ov-streak"><span class="wo-live-dot ${ls.paused ? 'paused' : ''}"></span>${ls.manual ? '운동 기록 작성 중' : ls.paused ? '일시정지' : '운동 중'}</span>
               <div style="display:flex;gap:2px;">
                 <button class="ov-more" data-action="save-live-as-routine">루틴 저장</button>
                 <button class="ov-more wo-cancel" data-action="cancel-live">취소</button>
               </div>
             </div>
-            <div class="num wo-clock" id="liveClockVal">${formatDurationMMSS(ls.elapsedSec)}</div>
+            <div class="ov-hint num">${shortDateKo(ls.date)}</div>
+            ${ls.manual ? `<label class="wo-duration">운동 시간 <input type="number" class="input num" min="1" max="1440" step="1" inputmode="numeric" placeholder="분" data-input="manual-duration" value="${Math.round(ls.elapsedSec / 60) || ''}"> 분</label>`
+              : `<div class="num wo-clock" id="liveClockVal">${formatDurationMMSS(ls.elapsedSec)}</div>`}
             <div class="ov-sub num"><b id="liveVolVal">${liveVol.toLocaleString()} kg</b> · ${liveSets}세트 완료</div>
           </div>
 
           <section class="card wo-ctrl">
+            ${ls.manual ? '' : `
             <div class="wo-ctrl-row">
               <button class="pill-btn" data-action="toggle-live-pause">${ic(ls.paused ? 'play' : 'pause', 'ic-sm')} ${ls.paused ? '재개' : '정지'}</button>
               <button class="pill-btn num" data-action="adj-live-time" data-sec="-300">-5분</button>
               <button class="pill-btn num" data-action="adj-live-time" data-sec="300">+5분</button>
               ${ls.restSec > 0 ? `<button class="pill-btn num wo-rest" data-action="clear-rest">${ic('clock', 'ic-sm')} ${ls.restSec}s</button>` : ''}
-            </div>
-            <button class="pill-btn primary wo-big-btn tap" data-action="finish-live-workout">운동 마치기</button>
+            </div>`}
+            <button class="pill-btn wo-big-btn tap ${liveSets || ls.manual ? 'primary' : 'soft'}" data-action="finish-live-workout">${ls.manual ? '운동 기록 저장' : '운동 마치기'}</button>
           </section>
 
           ${ls.exercises.map((ex, exIdx) => {
@@ -2349,12 +2837,12 @@
                 </div>
 
                 <div style="display:flex;gap:8px;margin-bottom:12px;">
-                  <button class="pill-btn sm num" data-action="cycle-rest-target" data-ex="${exIdx}">${ic('clock', 'ic-sm')} ${ex.restTarget || 90}초</button>
+                  <button style="${ls.manual ? 'display:none' : ''}" class="pill-btn sm num" data-action="cycle-rest-target" data-ex="${exIdx}">${ic('clock', 'ic-sm')} ${ex.restTarget || 90}초</button>
                   <button class="pill-btn sm" data-action="edit-ex-note" data-ex="${exIdx}">${ic('note', 'ic-sm')} ${ex.note ? esc(ex.note) : '메모'}</button>
                 </div>
 
                 <div class="live-set-grid" style="color:var(--text-muted);font-weight:700;text-align:center;">
-                  <span>세트</span><span>이전</span><span>KG</span><span>회</span><span>완료</span>
+                  <span>세트</span><span>이전</span><span>kg</span><span>${exerciseUnit(ex.name, ex.part)}</span><span>완료</span><span></span>
                 </div>
 
                 ${ex.sets.map((st, sIdx) => {
@@ -2367,12 +2855,10 @@
                       <span class="num" style="text-align:center;color:var(--text-sub);font-size:11.5px;">
                         ${prevText}<span id="up_${exIdx}_${sIdx}">${rec ? '<span class="pr-tag">신기록</span>' : up ? '<span class="up-tag">+UP</span>' : ''}</span>
                       </span>
-                      <input type="number" step="0.5" class="set-input num" value="${st.w}" placeholder="${st.hw ?? ''}" data-set-field="w" data-ex="${exIdx}" data-set="${sIdx}" />
-                      <input type="number" class="set-input num" value="${st.r}" placeholder="${st.hr ?? ''}" data-set-field="r" data-ex="${exIdx}" data-set="${sIdx}" />
-                      <div style="display:flex;gap:4px;justify-content:center;">
-                        <button class="set-check ${st.done ? 'done' : ''}" data-action="toggle-set-done" data-ex="${exIdx}" data-set="${sIdx}">${ic('check', 'ic-sm')}</button>
-                        <button class="set-check" style="width:24px;border:none;background:transparent;" data-action="del-live-set" data-ex="${exIdx}" data-set="${sIdx}">${ic('x', 'ic-sm')}</button>
-                      </div>
+                      <input type="number" step="any" inputmode="decimal" min="0" aria-label="${sIdx+1}세트 중량(kg)" class="set-input num" value="${esc(st.w)}" placeholder="${esc(st.hw ?? '')}" data-set-field="w" data-ex="${exIdx}" data-set="${sIdx}" />
+                      <input type="number" inputmode="numeric" min="1" aria-label="${sIdx+1}세트 ${exerciseUnit(ex.name, ex.part)}" class="set-input num" value="${esc(st.r)}" placeholder="${esc(st.hr ?? '')}" data-set-field="r" data-ex="${exIdx}" data-set="${sIdx}" />
+                      <button class="set-check ${st.done ? 'done' : ''}" data-action="toggle-set-done" data-ex="${exIdx}" data-set="${sIdx}" aria-pressed="${!!st.done}" aria-label="${sIdx + 1}세트 완료">${ic('check')}</button>
+                      ${ex.sets.length > 1 ? `<button class="wo-remove-set" data-action="del-live-set" data-ex="${exIdx}" data-set="${sIdx}" aria-label="${sIdx + 1}세트 삭제">${ic('x','ic-sm')}</button>` : '<span></span>'}
                     </div>
                   `;
                 }).join('')}
@@ -2410,6 +2896,7 @@
           : `마지막 운동은 ${dateLabelKo(lastWo).replace(/ \S+요일$/, '')}, ${gapDays === 1 ? '하루' : gapDays + '일'} 전이에요`;
         const calHtml = workoutCalendarHtml(dStr);
         const routines = state.workout.routines;
+        const past = dStr < getTodayStr(), future = dStr > getTodayStr();
         subHtml = `
           <section class="card ov-hero rise" style="--d:0;cursor:default;">
             <div class="ov-label">${dStr === getTodayStr() ? '오늘 운동' : '이날 운동'}</div>
@@ -2420,8 +2907,23 @@
               <div class="wo-none">아직 기록이 없어요</div>
               <div class="ov-sub">${lastWoText}</div>
             `}
-            <button class="pill-btn primary wo-big-btn tap" data-action="start-live-workout">${ic('plus', 'ic-sm')} 운동 시작</button>
+            ${!future ? `<button class="pill-btn primary wo-big-btn tap" data-action="start-live-workout">${ic('plus','ic-sm')} ${past ? '이날 운동 기록하기' : '운동 시작'}</button>` : ''}
+            ${past || future ? `<button class="pill-btn wo-big-btn ${future ? 'primary' : 'soft'}" data-action="wo-cal-date" data-date="${getTodayStr()}">오늘로 돌아가기</button>` : ''}
           </section>
+
+          ${future ? '' : `<section class="card rise" style="--d:1;">
+            <div class="ov-row" style="margin-bottom:10px;">
+              <h3 class="ov-sec">${past ? '이날 루틴 기록' : '루틴'}</h3>
+              <div style="display:flex;gap:4px;">
+                ${routines.length ? `<button class="ov-more" data-action="toggle-routine-edit">${ui.routineEditMode ? '완료' : '편집'}</button>` : ''}
+                <button class="ov-more" data-action="open-routine-modal">${ic('plus', 'ic-sm')} 만들기</button>
+              </div>
+            </div>
+            ${routines.length ? `<div class="rt-chips">${routines.map(rt => ui.routineEditMode
+              ? `<button class="rt-chip edit tap" data-action="edit-routine" data-id="${rt.id}">${esc(rt.name)} <span class="rt-n">${(rt.exercises || []).length}</span> ${ic('note', 'ic-sm')}</button>`
+              : `<button class="rt-chip tap" data-action="start-from-routine" data-id="${rt.id}">${ic(past ? 'plus' : 'play', 'ic-sm')} ${esc(rt.name)} <span class="rt-n">${(rt.exercises || []).length}</span></button>`).join('')}</div>`
+              : `<p class="ov-empty">자주 하는 운동을 루틴으로 저장해 두세요</p>`}
+          </section>`}
 
           ${calHtml}
           ${weeklyPartsHtml(dStr)}
@@ -2430,7 +2932,7 @@
             <section class="card rise" style="--d:${i + 2};">
               <div class="ov-row" style="align-items:flex-start;">
                 <div>
-                  <div class="ov-sec num">${esc(sess.time || '')} · ${sess.durationMin || 0}분</div>
+                  <div class="ov-sec num">${sess.time ? esc(sess.time) + ' · ' : ''} ${sess.durationMin || 0}분</div>
                   <div class="ov-hint num">${calcSessionVolume(sess).toLocaleString()}kg · ${calcSessionSets(sess)}세트</div>
                 </div>
                 <div style="display:flex;gap:6px;">
@@ -2442,48 +2944,36 @@
                 ${(sess.exercises || []).map(ex => `
                   <div class="wo-ex">
                     <div class="wo-ex-name">${esc(ex.name)}<span>${esc(ex.part || '')}</span></div>
-                    <div class="wo-ex-sets num">${(ex.sets || []).map(st => `<span>${st.w}<small>kg</small> × ${st.r}</span>`).join('')}</div>
+                    <div class="wo-ex-sets num">${(ex.sets || []).map(st => `<span>${st.w}<small>kg</small> × ${st.r}${exerciseUnit(ex.name, ex.part)}</span>`).join('')}</div>
                   </div>
                 `).join('')}
               </div>
             </section>
           `).join('')}
-
-          <section class="card rise" style="--d:4;">
-            <div class="ov-row" style="margin-bottom:10px;">
-              <h3 class="ov-sec">루틴</h3>
-              <div style="display:flex;gap:4px;">
-                ${routines.length ? `<button class="ov-more" data-action="toggle-routine-edit">${ui.routineEditMode ? '완료' : '편집'}</button>` : ''}
-                <button class="ov-more" data-action="open-routine-modal">${ic('plus', 'ic-sm')} 만들기</button>
-              </div>
-            </div>
-            ${routines.length ? `<div class="rt-chips">${routines.map(rt => ui.routineEditMode
-              ? `<button class="rt-chip edit tap" data-action="edit-routine" data-id="${rt.id}">${esc(rt.name)} <span class="rt-n">${(rt.exercises || []).length}</span> ${ic('note', 'ic-sm')}</button>`
-              : `<button class="rt-chip tap" data-action="start-from-routine" data-id="${rt.id}">${ic('play', 'ic-sm')} ${esc(rt.name)} <span class="rt-n">${(rt.exercises || []).length}</span></button>`).join('')}</div>`
-              : `<p class="ov-empty">자주 하는 운동을 루틴으로 저장하면 한 번에 시작할 수 있어요</p>`}
-          </section>
         `;
       } else {
         // 부위별 PR 정리
-        const prMap = {};
+        const prMap = Object.create(null);
         Object.entries(state.workout.logs || {}).forEach(([d, list]) => {
           list.forEach(sess => {
             (sess.exercises || []).forEach(ex => {
-              let bestW = -1, bestR = 0;
-              (ex.sets || []).forEach(s => {
+              for (const s of ex.sets || []) {
                 const w = Number(s.w) || 0, r = Number(s.r) || 0;
-                if (w > bestW || (w === bestW && r > bestR)) { bestW = w; bestR = r; }
-              });
-              if (bestW < 0) return;
-              const prev = prMap[ex.name];
-              if (!prev || bestW > prev.maxW || (bestW === prev.maxW && bestR > prev.reps)) {
-                prMap[ex.name] = { name: ex.name, maxW: bestW, reps: bestR, date: d, part: ex.part || '기타' };
+                if (w < 0 || r <= 0) continue;
+                const info = prMap[ex.name] ||= { name: ex.name, maxW: -1, reps: 0, part: ex.part || '기타', days: Object.create(null) };
+                if (w > info.maxW || (w === info.maxW && r > info.reps)) {
+                  info.maxW = w; info.reps = r; info.date = d;
+                }
+                const day = info.days[d] ||= {weight:0, count:0, volume:0};
+                day.weight = Math.max(day.weight,w);
+                day.count += r;
+                day.volume += w*r;
               }
             });
           });
         });
 
-        const grouped = {};
+        const grouped = Object.create(null);
         Object.values(prMap).forEach(item => {
           const p = item.part || '기타';
           if (!grouped[p]) grouped[p] = [];
@@ -2498,7 +2988,7 @@
 
         subHtml = `
           <div class="chip-row" style="margin-top:0;">
-            ${['전체', ...orderedParts].map(p => `<button class="filter-chip ${ui.prPart === p ? 'active' : ''}" data-action="pr-part" data-part="${p}">${p}</button>`).join('')}
+            ${['전체', ...orderedParts].map(p => `<button class="filter-chip ${ui.prPart === p ? 'active' : ''}" data-action="pr-part" data-part="${esc(p)}">${esc(p)}</button>`).join('')}
           </div>
           ${activeParts.length ? activeParts.map(part => `
             <section class="card">
@@ -2513,13 +3003,14 @@
                     <div class="feed-meta num">${esc(info.date)}</div>
                   </div>
                   <div class="feed-right num" style="text-align:right;">
-                    <span style="color:var(--primary);font-size:15.5px;">${info.maxW} kg</span>
-                    <span style="color:var(--text-sub);font-size:12px;margin-left:4px;">× ${info.reps}회</span>
+                    <span style="color:var(--primary);font-size:15.5px;">${info.maxW ? info.maxW + ' kg' : ''}</span>
+                    <span style="color:var(--text-sub);font-size:12px;margin-left:4px;">${info.maxW ? '× ' : ''}${info.reps}${exerciseUnit(info.name, info.part)}</span>
                   </div>
                 </div>
+                ${exerciseTrendHtml(info)}
               `).join('')}
             </section>
-          `).join('') : `<section class="card"><p class="empty-msg">기록 없음</p></section>`}
+          `).join('') : `<section class="card"><p class="empty-msg">운동을 기록하면 종목별 최고 기록이 보여요</p></section>`}
         `;
       }
 
@@ -2530,7 +3021,7 @@
         <div>
           <div class="seg-tabs">
             <button class="seg-btn ${sub === 'log' ? 'active' : ''}" data-action="sub-tab" data-main="workout" data-sub="log">운동 일지</button>
-            <button class="seg-btn ${sub === 'pr' ? 'active' : ''}" data-action="sub-tab" data-main="workout" data-sub="pr">PR</button>
+            <button class="seg-btn ${sub === 'pr' ? 'active' : ''}" data-action="sub-tab" data-main="workout" data-sub="pr">개인 최고 기록</button>
           </div>
         </div>
         ${subHtml}
@@ -2538,139 +3029,248 @@
     }
 
     // 12. TAB 6: REVIEW
+    function monthMetrics(ym, through = 31) {
+      const matches = d => typeof d === 'string' && d.startsWith(ym + '-') && Number(d.slice(-2)) <= through;
+      const tx = state.budget.transactions.filter(t => matches(t.date));
+      const amount = type => tx.filter(t => t.type === type).reduce((n,t) => n + (Number(t.amount)||0), 0);
+      const expense = amount('expense');
+      const workouts = Object.entries(state.workout.logs).filter(([d,rows]) => matches(d) && rows.length);
+      const sessions = workouts.flatMap(([,rows]) => rows);
+      const meals = Object.entries(state.diet.logs).filter(([d,rows]) => matches(d) && rows.length);
+      const protein = meals.map(([,rows]) => rows.reduce((n,m) => n + (Number(m.protein)||0),0));
+      const goal = state.diet.usesExampleGoals ? 0 : Number(state.diet.goals.protein);
+      const repeatDates = (state.schedule.repeats || []).flatMap(r => (r.doneDates || []).filter(matches));
+      const tasks = state.schedule.todos.filter(t => t.done && matches(t.date));
+      const dates = new Set([...workouts.map(([d])=>d), ...meals.map(([d])=>d), ...repeatDates,
+        ...tasks.map(t=>t.date), ...state.diet.bodyLogs.filter(t=>matches(t.date)).map(t=>t.date),
+        ...tx.filter(t=>!t.auto).map(t=>t.date)]);
+      return {
+        ym, days: dates.size, tx: tx.length, expense, net: amount('income')-expense,
+        count: sessions.length, exercise: workouts.length,
+        volume: Math.round(sessions.reduce((n,w) => n + calcSessionVolume(w), 0)),
+        meals: meals.length, avg: meals.length ? Math.round(protein.reduce((a,b)=>a+b,0) / meals.length) : null,
+        goalDays: goal > 0 ? protein.filter(n => n >= goal).length : null,
+        tasks: tasks.length + repeatDates.length, repeats: repeatDates.length
+      };
+    }
     function renderReview() {
       const ym = state.review.currentMonth || getCurYm();
-      const monthTx = state.budget.transactions.filter(t => (t.date || '').startsWith(ym));
-      const inc = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-      const exp = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-      const net = inc - exp;
-
-      const woDates = Object.keys(state.workout.logs || {}).filter(d => d.startsWith(ym) && (state.workout.logs[d] || []).length > 0);
-      let monthVol = 0;
-      woDates.forEach(d => { (state.workout.logs[d] || []).forEach(w => { monthVol += calcSessionVolume(w); }); });
-
-      const dietDates = Object.keys(state.diet.logs || {}).filter(d => d.startsWith(ym) && (state.diet.logs[d] || []).length > 0);
-      let totalPro = 0;
-      dietDates.forEach(d => { totalPro += (state.diet.logs[d] || []).reduce((s, m) => s + (Number(m.protein) || 0), 0); });
-      const avgPro = dietDates.length > 0 ? Math.round(totalPro / dietDates.length) : 0;
-
-      const noteObj = state.review.notes[ym] || { good: '' };
-
+      const thisMonth = ym === getCurYm();
+      const through = thisMonth ? Number(getTodayStr().slice(-2)) : 31;
+      const curr = monthMetrics(ym,through), prev = monthMetrics(shiftMonth(ym,-1),through);
+      const notes = state.review.notes[ym] || {};
+      const delta = (a,b,unit) => {
+        if (a == null || b == null) return '비교할 기록 부족';
+        if (a === b) return '지난달과 같아요';
+        return `지난달보다 ${Math.abs(a-b).toLocaleString('ko-KR')}${unit} ${a > b ? '증가' : '감소'}`;
+      };
+      const metric = (title,value,detail) => `<div class="card review-metric"><div class="mini-lbl">${title}</div>
+          <div class="stat-val num">${value || '기록 없음'}</div><div class="stat-hint">${detail}</div></div>`;
+      const months = Array.from({length:6},(_,i) => i === 5 ? curr : monthMetrics(shiftMonth(ym,i-5)));
+      const max = Math.max(1, ...months.map(m => m.days));
+      const note = (id,label,hint) => `<label class="review-question">${label}
+          <textarea class="textarea" rows="3" data-review="${id}" placeholder="${hint}">${esc(notes[id] || '')}</textarea></label>`;
+      const goal = curr.goalDays == null ? '' : ` · 지금의 단백질 목표(${Number(state.diet.goals.protein)}g)를 채운 날 ${curr.goalDays}일`;
       return `
-        <h1 class="page-title">월간 결산</h1>
         <div class="month-nav">
-          <button class="icon-btn" data-action="review-month" data-delta="-1">${ic('chevLeft')}</button>
-          <span class="month-label num">${ym}</span>
-          <button class="icon-btn" data-action="review-month" data-delta="1">${ic('chevRight')}</button>
+          <button class="icon-btn" aria-label="이전 달" data-action="review-month" data-delta="-1">${ic('chevLeft')}</button>
+          <span class="month-label num">${Number(ym.slice(0,4))}년 ${Number(ym.slice(-2))}월</span>
+          <button class="icon-btn" aria-label="다음 달" data-action="review-month" data-delta="1">${ic('chevRight')}</button>
         </div>
-
+        <section class="card review-summary">
+          <h2 class="sec-title">${curr.days ? `${curr.days}일 동안 기록했어요` : '직접 남긴 기록이 없어요'}</h2>
+          <p>${curr.days ? `완료한 할 일 ${curr.tasks}개 · 반복 할 일 ${curr.repeats}개 포함` : '식단, 운동, 지출을 적거나 할 일을 마치면 이곳에 모여요.'}</p>
+          <details><summary>기록 일수 추이</summary>
+            <div class="seg-tabs" aria-label="표시 기간">
+              <button class="seg-btn" aria-pressed="false" data-action="trend-range" data-count-months="3">3개월</button>
+              <button class="seg-btn active" aria-pressed="true" data-action="trend-range" data-count-months="6">6개월</button>
+            </div>
+            <div class="month-trend">${months.map(m=>`<div><strong>${m.days || '–'}</strong>
+              <span style="height:${Math.round(m.days/max*56)}px"></span>${Number(m.ym.slice(-2))}월</div>`).join('')}</div>
+            <p>직접 쓴 가계부, 식단, 체중, 운동, 완료한 할 일의 날짜를 중복 없이 세요. 자동 지출은 제외해요.</p>
+          </details>
+        </section>
+        <div class="review-label">${thisMonth ? `1일부터 ${through}일까지 · 지난달 같은 기간과 비교` : '지난달 한 달과 비교'}</div>
         <div class="grid-2">
-          <div class="card" style="margin-bottom:0;"><div class="mini-lbl">월 지출</div><div class="stat-val num" style="color:var(--red);">-${won(exp)}</div></div>
-          <div class="card" style="margin-bottom:0;"><div class="mini-lbl">월 순수지</div><div class="stat-val num" style="color:var(--primary);">${net >= 0 ? '+' : '-'}${won(Math.abs(net))}</div></div>
-          <div class="card" style="margin-bottom:0;"><div class="mini-lbl">운동 일수</div><div class="stat-val num" style="color:var(--green);">${woDates.length}일</div><div class="stat-hint num">${monthVol.toLocaleString()} kg</div></div>
-          <div class="card" style="margin-bottom:0;"><div class="mini-lbl">평균 단백질</div><div class="stat-val num">${avgPro}g</div><div class="stat-hint num">${dietDates.length}일 기준</div></div>
+          ${metric('운동 일수', curr.exercise ? curr.exercise+'일' : '', curr.exercise ? `${curr.count}회 · ${delta(curr.exercise||null,prev.exercise||null,'일')}` : '운동을 마치면 집계돼요')}
+          ${metric('총 운동량', curr.exercise ? curr.volume.toLocaleString()+' kg' : '', delta(curr.exercise ? curr.volume:null,prev.exercise ? prev.volume:null,'kg'))}
+          ${metric('월 지출', curr.tx ? won(curr.expense) : '', delta(curr.tx ? curr.expense:null,prev.tx ? prev.expense:null,'원'))}
+          ${metric('수입에서 지출을 뺀 금액', curr.tx ? won(curr.net) : '', delta(curr.tx ? curr.net:null,prev.tx ? prev.net:null,'원'))}
         </div>
-
         <section class="card">
-          <h3 class="sec-title num" style="font-size:17px;margin-bottom:12px;">${ym} 회고 노트</h3>
-          <textarea class="textarea" rows="7" data-review="good">${esc(noteObj.good || '')}</textarea>
+          <h3 class="ov-sec">${curr.meals ? `식단 ${curr.meals}일 기록` : '식단 기록 없음'}</h3>
+          <p class="week-values">${curr.meals ? `기록한 날 평균 단백질 ${curr.avg}g${goal}` : '식단을 기록한 날만 평균에 포함해요.'}</p>
+          ${curr.meals ? '<div class="feed-meta">일부 끼니만 적은 날도 포함돼요.</div>' : ''}
+        </section>
+        <section class="card">
+          <div class="ov-row"><h3 class="ov-sec">이번 달 회고</h3><span id="noteStatus" role="status" class="feed-meta">${storageIssues.size ? '저장 상태 확인 필요' : '입력하면 자동 저장'}</span></div>
+          ${note('good','계속하고 싶은 일','이번 달에 잘한 일을 적어 보세요')}
+          ${note('hard','어려웠던 점','어떤 날에 실천하기 어려웠나요?')}
+          ${note('next','다음 달의 작은 목표','예) 점심을 먹고 10분 걷기')}
         </section>
       `;
     }
 
-    // 12-1. 바디체크 (비밀번호 잠금 · 사진/영상)
-    // 사진·영상은 이 기기의 IndexedDB에만, 날짜·메모는 따로 된 localStorage 키에 둔다.
-    // JSON 백업(state)에는 들어가지 않는다. 간단 잠금이라 암호화는 하지 않는다.
+    // 12-1. 바디체크 • 일반 백업과 분리한다. 기존 메타데이터와 Blob도 읽는다.
     const BODY_PIN_KEY = 'heo_taegyu_body_pin_v1';
     const BODY_META_KEY = 'heo_taegyu_body_meta_v1';
     const BODY_DB = 'heo_taegyu_body_v1';
-    const body = { unlocked: false, buf: '', stage: 'enter', first: '', msg: '', err: false, busy: false, urls: new Map() };
-
-    function bodyDb() {
-      return new Promise((res, rej) => {
-        const r = indexedDB.open(BODY_DB, 1);
-        r.onupgradeneeded = () => r.result.createObjectStore('media');
-        r.onsuccess = () => res(r.result);
-        r.onerror = () => rej(r.error);
+    const body = { unlocked: false, buf: '', stage: 'enter', first: '', msg: '', err: false, busy: false,
+      urls: new Map(), key: null, epoch: 0, writing: false, memoQueue: Promise.resolve(), olderFirst: false };
+    const bodyId = prefix => prefix + Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2,'0')).join('');
+    const bodyDateOk = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) &&
+      Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+    function bodyCheck(list) {
+      if (!Array.isArray(list)) throw Error('기록 형식 오류');
+      const ids = new Set();
+      function unique(id) {
+        if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,90}$/.test(id) || ids.has(id)) throw Error('식별자 오류');
+        ids.add(id);
+      }
+      for (const r of list) {
+        unique(r.id);
+        if (!bodyDateOk(r.date) || !Array.isArray(r.items) || typeof (r.memo ?? '') !== 'string') throw Error('기록 형식 오류');
+        for (const item of r.items) {
+          unique(item.mid);
+          if (!['img','video'].includes(item.type)) throw Error('자료 형식 오류');
+        }
+      }
+      return list;
+    }
+    function bodyMeta() { return bodyCheck(JSON.parse(localStorage.getItem(BODY_META_KEY) ?? '[]')); }
+    function bodySaveMeta(list) { localStorage.setItem(BODY_META_KEY, JSON.stringify(bodyCheck(list))); }
+    function bodyHasPin() { return !!localStorage.getItem(BODY_PIN_KEY); }
+    function bodyTx(mode, fn) {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(BODY_DB, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore('media');
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          let tx;
+          try {
+            tx = db.transaction('media', mode);
+            const result = fn(tx.objectStore('media'));
+            tx.oncomplete = () => resolve(result?.result);
+            tx.onabort = () => reject(tx.error || Error('저장 중단'));
+          } catch (err) { tx?.abort(); reject(err); }
+          finally { db.close(); }
+        };
       });
     }
-    async function bodyTx(mode, fn) {
-      const db = await bodyDb();
-      return new Promise((res, rej) => {
-        const tx = db.transaction('media', mode);
-        const out = fn(tx.objectStore('media'));
-        tx.oncomplete = () => { db.close(); res(out && 'result' in out ? out.result : undefined); };
-        tx.onerror = () => { db.close(); rej(tx.error); };
-      });
-    }
-    const bodyPut = (id, blob) => bodyTx('readwrite', st => st.put(blob, id));
     const bodyGet = id => bodyTx('readonly', st => st.get(id));
     const bodyDel = ids => bodyTx('readwrite', st => { ids.forEach(id => st.delete(id)); });
-
-    function bodyMeta() { try { return JSON.parse(localStorage.getItem(BODY_META_KEY)) || []; } catch (e) { return []; } }
-    function bodySaveMeta(list) { localStorage.setItem(BODY_META_KEY, JSON.stringify(list)); }
-    function bodyHasPin() { return !!localStorage.getItem(BODY_PIN_KEY); }
-    // HTTPS 외 환경(file://, http://)에서도 같은 SHA-256 해시를 내기 위한 순수 JS 폴백
-    function sha256Fallback(str) {
-      const bytes = new TextEncoder().encode(str);
-      const K = [
-        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-      ];
-      const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-      const bitLen = bytes.length * 8;
-      const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
-      const buf = new Uint8Array(padLen);
-      buf.set(bytes);
-      buf[bytes.length] = 0x80;
-      const view = new DataView(buf.buffer);
-      view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
-      view.setUint32(padLen - 4, bitLen >>> 0, false);
-      const w = new Uint32Array(64);
-      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
-      for (let i = 0; i < padLen; i += 64) {
-        for (let t = 0; t < 16; t++) w[t] = view.getUint32(i + t * 4, false);
-        for (let t = 16; t < 64; t++) {
-          const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
-          const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
-          w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
-        }
-        let [a, b, c, d, e, f, g, h] = H;
-        for (let t = 0; t < 64; t++) {
-          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-          const ch = (e & f) ^ (~e & g);
-          const t1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
-          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-          const maj = (a & b) ^ (a & c) ^ (b & c);
-          const t2 = (S0 + maj) >>> 0;
-          h = g; g = f; f = e; e = (d + t1) >>> 0;
-          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
-        }
-        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
-        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
-      }
-      return H.map(x => x.toString(16).padStart(8, '0')).join('');
+    const bodyEncode = text => new TextEncoder().encode(text);
+    const bodyDecode = bytes => new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+    const bodyBytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const bodyB64 = data => btoa(Array.from(data, b => String.fromCharCode(b)).join(''));
+    async function bodyDerive(secret, salt) {
+      const password = await crypto.subtle.importKey('raw', bodyEncode(secret), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name:'PBKDF2', hash:'SHA-256', iterations:600000, salt }, password,
+        {name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
     }
-    async function bodyHash(pin, salt) {
-      const msg = salt + ':' + pin;
-      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
-        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    async function bodySeal(key, data, context) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ciphertext = await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bodyEncode(context)}, key, data);
+      const box = new Uint8Array(12 + ciphertext.byteLength);
+      box.set(iv); box.set(new Uint8Array(ciphertext),12);
+      return box;
+    }
+    function bodyOpen(key, box, context) {
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:box.subarray(0,12),additionalData:bodyEncode(context)},key,box.subarray(12));
+    }
+    // 4MB 단위로 처리해서 긴 영상도 한 번에 메모리에 올리지 않는다.
+    const BODY_PART = 4 * 1024 * 1024;
+    async function bodyTransform(blob, key, mid, mime, decrypt) {
+      const parts = [], size = BODY_PART + (decrypt ? 28 : 0);
+      const epoch = body.epoch;
+      for (let pos = 0; pos < blob.size; pos += size) {
+        if (!body.unlocked || epoch !== body.epoch) throw Error('잠김');
+        const piece = new Uint8Array(await blob.slice(pos, pos + size).arrayBuffer());
+        const context = [mid, mime, pos / size, Math.ceil(blob.size / size)].join(':');
+        const result = await (decrypt ? bodyOpen : bodySeal)(key, piece, context);
+        parts.push(new Blob([result]));
       }
-      return sha256Fallback(msg);
+      return new Blob(parts, { type: decrypt ? mime : 'application/octet-stream' });
+    }
+    async function bodyReadFile(mid) {
+      const key = body.key;
+      const item = await bodyGet(mid);
+      if (!item || !key || key !== body.key) throw Error('원본을 읽을 수 없어요');
+      if (item instanceof Blob) return item; // 이전 버전
+      return bodyTransform(item.box, key, mid, item.mime, true);
+    }
+    async function bodyEncryptFile(blob, key, mid) {
+      return {mime:blob.type, box:await bodyTransform(blob, key, mid, blob.type, false)};
+    }
+    async function bodyReadMemo(r, key) {
+      return r.memoBox ? bodyDecode(await bodyOpen(key, bodyBytes(r.memoBox), 'memo:'+r.id)) : (r.memo || '');
+    }
+    async function bodyEncryptMemo(r, value, key) {
+      r.memoBox = bodyB64(await bodySeal(key, bodyEncode(value), 'memo:'+r.id));
+      delete r.memo;
     }
     function bodyLock() {
-      body.unlocked = false; body.buf = ''; body.first = ''; body.msg = ''; body.err = false;
+      body.epoch++;
+      body.unlocked = false; body.key = null; body.stage = 'enter'; body.buf = ''; body.first = ''; body.msg = ''; body.err = false;
       body.urls.forEach(u => URL.revokeObjectURL(u)); body.urls.clear();
+      const panel = document.getElementById('modalSheet');
+      if (panel?.querySelector('[data-bc-panel],.bc-view')) panel.replaceChildren();
+    }
+    // 기존 PIN은 기존 검증을 통과한 뒤에만 새 형식으로 전환한다.
+    async function bodyUnlock(pin, epoch) {
+      const raw = localStorage.getItem(BODY_PIN_KEY);
+      const saved = JSON.parse(raw);
+      if (saved && saved.version !== 2) {
+        const hash = await crypto.subtle.digest('SHA-256', bodyEncode(saved.salt + ':' + pin));
+        if (Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('') !== saved.hash) return false;
+      }
+      const salt = saved?.version === 2 ? bodyBytes(saved.salt) : crypto.getRandomValues(new Uint8Array(16));
+      const key = await bodyDerive(pin,salt);
+      let config;
+      if (saved?.version === 2) {
+        try { await bodyOpen(key,bodyBytes(saved.check),'pin'); } catch { return false; }
+      } else {
+        config = {version:2, salt:bodyB64(salt), check:bodyB64(await bodySeal(key,bodyEncode('body'),'pin'))};
+      }
+      if (body.epoch !== epoch || document.hidden || raw !== localStorage.getItem(BODY_PIN_KEY)) throw Error('잠김');
+      if (config) localStorage.setItem(BODY_PIN_KEY, JSON.stringify(config));
+      body.key = key;
+      body.unlocked = true;
+      return true;
+    }
+    async function bodyKey(k) {
+      if (body.busy || body.unlocked) return;
+      if (k === 'del') { body.buf = body.buf.slice(0,-1); render(); return; }
+      if (!/^\d$/.test(k) || body.buf.length >= 6) return;
+      body.buf += k; body.err = false; body.msg = '';
+      render();
+      if (body.buf.length < 6) return;
+      body.busy = true;
+      const pin = body.buf, epoch = body.epoch;
+      try {
+        const setting = !bodyHasPin();
+        if (setting && body.stage !== 'set2') { body.first = pin; body.stage = 'set2'; }
+        else if (setting && pin !== body.first) {
+          body.stage = 'set1'; body.first = ''; body.err = true; body.msg = '두 번 누른 숫자가 달라요. 다시 정해 주세요';
+        } else if (await bodyUnlock(pin,epoch)) {
+          body.stage = 'enter'; body.first = '';
+          navigator.storage?.persist?.().catch(() => {});
+        } else { body.err = true; body.msg = '비밀번호가 달라요'; }
+      } catch {
+        if (epoch === body.epoch) { body.err = true; body.msg = '잠금을 열 수 없어요. 저장 공간과 브라우저 권한을 확인해 주세요.'; }
+      } finally {
+        body.buf = ''; body.busy = false;
+        if (state.activeTab === 'body') render();
+      }
     }
 
     function renderBody() {
+      try {
+        if (!window.crypto?.subtle) return '<section class="card">기록을 보호하려면 HTTPS 주소에서 바디체크를 열어 주세요.</section>';
+        if (body.unlocked) bodyMeta();
+        else bodyHasPin();
+      } catch { return '<section class="card">기록을 열 수 없어요. 기존 자료를 지우지 말고 브라우저의 저장 권한을 확인해 주세요.</section>'; }
       if (!body.unlocked) {
         const setting = !bodyHasPin();
         if (setting && body.stage === 'enter') body.stage = 'set1';
@@ -2681,13 +3281,14 @@
             <div class="bc-lock-ic">${ic('lock')}</div>
             <div class="bc-lock-title">${title}</div>
             <p class="bc-lock-sub ${body.err ? 'err' : ''}">${esc(body.msg || (setting ? '바디체크에 들어갈 때마다 물어봐요' : ''))}</p>
+            ${setting ? '<p class="bc-note">새 사진·영상과 메모는 이 기기에 암호화해요.<br>일반 백업에서 제외돼요. 잠금 번호를 잊으면 별도 백업이 필요해요.</p>' : ''}
             <div class="bc-dots">${[0,1,2,3,4,5].map(i => `<span class="bc-dot ${i < body.buf.length ? 'on' : ''}"></span>`).join('')}</div>
             <div class="bc-pad">${keys.map(k => k === '' ? '<span></span>'
               : `<button class="bc-key ${k === 'del' ? 'ghost' : ''}" data-action="body-key" data-k="${k}">${k === 'del' ? '지우기' : k}</button>`).join('')}</div>
             ${setting ? '' : '<button class="bc-forgot" data-action="body-forgot">비밀번호를 잊었어요</button>'}
           </section>`;
       }
-      const list = bodyMeta().slice().sort((a, b) => b.date.localeCompare(a.date));
+      const list = bodyMeta().sort((a,b) => body.olderFirst ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
       const dayGap = (a, b) => Math.round((new Date(a) - new Date(b)) / 86400000);
       return `
         <div class="bc-head">
@@ -2700,10 +3301,23 @@
             <input class="input num" type="date" id="bodyDate" value="${getTodayStr()}" />
             <button class="pill-btn primary" data-action="body-pick">${ic('camera', 'ic-sm')} 사진·영상</button>
           </div>
-          <p class="bc-note">이 휴대폰에만 저장돼요. 백업 파일에는 들어가지 않아요.</p>
+          <p class="bc-note">같은 조명과 거리에서 같은 자세로 촬영해 보세요.</p>
+        </section>
+        <section class="card">
+          <h3 class="sec-title">바디체크 백업</h3>
+          <p class="bc-note">이 기기에만 저장되며 일반 JSON 백업에서 제외돼요.</p>
+          ${list.some(r => r.memo || r.items.some(i => !i.sealed)) ? '<p class="bc-note">이전 버전 자료는 기기에 암호화되지 않은 상태로 남아 있어요. 별도 백업 파일은 모두 암호화돼요.</p>' : ''}
+          <div class="bc-add-row" style="margin:12px 0 0">
+            <button class="pill-btn" data-bc="export">암호화 백업</button>
+            <button class="pill-btn" data-bc="import">백업 복원</button>
+          </div>
+        </section>
+        <section class="bc-add-row" style="display:${list.length ? 'grid' : 'none'}">
+          <button class="pill-btn primary" data-bc="compare">사진 비교</button>
+          <button class="pill-btn" data-bc="sort">${body.olderFirst ? '최신순으로 보기' : '오래된 순으로 보기'}</button>
         </section>
         ${list.length ? list.map((r, i) => {
-          const prev = list[i + 1];
+          const prev = list[i + (body.olderFirst ? -1 : 1)];
           return `
           <section class="card" data-body-rec="${r.id}">
             <div class="bc-day-head">
@@ -2711,11 +3325,11 @@
               <span class="bc-day-gap num">${prev ? `지난 기록보다 ${dayGap(r.date, prev.date)}일 뒤` : '첫 기록'}</span>
             </div>
             <div class="bc-grid">${r.items.map(it => `
-              <button class="bc-thumb" data-action="body-view" data-rec="${r.id}" data-mid="${it.mid}">
+              <button class="bc-thumb" aria-label="${r.date} ${it.type==='video'?'영상':'사진'} 보기" data-action="body-view" data-rec="${r.id}" data-mid="${it.mid}">
                 <span class="bc-media" data-mid="${it.mid}" data-type="${it.type}"></span>
                 ${it.type === 'video' ? `<span class="bc-badge">${ic('play')}</span>` : ''}
               </button>`).join('')}</div>
-            <input class="input bc-memo" data-body-memo="${r.id}" placeholder="메모 (예: 아침 공복, 펌핑 전)" value="${esc(r.memo || '')}" />
+            <input class="input bc-memo" data-body-memo="${r.id}" ${r.memoBox ? 'disabled' : ''} aria-label="${r.date} 메모" placeholder="메모 (예: 아침 공복, 펌핑 전)" value="${esc(r.memo || '')}" />
           </section>`;
         }).join('') : '<section class="card"><p class="empty-msg">아직 기록이 없어요. 첫 바디체크를 남겨 보세요.</p></section>'}
       `;
@@ -2723,80 +3337,234 @@
 
     async function bodyUrl(mid) {
       if (body.urls.has(mid)) return body.urls.get(mid);
-      const blob = await bodyGet(mid);
-      if (!blob) return '';
+      const key = body.key;
+      const blob = await bodyReadFile(mid);
+      if (!key || key !== body.key) return '';
+      if (body.urls.has(mid)) return body.urls.get(mid);
       const u = URL.createObjectURL(blob);
       body.urls.set(mid, u);
       return u;
     }
     async function bodyHydrate() {
+      const key = body.key;
+      const list = bodyMeta();
+      for (const input of document.querySelectorAll('[data-body-memo]:disabled')) {
+        try {
+          const r = list.find(rec => rec.id === input.dataset.bodyMemo);
+          const memo = await bodyReadMemo(r,key);
+          if (key !== body.key || !input.isConnected) return;
+          input.value = memo; input.disabled = false;
+        } catch { input.placeholder = '메모를 열 수 없어요'; }
+      }
       for (const el of document.querySelectorAll('.bc-media[data-mid]')) {
+        if (!el.isConnected || key !== body.key) break;
         try {
           const u = await bodyUrl(el.dataset.mid);
-          if (!u || !el.isConnected) continue;
+          if (!u || !el.isConnected || key !== body.key) continue;
           el.outerHTML = el.dataset.type === 'video'
             ? `<video src="${u}#t=0.1" muted playsinline preload="metadata"></video>`
             : `<img src="${u}" alt="" />`;
-        } catch (e) { /* 하나가 실패해도 나머지는 보여 준다 */ }
+        } catch { el.textContent = '열 수 없음'; }
       }
     }
 
-    async function bodyKey(k) {
-      if (body.busy) return;
-      if (k === 'del') { body.buf = body.buf.slice(0, -1); render(); return; }
-      if (body.buf.length >= 6) return;
-      body.buf += k; body.err = false; body.msg = '';
-      render();
-      if (body.buf.length < 6) return;
-      body.busy = true;
-      const pin = body.buf;
-      await new Promise(r => setTimeout(r, 120));
+    // 새 파일은 add로만 기록하고 메타데이터 저장 실패 시 이번에 추가한 파일만 되돌린다.
+    async function bodyCommit(before, list, additions, key, current = () => true) {
+      const check = () => {
+        if (!current() || !key || key !== body.key || localStorage.getItem(BODY_META_KEY) !== before) throw Error('기록이 변경됨');
+      };
+      check();
+      if (!additions.size) return;
+      await bodyTx('readwrite', st => { additions.forEach((file,mid) => st.add(file,mid)); });
+      try { check(); bodySaveMeta(list); }
+      catch (err) { await bodyDel([...additions.keys()]); throw err; }
+    }
+    async function bodyWrite(task, failure) {
+      if (body.writing || !body.unlocked) return;
+      body.writing = true;
+      const key = body.key;
       try {
-        if (!bodyHasPin()) {
-          if (body.stage !== 'set2') { body.first = pin; body.stage = 'set2'; }
-          else if (pin !== body.first) { body.stage = 'set1'; body.first = ''; body.err = true; body.msg = '두 번 누른 숫자가 달라요. 다시 정해 주세요'; }
-          else {
-            const salt = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b => b.toString(16).padStart(2, '0')).join('');
-            localStorage.setItem(BODY_PIN_KEY, JSON.stringify({ salt, hash: await bodyHash(pin, salt) }));
-            body.stage = 'enter'; body.first = ''; body.unlocked = true;
-            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-          }
-        } else {
-          const saved = JSON.parse(localStorage.getItem(BODY_PIN_KEY));
-          if (await bodyHash(pin, saved.salt) === saved.hash) body.unlocked = true;
-          else { body.err = true; body.msg = '비밀번호가 달라요'; }
+        await body.memoQueue;
+        if (key === body.key) await task(key);
+      } catch {
+        if (key === body.key) showToast(failure);
+      } finally { body.writing = false; }
+    }
+    function bodyAddFiles(files) {
+      const date = document.getElementById('bodyDate')?.value;
+      if (!bodyDateOk(date)) return showToast('기록 날짜를 선택해 주세요');
+      return bodyWrite(async key => {
+        const before = localStorage.getItem(BODY_META_KEY), list = bodyMeta(), additions = new Map();
+        let rec = list.find(r => r.date === date);
+        if (!rec) { rec = { id:bodyId('b'), date, items:[], memo:'' }; list.push(rec); }
+        showToast('기록을 암호화하고 있어요');
+        for (const f of files) {
+          if (!f.size || !/^(image|video)\//.test(f.type)) continue;
+          const mid = bodyId('m');
+          additions.set(mid, await bodyEncryptFile(f,key,mid));
+          rec.items.push({mid,type:f.type.startsWith('video/') ? 'video' : 'img', sealed:true});
         }
-      } finally {
-        body.buf = ''; body.busy = false;
-        render();
-      }
+        if (!additions.size) return showToast('사진이나 영상을 선택해 주세요');
+        await bodyCommit(before,list,additions,key);
+        if (key === body.key) { showToast(`${additions.size}개 저장했어요`); render(); }
+      }, '저장하지 못했어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.');
     }
 
-    async function bodyAddFiles(files) {
-      const date = (document.getElementById('bodyDate') || {}).value || getTodayStr();
-      const list = bodyMeta();
-      let rec = list.find(r => r.date === date);
-      if (!rec) { rec = { id: 'b' + Date.now().toString(36), date, items: [], memo: '' }; list.push(rec); }
-      let n = 0;
-      for (const f of files) {
-        const type = f.type.startsWith('video') ? 'video' : f.type.startsWith('image') ? 'img' : '';
-        if (!type) continue;
-        const mid = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-        try { await bodyPut(mid, f); rec.items.push({ mid, type }); n++; }
-        catch (e) { showToast('저장 공간이 부족해서 일부를 못 넣었어요'); break; }
+    // 암호화된 별도 백업. BC01 + salt + 목차 길이 + 보호된 목차 + 순서대로 이어진 미디어.
+    async function bodyExport(secret, from, to, key) {
+      const rows = bodyMeta().filter(r => (!from || r.date >= from) && (!to || r.date <= to));
+      if (!rows.length) throw Error('empty');
+      const salt = crypto.getRandomValues(new Uint8Array(16)), archiveKey = await bodyDerive(secret,salt);
+      const records = [], files = [];
+      for (const r of rows) {
+        const row = {id:r.id, date:r.date, memo:await bodyReadMemo(r,key), items:[]};
+        for (const it of r.items) {
+          const file = await bodyReadFile(it.mid);
+          const box = await bodyTransform(file,archiveKey,it.mid,file.type,false);
+          if (body.key !== key) throw Error('잠김');
+          files.push(box);
+          row.items.push({mid:it.mid,type:it.type,mime:file.type,size:box.size});
+        }
+        records.push(row);
       }
-      if (!rec.items.length) { bodySaveMeta(list.filter(r => r !== rec)); render(); return; }
-      bodySaveMeta(list);
-      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-      showToast(`${n}개 저장했어요`);
-      render();
+      const index = await bodySeal(archiveKey,bodyEncode(JSON.stringify(records)),'BC01');
+      const length = new Uint8Array(4);
+      if (index.byteLength > 16*1024*1024) throw Error('large');
+      new DataView(length.buffer).setUint32(0,index.byteLength);
+      return new Blob(['BC01',salt,length,index,...files], {type:'application/octet-stream'});
     }
+    async function bodyImport(file, secret, key, current) {
+      const header = new Uint8Array(await file.slice(0,24).arrayBuffer());
+      if (header.length !== 24 || bodyDecode(header.subarray(0,4)) !== 'BC01') throw Error('형식');
+      let pos = 24 + new DataView(header.buffer).getUint32(20);
+      if (pos > file.size || pos > 24 + 16*1024*1024) throw Error('크기');
+      const archiveKey = await bodyDerive(secret,header.subarray(4,20));
+      const index = new Uint8Array(await file.slice(24,pos).arrayBuffer());
+      const records = bodyCheck(JSON.parse(bodyDecode(await bodyOpen(archiveKey,index,'BC01'))));
+      const before = localStorage.getItem(BODY_META_KEY), list = bodyMeta();
+      const ids = new Set(list.flatMap(r => r.items.map(it => it.mid)));
+      const additions = new Map();
+      let memoConflicts = 0, duplicates = 0;
+      for (const r of records) {
+        const items = [];
+        for (const it of r.items) {
+          const {mid, type, mime, size} = it;
+          if (!Number.isSafeInteger(size) || size <= 28 || pos + size > file.size || typeof mime !== 'string' ||
+              !mime.startsWith(type === 'video' ? 'video/' : 'image/') || mime.length > 200) throw Error('형식');
+          const plain = await bodyTransform(file.slice(pos,pos+size),archiveKey,mid,mime,true);
+          pos += size;
+          if (ids.has(mid)) { duplicates++; continue; }
+          additions.set(mid,await bodyEncryptFile(plain,key,mid));
+          items.push({mid,type,sealed:true});
+        }
+        if (!items.length) continue;
+        let row = list.find(x => x.date === r.date);
+        if (!row) { row = {id:bodyId('b'),date:r.date,items:[]}; list.push(row); }
+        row.items.push(...items);
+        if (r.memo && !row.memoBox && !row.memo) await bodyEncryptMemo(row,r.memo,key);
+        else if (r.memo && await bodyReadMemo(row,key) !== r.memo) memoConflicts++;
+      }
+      if (pos !== file.size || !records.length) throw Error('길이');
+      if (key !== body.key) throw Error('잠김');
+      if (!current()) throw Error('닫힘');
+      if (!additions.size) return '이미 있는 기록이에요. 변경한 내용이 없어요.';
+      await bodyCommit(before,list,additions,key,current);
+      return `${additions.size}개 복원 · 중복 ${duplicates}개 제외${memoConflicts ? ' · 같은 날짜의 기존 메모 유지' : ''}`;
+    }
+    function bodyArchivePanel(restore) {
+      openModal(`
+        <form data-bc-panel="archive">
+          <div class="modal-head"><h3 class="modal-title">바디체크 ${restore ? '복원' : '암호화 백업'}</h3>
+            <button type="button" class="pill-btn sm" data-action="close-modal">닫기</button></div>
+          ${restore ? `<p class="dialog-desc">현재 기록은 그대로 두고 새 파일만 추가해요. 메모가 겹치면 기존 메모를 유지해요.</p>
+            <label class="field">바디체크 백업 파일<input class="input" type="file" name="archive" accept=".bc01,application/octet-stream" required></label>`
+          : `<p class="dialog-desc">사진·영상·메모가 포함돼요. 날짜를 비우면 전체를 저장해요. 자료가 많으면 기간을 나눠 주세요.</p>
+            <div class="bc-add-row"><label class="field">시작일<input class="input" type="date" name="from"></label>
+            <label class="field">종료일<input class="input" type="date" name="to"></label></div>`}
+          <label class="field">백업 전용 암호<input class="input" type="password" name="secret" minlength="10" required autocomplete="${restore ? 'off' : 'new-password'}" placeholder="10자 이상"></label>
+          ${restore ? '' : '<label class="field">암호 확인<input class="input" type="password" name="repeatSecret" required autocomplete="new-password"></label>'}
+          <p class="bc-note">앱 잠금 번호와 별개예요. 이 암호를 잊으면 백업 파일을 복원할 수 없어요.</p>
+          <p class="bc-note" role="status"></p>
+          <button type="submit" class="pill-btn primary" style="width:100%;margin-top:12px">${restore ? '기록 복원' : '백업 파일 만들기'}</button>
+        </form>`);
+      const form = document.querySelector('[data-bc-panel="archive"]');
+      form.querySelector('[data-action="close-modal"]').addEventListener('click',() => form.reset());
+      const status = form.querySelector('[role="status"]');
+      const submit = form.querySelector('[type="submit"]');
+      form.onsubmit = async e => {
+        e.preventDefault();
+        if (body.writing) { status.textContent = '다른 기록을 저장 중이에요. 잠시 후 다시 시도해 주세요.'; return; }
+        const formData = new FormData(form), secret = formData.get('secret');
+        if (!restore && (secret.trim().length < 10 || secret !== formData.get('repeatSecret'))) {
+          status.textContent = '10자 이상으로 두 칸에 같은 암호를 입력해 주세요.'; return;
+        }
+        const current = () => body.unlocked && form.isConnected && document.getElementById('modalBackdrop').classList.contains('open');
+        submit.disabled = true;
+        status.textContent = '처리 중이에요. 완료될 때까지 이 화면을 유지해 주세요.';
+        await bodyWrite(async key => {
+          try {
+            if (restore) {
+              const msg = await bodyImport(formData.get('archive'),secret,key,current);
+              if (current()) { form.reset(); status.textContent = msg; }
+              render();
+            } else {
+              const file = await bodyExport(secret,formData.get('from'),formData.get('to'),key);
+              if (!current()) return;
+              const url = URL.createObjectURL(file);
+              const link = document.createElement('a');
+              link.href = url;
+              link.download = '바디체크_' + getTodayStr() + '.bc01';
+              link.click();
+              setTimeout(() => URL.revokeObjectURL(url),60000);
+              form.reset();
+              status.textContent = '다운로드 목록에서 백업 파일을 확인해 주세요.';
+            }
+          } catch (err) {
+            status.textContent = restore ? '복원 실패. 암호, 파일 손상 여부와 기기 저장 공간을 확인해 주세요.'
+              : err.message === 'empty' ? '선택한 기간에 기록이 없어요.' : '백업 실패. 원본이나 기간을 확인해 주세요.';
+          }
+        }, '처리를 마치지 못했어요.');
+        submit.disabled = false;
+      };
+    }
+    function bodyCompare() {
+      const records = bodyMeta().sort((a,b) => a.date.localeCompare(b.date));
+      const photos = records.flatMap(r => r.items.filter(it => it.type === 'img').map((it,i) =>
+        ({mid:it.mid,title:`${r.date.replace(/-/g,'.')} · ${i+1}번`})));
+      if (photos.length < 2) return showToast('사진이 2장 이상이면 나란히 비교할 수 있어요.');
+      openModal(`<div data-bc-panel="compare">
+        <div class="modal-head"><h3 class="modal-title">사진 비교</h3><button class="pill-btn sm" data-action="close-modal">닫기</button></div>
+        <div class="bc-add-row">${['왼쪽','오른쪽'].map((side,i)=>`
+          <div><select class="select" aria-label="${side} 사진">${photos.map((p,j)=>`
+            <option value="${p.mid}" ${j===(i ? photos.length-1 : 0) ? 'selected' : ''}>${p.title}</option>`).join('')}</select>
+          <img alt="${side} 비교 사진" style="width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--surface-2);border-radius:12px;margin-top:10px"></div>`).join('')}</div>
+        <p class="bc-note">같은 거리와 조명에서 같은 자세로 찍으면 변화를 비교하기 쉬워요.</p></div>`);
+      document.querySelectorAll('[data-bc-panel="compare"] select').forEach(select => {
+        select.onchange = async () => {
+          const id = select.value, img = select.nextElementSibling;
+          img.removeAttribute('src');
+          try {
+            const url = await bodyUrl(id);
+            if (url && select.value === id && select.isConnected && body.unlocked) img.src = url;
+          } catch { showToast('사진을 열 수 없어요.'); }
+        };
+        select.onchange();
+      });
+    }
+    document.addEventListener('click', e => {
+      const action = e.target.closest('[data-bc]')?.dataset.bc;
+      if (!action || !body.unlocked || state.activeTab !== 'body') return;
+      if (action === 'compare') bodyCompare();
+      if (action === 'export' || action === 'import') bodyArchivePanel(action === 'import');
+      if (action === 'sort') { body.olderFirst = !body.olderFirst; render(); }
+    });
 
     async function bodyView(recId, mid) {
       const rec = bodyMeta().find(r => r.id === recId);
       const it = rec && rec.items.find(x => x.mid === mid);
       if (!it) return;
-      const u = await bodyUrl(mid);
+      const u = await bodyUrl(mid).catch(() => '');
+      if (!body.unlocked || !u) return showToast('원본을 열 수 없어요');
       openModal(`
         <div class="modal-head">
           <h3 class="modal-title num">${rec.date.replace(/-/g, '.')}</h3>
@@ -2809,21 +3577,32 @@
     }
 
     async function bodyDelItem(recId, mid) {
-      if (!(await uiConfirm('기록 삭제', '지우면 되돌릴 수 없어요. 지울까요?', '지우기'))) return;
+      if (!body.unlocked || body.writing) return;
+      if (!(await uiConfirm('기록 삭제', '마지막 파일을 지우면 그날 메모도 사라져요. 지우면 되돌릴 수 없어요.', '지우기'))) return;
+      await body.memoQueue;
+      if (!body.unlocked || body.writing) return;
       let list = bodyMeta();
       const rec = list.find(r => r.id === recId);
       if (!rec) return;
       rec.items = rec.items.filter(x => x.mid !== mid);
       if (!rec.items.length) list = list.filter(r => r !== rec);
-      bodySaveMeta(list);
-      await bodyDel([mid]).catch(() => {});
+      const previous = localStorage.getItem(BODY_META_KEY);
+      try { bodySaveMeta(list); }
+      catch { showToast('저장 공간을 확인해 주세요. 삭제하지 않았어요.'); return; }
+      try { await bodyDel([mid]); }
+      catch {
+        if (previous && localStorage.getItem(BODY_META_KEY) === JSON.stringify(list)) localStorage.setItem(BODY_META_KEY,previous);
+        showToast('삭제하지 못했어요.'); return;
+      }
       if (body.urls.has(mid)) { URL.revokeObjectURL(body.urls.get(mid)); body.urls.delete(mid); }
       closeModal(); showToast('지웠어요'); render();
     }
 
     async function bodyForgot() {
       if (!(await uiConfirm('비밀번호 재설정', '비밀번호를 다시 정하려면 바디체크 사진·영상과 메모를 모두 지워야 해요. 지울까요?', '모두 지우기'))) return;
-      await new Promise(res => { const r = indexedDB.deleteDatabase(BODY_DB); r.onsuccess = r.onerror = r.onblocked = () => res(); });
+      if (body.writing) return showToast('저장이 끝나면 다시 시도해 주세요.');
+      try { await bodyTx('readwrite', st => st.clear()); }
+      catch { return showToast('기록을 지울 수 없어요. 다시 시도해 주세요.'); }
       localStorage.removeItem(BODY_META_KEY);
       localStorage.removeItem(BODY_PIN_KEY);
       bodyLock(); body.stage = 'set1';
@@ -2836,16 +3615,35 @@
     function _settleDialog(val) {
       if (_dialogResolve) { const fn = _dialogResolve; _dialogResolve = null; fn(val); }
     }
+    let dialogTrigger;
     function openModal(html) {
+      if (!document.getElementById('modalBackdrop').classList.contains('open')) dialogTrigger = document.activeElement;
       _settleDialog(null);
       const sheet = document.getElementById('modalSheet');
       sheet.innerHTML = html;
       sheet.scrollTop = 0;
-      document.getElementById('modalBackdrop').classList.add('open');
+      const layer = document.getElementById('modalBackdrop');
+      layer.classList.add('open');
+      layer.setAttribute('aria-label', sheet.querySelector('.modal-title,h3')?.innerText || '입력 창');
+      for (const field of sheet.querySelectorAll('.field')) {
+        const label = field.querySelector('label');
+        const input = field.querySelector('input, select, textarea');
+        if (label && input?.id && !label.htmlFor) label.htmlFor = input.id;
+      }
+      setBackgroundInert(true);
+      sheet.tabIndex = -1;
+      sheet.focus({preventScroll:true});
     }
-    function closeModal() {
-      document.getElementById('modalBackdrop').classList.remove('open');
-      _settleDialog(null);
+    function closeModal(value = null) {
+      const layer = document.getElementById('modalBackdrop');
+      if (layer.classList.contains('open')) {
+        layer.querySelector('[data-bc-panel="archive"]')?.reset();
+        layer.classList.remove('open');
+        setBackgroundInert(false);
+        if (dialogTrigger?.isConnected) dialogTrigger.focus({preventScroll:true});
+        dialogTrigger = null;
+      }
+      _settleDialog(value);
     }
     // 휴대폰 기본 확인/입력 창 대신 앱 디자인에 맞춘 창
     function uiConfirm(title, desc, okLabel = '확인', danger = true) {
@@ -2880,12 +3678,24 @@
       });
     }
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.getElementById('modalBackdrop').classList.contains('open')) { closeModal(); return; }
+      const panel = document.querySelector('#modalBackdrop.open, #drawer.open');
+      if (panel && e.key === 'Escape') { panel.id === 'drawer' ? closeDrawer() : closeModal(); return; }
+      if (panel && e.key === 'Tab') {
+        const items = [...panel.querySelectorAll('button, input, textarea, select, a[href], [tabindex="0"]')]
+          .filter(el => !el.disabled && el.getClientRects().length);
+        const pos = items.indexOf(document.activeElement);
+        if (pos === -1 || (e.shiftKey ? pos === 0 : pos === items.length - 1)) {
+          e.preventDefault();
+          (e.shiftKey ? items.at(-1) : items[0])?.focus();
+        }
+      }
+      if (!panel && (e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-action]')) {
+        e.preventDefault(); e.target.click();
+      }
       if (e.key === 'Enter' && !e.isComposing && e.target && e.target.id === 'uiPromptInput') {
         e.preventDefault();
         const val = e.target.value;
-        document.getElementById('modalBackdrop').classList.remove('open');
-        _settleDialog(val);
+        closeModal(val);
       }
     });
 
@@ -2907,14 +3717,14 @@
       if (!f) return;
       const meal = ui.pickFoodMeal || getSmartMealType();
       const hasGram = f.g > 0;
-      const wu = f.wu || 'g';
+      const wu = f.wu === 'ml' ? 'ml' : 'g';
       const m = calcPickMacros();
 
       const amountControls = ui.pickMode === 'gram' && hasGram ? `
         <div class="qty-stepper">
           <button class="step-btn" data-action="step-pick-gram" data-delta="-10">-</button>
           <div style="position:relative;">
-            <input type="number" step="1" min="0" class="input num" id="pickGramInput" value="${ui.pickGram}" data-input="pick-gram" style="text-align:center;font-weight:800;padding-right:34px;" />
+            <input type="number" step="any" inputmode="decimal" aria-label="섭취량 (${wu})" min="0" class="input num" id="pickGramInput" value="${foodAmount(ui.pickGram)}" data-input="pick-gram" style="text-align:center;font-weight:800;padding-right:34px;" />
             <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:13px;font-weight:700;">${wu}</span>
           </div>
           <button class="step-btn" data-action="step-pick-gram" data-delta="10">+</button>
@@ -2928,7 +3738,7 @@
         <div class="qty-stepper">
           <button class="step-btn" data-action="step-pick-qty" data-delta="-1">-</button>
           <div style="position:relative;">
-            <input type="number" step="0.5" min="0" class="input num" id="pickQtyInput" value="${ui.pickQty}" data-input="pick-qty" style="text-align:center;font-weight:800;padding-right:36px;" />
+            <input type="number" step="any" inputmode="decimal" aria-label="섭취 개수" min="0" class="input num" id="pickQtyInput" value="${foodAmount(ui.pickQty)}" data-input="pick-qty" style="text-align:center;font-weight:800;padding-right:36px;" />
             <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:13px;font-weight:700;">${esc(f.u || '개')}</span>
           </div>
           <button class="step-btn" data-action="step-pick-qty" data-delta="1">+</button>
@@ -3103,6 +3913,32 @@
       `);
     }
 
+    // 원 단위 입력에는 천 단위 구분을 적용하고, 저장할 때 정수로 변환한다.
+    function bindWonField(id) {
+      const input = document.getElementById(id);
+      const format = () => {
+        const raw = input.value.replaceAll(',', '');
+        if (!/^-?\d+$/.test(raw)) return;
+        const right = input.value.slice(input.selectionStart).replaceAll(',', '').length;
+        input.value = raw.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        let caret = input.value.length, remaining = right;
+        while (caret && remaining) if (input.value[--caret] !== ',') remaining--;
+        input.setSelectionRange(caret, caret);
+      };
+      format();
+      input.addEventListener('input', e => { if (!e.isComposing) format(); });
+    }
+    function readWon(id) {
+      const input = document.getElementById(id);
+      const raw = input.value.trim().replaceAll(',', '');
+      if (!/^-?\d+$/.test(raw) || !Number.isSafeInteger(Number(raw)) || (raw.startsWith('-') && id !== 'mAccBal')) {
+        input.focus();
+        showToast('원 단위 금액을 숫자로 입력해 주세요');
+        return null;
+      }
+      return Number(raw);
+    }
+
     function openFixedModal() {
       const ym = state.budget.currentMonth || getCurYm();
       const list = state.budget.fixedTemplates || [];
@@ -3137,7 +3973,7 @@
           <div class="label" style="margin-bottom:8px;">고정지출 항목 추가</div>
           <div class="field"><input class="input" id="mFixTitle" placeholder="항목명" /></div>
           <div style="display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:7px;margin-bottom:10px;">
-            <input type="number" class="input num" id="mFixAmt" placeholder="금액" />
+            <input type="text" inputmode="numeric" class="input num" id="mFixAmt" placeholder="금액" />
             <select class="select" id="mFixCat">
               ${['고정비·구독', '상환', '운동·건강', '교통·데이트', '생활·기타'].map(c => `<option value="${c}">${c}</option>`).join('')}
             </select>
@@ -3146,6 +3982,7 @@
           <button class="pill-btn soft" style="width:100%;height:42px;" data-action="add-fixed-tpl">항목 추가</button>
         </div>
       `);
+      bindWonField('mFixAmt');
     }
 
     function openQuickAddModal() {
@@ -3182,25 +4019,41 @@
           <button class="pill-btn sm" data-action="close-modal">닫기</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="backup-note">일정, 가계부, 식단·체중, 완료한 운동과 회고를 일반 파일로 저장해요. 다른 사람이 열어 볼 수 있으니 안전한 곳에 보관하세요.</div>
+          <div class="backup-note warn">바디체크 사진·영상·메모와 진행 중인 운동은 제외돼요. 바디체크는 해당 메뉴에서 따로 백업하세요.</div>
+          ${unreadableJournal ? '<button class="pill-btn" data-action="export-raw">읽지 못한 원본 내려받기</button>' : ''}
           <button class="pill-btn primary" style="height:46px;" data-action="export-json">${ic('download', 'ic-sm')} JSON 백업 저장</button>
           <button class="pill-btn" style="height:46px;" data-action="trigger-json-import">${ic('upload', 'ic-sm')} JSON 불러오기</button>
         </div>
         <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
           <button class="pill-btn danger" style="height:46px;width:100%;" data-action="reset-all">전체 초기화</button>
-          <p class="bc-note">이 휴대폰의 모든 기록(바디체크 포함)을 지우고 처음 상태로 돌아가요. 먼저 JSON 백업을 저장해 두세요.</p>
+          <p class="bc-note">초기화하면 바디체크까지 지워져요. 일반 백업만으로는 사진·영상·메모를 복구할 수 없어요.</p>
         </div>
       `);
     }
 
     // 전체 초기화: 두 번 확인한 뒤 이 휴대폰의 기록을 모두 지우고 새로 연다
     async function resetAll() {
-      if (!(await uiConfirm('전체 초기화', '운동·식단·가계부·일정·결산과 바디체크 사진·영상까지 이 휴대폰의 기록이 모두 지워져요. 되돌릴 수 없어요.', '계속'))) return;
+      if (window.__resetting || body.writing) return showToast('저장이 끝날 때까지 기다려 주세요');
+      if (!(await uiConfirm('전체 초기화', '이 기기의 모든 기록을 지워요. JSON 백업에는 바디체크 사진·영상·메모가 없어요. 따로 백업하지 않으면 복구할 수 없어요.', '계속'))) return;
       const typed = await uiPrompt('확인을 위해 "초기화"라고 입력해 주세요', '', '초기화', '모두 지우기');
       if (typed === null) return;
       if (typed.trim() !== '초기화') { showToast('입력이 달라서 지우지 않았어요'); return; }
-      [STORAGE_KEY, ...LEGACY_KEYS, LIVE_KEY, BODY_PIN_KEY, BODY_META_KEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
-      await new Promise(res => { try { const r = indexedDB.deleteDatabase(BODY_DB); r.onsuccess = r.onerror = r.onblocked = () => res(); } catch (e) { res(); } });
+      if (body.writing) return showToast('바디체크 저장 중에는 초기화할 수 없어요');
       window.__resetting = true;
+      try {
+        await new Promise((resolve, reject) => {
+          const r = indexedDB.deleteDatabase(BODY_DB);
+          r.onsuccess = resolve;
+          r.onerror = reject;
+          r.onblocked = () => showToast('다른 성장일지 탭을 닫아 주세요. 초기화 대기 중');
+        });
+        [BODY_META_KEY, BODY_PIN_KEY, LIVE_KEY, ...LEGACY_KEYS, STORAGE_KEY].forEach(k => localStorage.removeItem(k));
+      } catch {
+        window.__resetting = false;
+        showToast('초기화를 마치지 못했어요. 저장소 접근 권한을 확인하세요');
+        return;
+      }
       ui.liveSession = null;
       location.reload();
     }
@@ -3208,7 +4061,8 @@
     function openTxModal(id, presetDate = '') {
       const tx = id ? state.budget.transactions.find(x => x.id === id) : null;
       const cats = ['식비·카페', '고정비·구독', '상환', '교통·데이트', '운동·건강', '생활·기타', '급여·수입'];
-      const dVal = tx ? tx.date : (presetDate || state.schedule.selectedDate || getTodayStr());
+      if (tx?.category && !cats.includes(tx.category)) cats.push(tx.category);
+      const dVal = tx ? tx.date : (presetDate || ledgerDate());
       openModal(`
         <div class="modal-head">
           <h3 class="modal-title">${tx ? '내역 수정' : '내역 기록'}</h3>
@@ -3222,14 +4076,14 @@
               <option value="income" ${(tx && tx.type === 'income') ? 'selected' : ''}>수입</option>
             </select>
           </div>
-          <div class="field"><label class="label">날짜</label><input type="date" class="input num" id="mTxDate" value="${dVal}" /></div>
+          <div class="field"><label class="label">날짜</label><input type="date" class="input num" id="mTxDate" required value="${esc(dVal)}" /></div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div class="field">
             <label class="label">카테고리</label>
-            <select class="select" id="mTxCat">${cats.map(c => `<option value="${c}" ${(tx && tx.category === c) ? 'selected' : ''}>${c}</option>`).join('')}</select>
+            <select class="select" id="mTxCat">${cats.map(c => `<option value="${esc(c)}" ${(tx && tx.category === c) ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
           </div>
-          <div class="field"><label class="label">금액 (원)</label><input type="number" class="input num" id="mTxAmt" value="${tx ? tx.amount : ''}" /></div>
+          <div class="field"><label class="label">금액 (원)</label><input type="text" inputmode="numeric" class="input num" id="mTxAmt" value="${tx ? Number(tx.amount) : ''}" /></div>
         </div>
         <div class="field"><label class="label">내용</label><input class="input" id="mTxTitle" value="${esc(tx ? tx.title : '')}" /></div>
         ${livingAcc() ? `<label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:4px 0 2px;">
@@ -3241,6 +4095,13 @@
           <button class="pill-btn primary" style="flex:2;height:46px;" data-action="save-tx" data-id="${id || ''}">저장</button>
         </div>
       `);
+      bindWonField('mTxAmt');
+      const type = document.getElementById('mTxType'), cat = document.getElementById('mTxCat');
+      let expenseCategory = type.value === 'expense' && cat.value !== '급여·수입' ? cat.value : '식비·카페';
+      type.addEventListener('change', () => {
+        if (type.value === 'income' && cat.value !== '급여·수입') expenseCategory = cat.value;
+        cat.value = type.value === 'income' ? '급여·수입' : expenseCategory;
+      });
     }
 
     function openRepeatModal() {
@@ -3276,13 +4137,14 @@
         <div class="field"><label class="label">보내는 통장</label><select class="select" id="mTrFrom">${opts(from)}</select></div>
         <div class="field"><label class="label">받는 통장</label><select class="select" id="mTrTo">${opts(to)}</select></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div class="field"><label class="label">금액 (원)</label><input type="number" inputmode="numeric" class="input num" id="mTrAmt" /></div>
-          <div class="field"><label class="label">날짜</label><input type="date" class="input num" id="mTrDate" value="${getTodayStr()}" /></div>
+          <div class="field"><label class="label">금액 (원)</label><input type="text" inputmode="numeric" class="input num" id="mTrAmt" /></div>
+          <div class="field"><label class="label">날짜</label><input type="date" class="input num" id="mTrDate" value="${ledgerDate()}" /></div>
         </div>
         <div class="field"><label class="label">메모</label><input class="input" id="mTrMemo" placeholder="예: 적금 넣기" /></div>
         <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 12px;">두 통장 잔액이 같이 바뀌고, 지출로는 세지 않아요.</p>
         <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-transfer">이체 기록</button>
       `);
+      bindWonField('mTrAmt');
     }
 
     function openMonthBudgetModal() {
@@ -3291,9 +4153,10 @@
           <h3 class="modal-title">한 달 예산</h3>
           <button class="pill-btn sm" data-action="close-modal">닫기</button>
         </div>
-        <div class="field"><label class="label">한 달에 쓸 돈 (원, 0이면 끄기)</label><input type="number" inputmode="numeric" class="input num" id="mMonthBudget" value="${state.budget.monthBudget || ''}" placeholder="예: 500000" /></div>
+        <div class="field"><label class="label">한 달에 쓸 돈 (원, 0이면 끄기)</label><input type="text" inputmode="numeric" class="input num" id="mMonthBudget" value="${Number(state.budget.monthBudget) || ''}" placeholder="예: 500000" /></div>
         <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-month-budget">저장</button>
       `);
+      bindWonField('mMonthBudget');
     }
 
     function openAssetGoalModal() {
@@ -3302,9 +4165,10 @@
           <h3 class="modal-title">자산 목표</h3>
           <button class="pill-btn sm" data-action="close-modal">닫기</button>
         </div>
-        <div class="field"><label class="label">목표 금액 (원)</label><input type="number" class="input num" id="mAssetGoal" value="${state.budget.assetGoal || 20000000}" /></div>
+        <div class="field"><label class="label">목표 금액 (원, 0이면 끄기)</label><input type="text" inputmode="numeric" class="input num" id="mAssetGoal" placeholder="0원으로 설정하면 목표가 꺼져요" value="${Number(state.budget.assetGoal) || ''}" /></div>
         <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-asset-goal">저장</button>
       `);
+      bindWonField('mAssetGoal');
     }
 
     function openAccModal(id) {
@@ -3320,7 +4184,7 @@
             <label class="label">유형</label>
             <select class="select" id="mAccType">${['입출금', '파킹', '적금', '예금', '기타'].map(t => `<option value="${t}" ${(acc && acc.type === t) ? 'selected' : ''}>${t}</option>`).join('')}</select>
           </div>
-          <div class="field"><label class="label">잔액 (원)</label><input type="number" class="input num" id="mAccBal" value="${acc ? acc.balance : 0}" /></div>
+          <div class="field"><label class="label">잔액 (원)</label><input type="text" inputmode="numeric" class="input num" id="mAccBal" value="${acc ? Number(acc.balance) : 0}" /></div>
         </div>
         <div class="field"><label class="label">메모</label><input class="input" id="mAccMemo" value="${esc(acc ? (acc.memo || '') : '')}" /></div>
         <label style="display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;margin:4px 0 2px;">
@@ -3332,6 +4196,7 @@
           <button class="pill-btn primary" style="flex:2;height:46px;" data-action="save-acc" data-id="${id || ''}">저장</button>
         </div>
       `);
+      bindWonField('mAccBal');
     }
 
     function openEventModal() {
@@ -3340,8 +4205,8 @@
           <h3 class="modal-title">${state.schedule.selectedDate} 일정</h3>
           <button class="pill-btn sm" data-action="close-modal">닫기</button>
         </div>
-        <div class="field"><label class="label">제목</label><input class="input" id="mEvTitle" /></div>
-        <div class="field"><label class="label">시간</label><input class="input" id="mEvTime" placeholder="예: 09:00" /></div>
+        <div class="field"><label class="label" for="mEvTitle">제목</label><input class="input" id="mEvTitle" /></div>
+        <div class="field"><label class="label" for="mEvTime">시간 (선택)</label><input class="input" type="time" id="mEvTime" /></div>
         <button class="pill-btn primary" style="width:100%;height:46px;" data-action="save-event">저장</button>
       `);
     }
@@ -3358,10 +4223,11 @@
             <label class="label">끼니</label>
             <select class="select" id="mMealType">${['아침', '점심', '저녁', '간식'].map(m => `<option value="${m}" ${defMeal === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
           </div>
-          <div class="field"><label class="label">개수</label><input type="number" step="0.5" min="0.5" class="input num" id="mMealQty" value="1" /></div>
+          <div class="field"><label class="label" for="mMealQty">개수 (필수)</label><input type="number" required step="any" min="0.01" class="input num" id="mMealQty" value="1" /></div>
         </div>
-        <div class="field"><label class="label">음식명</label><input class="input" id="mMealName" data-input="meal-name" autocomplete="off" /></div>
+        <div class="field"><label class="label" for="mMealName">음식명 (필수)</label><input class="input" required id="mMealName" data-input="meal-name" autocomplete="off" /></div>
         <div id="mealSuggest"></div>
+        <p class="ov-hint" style="margin-bottom:12px">영양 정보 (선택) · 1개 기준으로 입력해 주세요. 빈칸은 0으로 기록돼요.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div class="field"><label class="label">칼로리 (1개당 kcal)</label><input type="number" step="0.1" class="input num" id="mMealCal" /></div>
           <div class="field"><label class="label">탄수화물 (g)</label><input type="number" step="0.1" class="input num" id="mMealCarb" /></div>
@@ -3476,7 +4342,7 @@
         if (ls.restSec <= 0) {
           ls.restEnd = 0;
           liveRestDone();
-          render();
+          if (state.activeTab === 'workout') render();
         } else {
           const restBtn = document.querySelector('[data-action="clear-rest"]');
           if (restBtn) restBtn.innerHTML = `${ic('clock', 'ic-sm')} ${ls.restSec}s`;
@@ -3488,7 +4354,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) liveSave(); else liveTick(); });
     // 앱을 내리면 바디체크는 바로 다시 잠근다
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden || !body.unlocked) return;
+      if (!document.hidden || !(body.unlocked || body.busy || body.first || body.buf)) return;
       bodyLock(); closeModal();
       if (state.activeTab === 'body') render();
     });
@@ -3520,14 +4386,33 @@
         saveState('되돌렸어요'); closeModal(); render(); return;
       }
 
+      if (action === 'open-home-order') return openHomeOrder();
+      if (action === 'move-home') {
+        const row = target.closest('[data-home]');
+        if (row.previousElementSibling) { row.parentNode.insertBefore(row, row.previousElementSibling); target.focus(); }
+        return;
+      }
+      if (action === 'save-home') {
+        state.meta.homeOrder = [...document.querySelectorAll('#homeSort [data-home]')].map(el => el.dataset.home);
+        saveState('순서를 바꿨어요'); closeModal(); render(); return;
+      }
+      if (action === 'nav-tab' && target.dataset.today) {
+        const day = getTodayStr(), month = day.slice(0,7);
+        switch (target.dataset.tab) {
+          case 'diet': state.diet.selectedDate = day; state.subTabs.diet = 'meals'; break;
+          case 'schedule': state.schedule.selectedDate = day; state.schedule.calendarMonth = month; break;
+          case 'budget': state.budget.currentMonth = month; state.budget.selectedCalDate = day; state.subTabs.budget = 'ledger'; break;
+          case 'review': state.review.currentMonth = month; break;
+          case 'workout': if (!ui.liveSession) state.workout.selectedDate = day; state.subTabs.workout = 'log'; break;
+        }
+      }
       if (action === 'open-drawer') return openDrawer();
       if (action === 'close-drawer') return closeDrawer();
       if (action === 'close-modal' || action === 'dialog-cancel') return closeModal();
-      if (action === 'dialog-ok') { document.getElementById('modalBackdrop').classList.remove('open'); _settleDialog(true); return; }
+      if (action === 'dialog-ok') { closeModal(true); return; }
       if (action === 'dialog-prompt-ok') {
         const val = (document.getElementById('uiPromptInput') || {}).value ?? '';
-        document.getElementById('modalBackdrop').classList.remove('open');
-        _settleDialog(val);
+        closeModal(val);
         return;
       }
       if (action === 'close-modal-bg') { if (e.target.id === 'modalBackdrop') closeModal(); return; }
@@ -3540,7 +4425,15 @@
       if (action === 'body-pick') { document.getElementById('bodyFileInput').click(); return; }
       if (action === 'body-view') { bodyView(target.dataset.rec, target.dataset.mid); return; }
       if (action === 'body-del-item') { bodyDelItem(target.dataset.rec, target.dataset.mid); return; }
-      if (action === 'nav-tab') { state.activeTab = target.dataset.tab; closeDrawer(); saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (action === 'nav-tab') {
+        state.activeTab = target.dataset.tab; closeDrawer(); saveState(); render();
+        if (target.dataset.tab === 'body') document.getElementById('appMain').focus({preventScroll:true});
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (target.dataset.today && target.dataset.tab === 'schedule' && !state.schedule.events.some(t => t.date === getTodayStr()) && !todosForDate(getTodayStr()).some(t => !t.done)) {
+          document.getElementById('todoInput')?.focus();
+        }
+        return;
+      }
       if (action === 'sub-tab') { state.subTabs[target.dataset.main] = target.dataset.sub; saveState(); render(); return; }
       if (action === 'flow-tab') { ui.flowTab = target.dataset.mode; render(); return; }
       if (action === 'open-quick-add') return openQuickAddModal();
@@ -3548,12 +4441,18 @@
       if (action === 'reset-all') { resetAll(); return; }
 
       // Budget
-      if (action === 'budget-month') { state.budget.currentMonth = shiftMonth(state.budget.currentMonth, Number(target.dataset.delta)); saveState(); render(); return; }
+      if (action === 'budget-month') {
+        const month = shiftMonth(state.budget.currentMonth, Number(target.dataset.delta));
+        state.budget.currentMonth = month;
+        state.budget.selectedCalDate = month === getCurYm() ? getTodayStr() : month + '-01';
+        saveState(); render(); return;
+      }
       if (action === 'select-budget-cal') { state.budget.selectedCalDate = target.dataset.date; saveState(); render(); return; }
       if (action === 'open-fixed-modal') return openFixedModal();
       if (action === 'add-fixed-tpl') {
         const title = document.getElementById('mFixTitle').value.trim();
-        const amount = Math.max(0, Number(document.getElementById('mFixAmt').value) || 0);
+        const amount = readWon('mFixAmt');
+        if (amount === null) return;
         const category = document.getElementById('mFixCat').value;
         const day = Math.min(31, Math.max(1, Number(document.getElementById('mFixDay').value) || 1));
         if (!title || amount <= 0) return showToast('항목명과 금액 입력');
@@ -3594,7 +4493,8 @@
       }
       if (action === 'save-transfer') {
         const from = document.getElementById('mTrFrom').value, to = document.getElementById('mTrTo').value;
-        const amount = Math.max(0, Math.round(Number(document.getElementById('mTrAmt').value) || 0));
+        const amount = readWon('mTrAmt');
+        if (amount === null) return;
         if (from === to) return showToast('서로 다른 통장을 고르세요');
         if (amount <= 0) return showToast('금액 입력');
         const fa = state.budget.accounts.find(a => a.id === from), ta = state.budget.accounts.find(a => a.id === to);
@@ -3615,20 +4515,26 @@
       }
       if (action === 'open-month-budget') return openMonthBudgetModal();
       if (action === 'save-month-budget') {
-        state.budget.monthBudget = Math.max(0, Math.round(Number(document.getElementById('mMonthBudget').value) || 0));
+        const budgetAmt = readWon('mMonthBudget');
+        if (budgetAmt === null) return;
+        state.budget.monthBudget = budgetAmt;
         saveState('저장됨'); closeModal(); render(); return;
       }
       if (action === 'open-asset-goal') return openAssetGoalModal();
       if (action === 'save-asset-goal') {
-        state.budget.assetGoal = Math.max(100000, Number(document.getElementById('mAssetGoal').value) || 20000000);
+        const goalAmt = readWon('mAssetGoal');
+        if (goalAmt === null) return;
+        state.budget.assetGoal = goalAmt;
         saveState('저장됨'); closeModal(); render(); return;
       }
       if (action === 'open-tx-modal') return openTxModal(target.dataset.id || '', target.dataset.date || '');
       if (action === 'save-tx') {
         const type = document.getElementById('mTxType').value;
         const date = document.getElementById('mTxDate').value;
+        if (!date) return showToast('내역 날짜를 선택해 주세요');
         const category = document.getElementById('mTxCat').value;
-        const amount = Math.max(0, Number(document.getElementById('mTxAmt').value) || 0);
+        const amount = readWon('mTxAmt');
+        if (amount === null) return;
         const title = document.getElementById('mTxTitle').value.trim();
         if (!title || amount <= 0) return showToast('내용과 금액 입력');
         const id = target.dataset.id;
@@ -3639,7 +4545,7 @@
           if (idx > -1) {
             const old = state.budget.transactions[idx];
             applyTxToAcc(old, -1); // 예전 금액을 통장에서 되돌리고
-            const next = { ...old, type, date, category, amount, title };
+            const next = { ...old, type, date, category, amount, title, costType: category === '고정비·구독' ? '고정' : '변동' };
             if (la) { if (accId) next.accId = accId; else delete next.accId; }
             state.budget.transactions[idx] = next;
             applyTxToAcc(next, 1); // 새 금액을 다시 반영
@@ -3663,7 +4569,8 @@
       if (action === 'save-acc') {
         const name = document.getElementById('mAccName').value.trim();
         const type = document.getElementById('mAccType').value;
-        const balance = Number(document.getElementById('mAccBal').value) || 0;
+        const balance = readWon('mAccBal');
+        if (balance === null) return;
         const memo = document.getElementById('mAccMemo').value.trim();
         const living = document.getElementById('mAccLiving').checked;
         if (!name) return showToast('계좌명 입력');
@@ -3681,8 +4588,38 @@
       }
 
       // Schedule
-      if (action === 'cal-month') { state.schedule.calendarMonth = shiftMonth(state.schedule.calendarMonth, Number(target.dataset.delta)); saveState(); render(); return; }
-      if (action === 'select-cal-date') { state.schedule.selectedDate = target.dataset.date; saveState(); render(); return; }
+      if (action === 'agenda-view-log') {
+        const date = state.schedule.selectedDate;
+        state.activeTab = target.dataset.tab;
+        if (state.activeTab === 'budget') {
+          state.budget.currentMonth = date.slice(0, 7);
+          state.budget.selectedCalDate = date;
+          state.subTabs.budget = 'calendar';
+        } else {
+          state.workout.selectedDate = date;
+          state.subTabs.workout = 'log';
+        }
+        saveState(); render(); window.scrollTo(0, 0); return;
+      }
+      if (action === 'cal-view') {
+        state.schedule.weekView = target.dataset.view === 'week';
+        saveState(); render(); return;
+      }
+      if (action === 'cal-month' || action === 'select-cal-date' || action === 'cal-today') {
+        const current = state.schedule.selectedDate || getTodayStr();
+        let date = action === 'cal-today' ? getTodayStr() : target.dataset.date;
+        if (action === 'cal-month') {
+          const delta = Number(target.dataset.delta);
+          if (state.schedule.weekView !== false) date = shiftAgendaDay(current, delta * 7);
+          else {
+            const month = shiftMonth(current.slice(0, 7), delta);
+            date = month === getCurYm() ? getTodayStr() : month + '-01';
+          }
+        }
+        state.schedule.selectedDate = date;
+        state.schedule.calendarMonth = date.slice(0, 7);
+        saveState(); render(); return;
+      }
       if (action === 'open-event-modal') return openEventModal();
       if (action === 'save-event') {
         const title = document.getElementById('mEvTitle').value.trim();
@@ -3695,7 +4632,8 @@
       if (action === 'add-todo') {
         const inp = document.getElementById('todoInput');
         const text = inp ? inp.value.trim() : '';
-        if (!text) return;
+        if (!text) return showToast('할 일을 입력해 주세요');
+        todoDrafts.delete(state.schedule.selectedDate);
         state.schedule.todos.push({ id: 'td_' + Date.now(), date: state.schedule.selectedDate, text, done: false });
         saveState(); render(); return;
       }
@@ -3742,7 +4680,7 @@
         const base = ui.woCalMonth || (state.workout.selectedDate || getTodayStr()).slice(0, 7);
         ui.woCalMonth = shiftMonth(base, Number(target.dataset.delta)); render(); return;
       }
-      if (action === 'wo-cal-date') { state.workout.selectedDate = target.dataset.date; saveState(); render(); return; }
+      if (action === 'wo-cal-date') { state.workout.selectedDate = target.dataset.date; ui.woCalMonth = null; saveState(); render(); return; }
       if (action === 'apply-picked-date') {
         const val = document.getElementById('mPickDate').value;
         if (val) {
@@ -3754,13 +4692,59 @@
       }
       if (action === 'open-diet-goals') return openDietGoalsModal();
       if (action === 'save-diet-goals') {
+        const values = ['mGoalCal','mGoalCarb','mGoalPro','mGoalFat'].map(id => Number(document.getElementById(id).value));
+        if (!values.every(n => Number.isFinite(n) && n > 0)) return showToast('목표는 0보다 크게 입력해 주세요');
+        state.diet.usesExampleGoals = false;
         state.diet.goals = {
-          cal: Number(document.getElementById('mGoalCal').value) || 2000,
-          carbs: Number(document.getElementById('mGoalCarb').value) || 250,
-          protein: Number(document.getElementById('mGoalPro').value) || 120,
-          fat: Number(document.getElementById('mGoalFat').value) || 60
+          cal: values[0], carbs: values[1], protein: values[2], fat: values[3]
         };
         saveState('저장됨'); closeModal(); render(); return;
+      }
+      if (action === 'focus-meal-search') {
+        const meal = target.dataset.meal;
+        state.diet.selectedMealTypeForPreset = meal;
+        const search = document.getElementById('foodSearchBox');
+        document.getElementById('mealSearchHeading').textContent = meal + '에 추가';
+        search.focus({ preventScroll: true });
+        search.select();
+        search.scrollIntoView({ block: 'center' });
+        return;
+      }
+      if (action === 'browse-foods') {
+        ui.browseFoods = !ui.browseFoods;
+        ui.foodCat = '전체';
+        ui.foodSearch = '';
+        render();
+        if (ui.browseFoods) document.getElementById('foodSearchBox').scrollIntoView({block:'center'});
+        return;
+      }
+      if (action === 'copy-last-meals') {
+        const date = state.diet.selectedDate;
+        const source = previousMealsToCopy(date);
+        if (!source.length) return showToast('새로 복사할 음식이 없어요');
+        uiConfirm('전날 식단 복사', `${shortDateKo(dietDayOffset(date, -1))}의 음식 ${source.length}개를 ${shortDateKo(date)}에 더해요. 이미 같은 끼니에 있는 음식은 건너뛰어요.`, '복사', false).then(ok => {
+          if (!ok || date !== state.diet.selectedDate) return;
+          const stamp = Date.now();
+          const items = source.map((food,i) => ({ ...food, id: `ml_${stamp}_${i}` }));
+          state.diet.logs[date] = [...(state.diet.logs[date] || []), ...items];
+          saveState('전날 식단을 복사했어요');
+          render();
+        });
+        return;
+      }
+      if (action === 'pick-recent-meal') {
+        const item = recentFoodChoices(state.diet.selectedDate)[Number(target.dataset.idx)];
+        if (!item) return;
+        const date = state.diet.selectedDate;
+        const meal = state.diet.selectedMealTypeForPreset || getSmartMealType();
+        uiConfirm('같은 양으로 추가', `${item.name} · ${item.cal}kcal을 ${shortDateKo(date)} ${meal}에 추가할까요?`, '추가', false).then(ok => {
+          if (!ok || date !== state.diet.selectedDate) return;
+          if (!state.diet.logs[date]) state.diet.logs[date] = [];
+          state.diet.logs[date].push({ ...item, id: 'ml_' + Date.now(), mealType: meal });
+          saveState(`${meal}에 추가했어요`);
+          render();
+        });
+        return;
       }
       if (action === 'open-meal-modal') return openMealModal();
       if (action === 'meal-fill') {
@@ -3773,7 +4757,12 @@
       }
       if (action === 'save-meal') {
         const mealType = document.getElementById('mMealType').value;
-        const qty = Math.max(0.1, Number(document.getElementById('mMealQty').value) || 1);
+        const qty = Number(document.getElementById('mMealQty').value);
+        if (!Number.isFinite(qty) || qty < 0.01) return showToast('개수를 0.01 이상 입력해 주세요');
+        if (['Cal','Carb','Pro','Fat','Sugar'].some(field => {
+          const el = document.getElementById('mMeal' + field);
+          return el.validity.badInput || Number(el.value) < 0 || !Number.isFinite(Number(el.value) * qty * 10);
+        })) return showToast('영양 정보에 0 이상 숫자를 입력해 주세요');
         const rawName = document.getElementById('mMealName').value.trim();
         const cal = Math.round((Number(document.getElementById('mMealCal').value) || 0) * qty);
         const carbs = Math.round((Number(document.getElementById('mMealCarb').value) || 0) * qty * 10) / 10;
@@ -3803,7 +4792,7 @@
         ui.foodCat = target.dataset.cat;
         document.querySelectorAll('[data-action="food-cat"]').forEach(b => b.classList.toggle('active', b.dataset.cat === ui.foodCat));
         const listEl = document.getElementById('foodDbList');
-        if (listEl) listEl.innerHTML = renderFoodDbListHtml();
+        if (listEl) { listEl.innerHTML = renderFoodDbListHtml(); listEl.scrollTop = 0; }
         else render();
         return;
       }
@@ -3840,22 +4829,30 @@
         return openFoodPickModal();
       }
       if (action === 'set-pick-meal') { ui.pickFoodMeal = target.dataset.meal; return openFoodPickModal(); }
-      if (action === 'set-pick-mode') { ui.pickMode = target.dataset.mode; return openFoodPickModal(); }
+      if (action === 'set-pick-mode') {
+        const f = ui.pickFoodItem;
+        if (!f || !(f.g > 0) || ui.pickMode === target.dataset.mode) return;
+        // 단위를 바꿀 때만 계산하고 반올림은 표시할 때만 한다.
+        if (ui.pickMode === 'count') ui.pickGram = ui.pickQty * f.g;
+        else ui.pickQty = ui.pickGram / f.g;
+        ui.pickMode = target.dataset.mode;
+        return openFoodPickModal();
+      }
       if (action === 'set-pick-qty') { ui.pickQty = Number(target.dataset.qty) || 1; return openFoodPickModal(); }
       if (action === 'step-pick-qty') {
-        ui.pickQty = Math.max(0.5, Math.round(((Number(ui.pickQty) || 1) + Number(target.dataset.delta)) * 10) / 10);
+        ui.pickQty = Math.max(0.5, foodAmount(ui.pickQty + Number(target.dataset.delta)));
         return openFoodPickModal();
       }
       if (action === 'set-pick-gram') { ui.pickGram = Number(target.dataset.gram) || 100; return openFoodPickModal(); }
       if (action === 'step-pick-gram') {
-        ui.pickGram = Math.max(10, (Number(ui.pickGram) || 100) + Number(target.dataset.delta));
+        ui.pickGram = Math.max(1, foodAmount(ui.pickGram + Number(target.dataset.delta)));
         return openFoodPickModal();
       }
       if (action === 'confirm-pick-food') {
         const f = ui.pickFoodItem;
         if (!f) return;
         const m = calcPickMacros();
-        if (m.ratio <= 0) return showToast('수량 또는 무게 입력');
+        if (m.ratio <= 0 || !Object.values(m).every(Number.isFinite)) return showToast('수량 또는 무게 입력');
         const mealType = ui.pickFoodMeal || getSmartMealType();
         const dStr = state.diet.selectedDate;
         if (!state.diet.logs[dStr]) state.diet.logs[dStr] = [];
@@ -3867,6 +4864,7 @@
         });
         state.diet.selectedMealTypeForPreset = mealType;
         ui.pickFoodItem = null;
+        ui.foodSearch = ''; ui.foodCat = '전체'; ui.browseFoods = false;
         saveState(`${mealType} 추가됨`); closeModal(); render(); return;
       }
 
@@ -3986,13 +4984,16 @@
       if (action === 'save-body') {
         const date = document.getElementById('mBodyDate').value;
         const weight = Number(document.getElementById('mBodyWeight').value) || 0;
-        if (!date || weight <= 0) return showToast('날짜와 체중 입력');
+        if (!date || !Number.isFinite(weight) || weight <= 0) return showToast('날짜와 체중 입력');
+        const muscle = Number(document.getElementById('mBodyMuscle').value);
+        const fat = Number(document.getElementById('mBodyFat').value);
+        if (muscle < 0 || muscle > weight || fat < 0 || fat > 100) return showToast('골격근과 체지방 범위를 확인해 주세요');
         state.diet.bodyLogs.push({
           id: 'bd_' + Date.now(), date, weight,
-          muscle: Number(document.getElementById('mBodyMuscle').value) || 0,
-          fat: Number(document.getElementById('mBodyFat').value) || 0
+          muscle,
+          fat
         });
-        saveState('저장됨'); closeModal(); render(); return;
+        state.diet.selectedDate = date; saveState('저장됨'); closeModal(); render(); return;
       }
       if (action === 'del-body') { state.diet.bodyLogs = state.diet.bodyLogs.filter(x => x.id !== target.dataset.id); saveState('삭제됨'); render(); return; }
 
@@ -4082,7 +5083,7 @@
         if (!rt) return;
         ui.editingWorkoutId = null;
         ui.liveSession = liveInit({
-          elapsedSec: 0, paused: false, restSec: 0,
+          elapsedSec: 0, manual: state.workout.selectedDate < getTodayStr(), paused: state.workout.selectedDate < getTodayStr(), restSec: 0,
           exercises: (rt.exercises || []).map(ex => {
             const sets = blankSets(getPreviousSetsForExercise(ex.name), ex.defW || 20, ex.defR || 10);
             return { name: ex.name, part: ex.part, restTarget: 90, note: '', sets };
@@ -4113,7 +5114,8 @@
         state.activeTab = 'workout';
         state.subTabs.workout = 'log';
         ui.editingWorkoutId = null;
-        ui.liveSession = liveInit({ elapsedSec: 0, paused: false, restSec: 0, exercises: [] });
+        const manual = state.workout.selectedDate < getTodayStr();
+        ui.liveSession = liveInit({ elapsedSec: 0, manual, paused: manual, restSec: 0, exercises: [] });
         render(); return;
       }
       if (action === 'edit-workout-sess') {
@@ -4121,7 +5123,7 @@
         const sess = (state.workout.logs[dStr] || []).find(x => x.id === target.dataset.id);
         if (!sess) return;
         ui.editingWorkoutId = sess.id;
-        ui.liveSession = liveInit({ elapsedSec: (sess.durationMin || 30) * 60, paused: true, restSec: 0, exercises: structuredClone(sess.exercises || []) });
+        ui.liveSession = liveInit({ manual: true, time: sess.time || '', elapsedSec: (sess.durationMin || 0) * 60, paused: true, restSec: 0, exercises: structuredClone(sess.exercises || []) });
         render(); return;
       }
       if (action === 'del-workout-sess') {
@@ -4129,7 +5131,12 @@
         state.workout.logs[dStr] = (state.workout.logs[dStr] || []).filter(x => x.id !== target.dataset.id);
         saveState('삭제됨'); render(); return;
       }
-      if (action === 'cancel-live') { ui.liveSession = null; ui.editingWorkoutId = null; render(); return; }
+      if (action === 'cancel-live') {
+        const discard = () => { ui.liveSession = null; ui.editingWorkoutId = null; render(); };
+        if (!ui.liveSession?.exercises.length) discard();
+        else uiConfirm('운동 기록 취소', '지금 작성한 내용은 저장되지 않아요.', '작성 취소').then(ok => { if (ok) discard(); });
+        return;
+      }
       if (action === 'toggle-live-pause' && ui.liveSession) {
         liveSync();
         const ls = ui.liveSession;
@@ -4175,7 +5182,11 @@
       }
       if (action === 'del-live-set' && ui.liveSession) {
         const ex = ui.liveSession.exercises[Number(target.dataset.ex)];
-        if (ex.sets.length > 1) { ex.sets.splice(Number(target.dataset.set), 1); render(); }
+        if (ex.sets.length <= 1) return;
+        const index = Number(target.dataset.set), st = ex.sets[index];
+        const remove = () => { ex.sets.splice(index, 1); render(); };
+        if (st.done || st.w !== '' || st.r !== '') uiConfirm('세트 삭제', `${index + 1}세트 기록을 지울까요?`, '삭제').then(ok => { if (ok) remove(); });
+        else remove();
         return;
       }
       if (action === 'toggle-set-done' && ui.liveSession) {
@@ -4185,9 +5196,9 @@
         // 빈 칸인 채로 완료를 누르면 흐린 안내 값(지난 기록)을 그대로 쓴다
         if (st.done && st.w === '') st.w = Number(st.hw) || 0;
         if (st.done && st.r === '') st.r = Number(st.hr) || 0;
-        if (st.done) { ui.liveSession.restEnd = Date.now() + (ex.restTarget || 90) * 1000; ui.liveSession.restSec = ex.restTarget || 90; }
+        if (st.done && !ui.liveSession.manual) { ui.liveSession.restEnd = Date.now() + (ex.restTarget || 90) * 1000; ui.liveSession.restSec = ex.restTarget || 90; }
         // 신기록이면 알림과 진동 (이번 운동에서 이미 더 좋은 세트를 했으면 다시 알리지 않는다)
-        if (st.done) {
+        if (st.done && !ui.liveSession.manual) {
           const best = getExerciseBest(ex.name);
           const earlier = ex.sets.filter(x => x !== st && x.done).reduce((b, x) => { const w = Number(x.w) || 0, r = Number(x.r) || 0; return (!b || w > b.w || (w === b.w && r > b.r)) ? { w, r } : b; }, best);
           if (isRecordSet(st, best) && isRecordSet(st, earlier || best)) {
@@ -4200,45 +5211,78 @@
       if (action === 'finish-live-workout' && ui.liveSession) {
         const dStr = ui.liveSession.date || state.workout.selectedDate;
         const now = new Date();
-        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const timeStr = ui.liveSession.manual ? (ui.liveSession.time || '') : `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         liveSync();
+        if (ui.liveSession.manual && (!ui.liveSession.elapsedSec || ui.liveSession.elapsedSec > 86400 || ui.liveSession.elapsedSec % 60)) {
+          showToast('운동 시간은 1~1,440분 사이로 입력해 주세요');
+          document.querySelector('[data-input="manual-duration"]')?.focus();
+          return;
+        }
         const durMin = Math.max(1, Math.round(ui.liveSession.elapsedSec / 60));
         // 빈 세트(값도 없고 완료도 안 한 것)는 버리고, 안내용 값(hw, hr)은 저장하지 않는다
         const exercises = ui.liveSession.exercises.map(ex => ({
           ...ex,
           sets: ex.sets.filter(st => st.done || st.w !== '' || st.r !== '')
-            .map(({ hw, hr, ...st }) => ({ ...st, w: Number(st.w) || 0, r: Number(st.r) || 0 }))
+            .map(({ hw, hr, ...st }) => ({ ...st, w: Number(st.w) || 0, r: Number(st.r) || 0, done: ui.liveSession.manual || st.done }))
         })).filter(ex => ex.sets.length);
         if (!exercises.length) { showToast('기록한 세트가 없어요'); return; }
-        if (!state.workout.logs[dStr]) state.workout.logs[dStr] = [];
+        if (exercises.some(ex => ex.sets.some(s => s.w < 0 || s.r <= 0 || !Number.isFinite(s.w * s.r)))) {
+          return showToast('무게는 0 이상, 횟수나 시간은 0보다 크게 입력해 주세요');
+        }
+        const original = state.workout.logs[dStr], sessions = [...(original || [])];
         const sessionObj = { id: ui.editingWorkoutId || ('wo_' + Date.now()), time: timeStr, durationMin: durMin, exercises };
         if (ui.editingWorkoutId) {
-          const idx = state.workout.logs[dStr].findIndex(x => x.id === ui.editingWorkoutId);
-          if (idx > -1) state.workout.logs[dStr][idx] = sessionObj;
+          const idx = sessions.findIndex(x => x.id === ui.editingWorkoutId);
+          if (idx < 0) return showToast('수정할 원래 기록을 찾지 못했어요');
+          sessions[idx] = sessionObj;
         } else {
-          state.workout.logs[dStr].unshift(sessionObj);
+          sessions.unshift(sessionObj);
         }
-        state.schedule.selectedDate = dStr;
-        state.schedule.calendarMonth = dStr.slice(0, 7);
+        const selected = state.workout.selectedDate;
+        state.workout.logs[dStr] = sessions;
+        state.workout.selectedDate = dStr;
+        // 저장에 실패했으면 기존 기록과 작성 중인 운동을 그대로 둔다.
+        if (saveState(ui.liveSession.manual ? '운동 기록 저장됨' : '운동 완료') === false) {
+          if (original) state.workout.logs[dStr] = original;
+          else delete state.workout.logs[dStr];
+          state.workout.selectedDate = selected;
+          return;
+        }
+        ui.woCalMonth = null;
         ui.liveSession = null;
         ui.editingWorkoutId = null;
-        saveState('운동 완료');
         render(); return;
       }
 
+      if (action === 'trend-range') {
+        const range = target.dataset.countMonths;
+        const chart = document.querySelector('.month-trend');
+        chart.classList.toggle('quarter', range === '3');
+        for (const b of document.querySelectorAll('[data-count-months]')) {
+          const selected = b.dataset.countMonths === range;
+          b.classList.toggle('active',selected); b.setAttribute('aria-pressed',String(selected));
+        }
+        return;
+      }
       if (action === 'review-month') { state.review.currentMonth = shiftMonth(state.review.currentMonth, Number(target.dataset.delta)); saveState(); render(); return; }
 
-      if (action === 'export-json') {
-        state.meta.lastBackupAt = new Date().toISOString();
-        saveState();
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
+      if (action === 'retry-storage') {
+        liveSave();
+        if (saveState() && !storageIssues.size) showToast('다시 저장했어요');
+        return;
+      }
+      if (action === 'export-json' || action === 'export-raw') {
+        const raw = action === 'export-raw';
+        const date = new Date().toISOString();
+        const payload = raw ? unreadableJournal : JSON.stringify({...state, meta: {...state.meta, lastBackupAt: date}}, null, 2);
+        const url = URL.createObjectURL(new Blob([payload], {type:'application/json'}));
         const a = document.createElement('a');
         a.href = url;
-        a.download = `허태규_성장일지_백업_${getTodayStr()}.json`;
+        a.download = `성장일지_${raw ? '원본' : '백업'}_${getTodayStr()}.json`;
         a.click();
-        URL.revokeObjectURL(url);
-        showToast('백업 저장됨');
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        if (!raw) { state.meta.lastBackupAt = date; saveState(); }
+        showToast('다운로드를 요청했어요. 파일을 확인하세요');
         render();
         return;
       }
@@ -4257,7 +5301,7 @@
       if (inp.dataset.input === 'food-search') {
         ui.foodSearch = inp.value;
         const el = document.getElementById('foodDbList');
-        if (el) el.innerHTML = renderFoodDbListHtml();
+        if (el) { el.innerHTML = renderFoodDbListHtml(); el.scrollTop = 0; }
       }
       if (inp.dataset.input === 'recipe-search') {
         state.diet.recipeSearch = inp.value;
@@ -4293,6 +5337,11 @@
         ui.pickGram = Math.max(0, Number(inp.value) || 0);
         updateFoodPickPreview();
       }
+      if (inp.dataset.input === 'manual-duration' && ui.liveSession?.manual) {
+        const mins = Number(inp.value);
+        liveSetElapsed(Number.isInteger(mins) ? mins * 60 : 0);
+        liveSave();
+      }
       if (inp.dataset.setField && ui.liveSession) {
         const exIdx = Number(inp.dataset.ex), sIdx = Number(inp.dataset.set);
         const ex = ui.liveSession.exercises[exIdx];
@@ -4307,7 +5356,7 @@
       }
       if (inp.dataset.review) {
         const ym = state.review.currentMonth;
-        if (!state.review.notes[ym]) state.review.notes[ym] = { good: '' };
+        if (!isPlainObject(state.review.notes[ym])) state.review.notes[ym] = { good: '' };
         state.review.notes[ym][inp.dataset.review] = inp.value;
         saveState();
       }
@@ -4329,8 +5378,22 @@
     document.addEventListener('change', (e) => {
       const id = e.target.dataset && e.target.dataset.bodyMemo;
       if (!id) return;
-      const list = bodyMeta(); const rec = list.find(r => r.id === id);
-      if (rec) { rec.memo = e.target.value.trim(); bodySaveMeta(list); showToast('메모 저장'); }
+      const key = body.key, input = e.target, value = input.value.trim();
+      if (!key) return;
+      body.memoQueue = body.memoQueue.then(async () => {
+        const update = {id};
+        await bodyEncryptMemo(update,value,key);
+        const list = bodyMeta(), rec = list.find(r => r.id === id);
+        if (!rec) return;
+        rec.memoBox = update.memoBox;
+        delete rec.memo;
+        bodySaveMeta(list);
+        if (key === body.key) showToast('메모 저장');
+      }).catch(() => {
+        if (key !== body.key) return;
+        input.setAttribute('aria-invalid','true');
+        showToast('메모 저장 실패. 메모를 복사해 두고 저장 공간을 확인해 주세요.');
+      });
     });
 
     document.getElementById('jsonImportInput').addEventListener('change', (e) => {
@@ -4339,19 +5402,38 @@
       if (file.size > 20 * 1024 * 1024) { e.target.value = ''; showToast('파일 크기가 너무 커요 (최대 20MB)'); return; }
       const reader = new FileReader();
       reader.onerror = () => showToast('파일을 읽지 못했어요');
-      reader.onload = ev => {
+      reader.onload = async ev => {
         let parsed;
         try { parsed = JSON.parse(ev.target.result); }
         catch (err) { showToast('JSON 파일 형식이 올바르지 않아요'); return; }
         if (!isValidBackupPayload(parsed)) { showToast('올바른 성장일지 백업 파일이 아니에요'); return; }
+        if (ui.liveSession || body.writing) { showToast('진행 중인 운동이나 저장을 먼저 마쳐 주세요'); return; }
+        const previous = state;
         try {
-          state = mergeState(parsed);
-          checkDateRollover(false);
+          const next = mergeState(parsed);
+          const days = Object.values(next.diet.logs).filter(rows => rows.length).length;
+          const summary = `가계부 ${next.budget.transactions.length}건, 식단 ${days}일, 할 일 ${next.schedule.todos.length}건. 현재 일반 기록을 이 파일로 교체해요. 기존 기록은 먼저 백업하세요. 바디체크는 그대로 유지돼요.`;
+          if (!await uiConfirm('백업으로 교체할까요?', summary, '교체하기')) return;
+          next.activeTab = 'overview';
+          next.meta.lastOpenedDate = getTodayStr();
+          next.budget.currentMonth = next.review.currentMonth = next.schedule.calendarMonth = getCurYm();
+          next.diet.selectedDate = next.budget.selectedCalDate = next.schedule.selectedDate = next.workout.selectedDate = getTodayStr();
+          state = next;
+          // 실제 저장 전에 화면 구성이 가능한지 확인한다.
+          renderOverview();
+          if (!safeStorage.setItem(STORAGE_KEY, JSON.stringify(next))) {
+            state = previous;
+            showToast('저장 공간이 부족해요. 기존 기록을 유지했어요');
+            return;
+          }
+          unreadableJournal = null;
+          storageIssue('read', ''); storageIssue('journal', '');
+          bodyLock(); todoDrafts.clear(); undoSnap.ready = null;
           applyTheme();
-          saveState('불러오기 완료');
-          closeModal(); render();
+          render(); showToast('불러오기 완료');
         } catch (err) {
-          showToast('JSON 오류');
+          state = previous;
+          showToast('백업 내용을 확인해 주세요');
         }
       };
       reader.readAsText(file);

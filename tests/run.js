@@ -68,10 +68,11 @@ async function addExercise(p, name) {
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   APP = `http://127.0.0.1:${server.address().port}/index.html`;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   const allErrors = [];
   const done = async p => { allErrors.push(...p.errors); await p.context().close(); };
 
+  if (!process.env.CHECK_SECTION) {
   console.log('\n[1] 모든 화면 열기');
   {
     const p = await openApp(browser, '2026-12-13T20:00:00');
@@ -171,7 +172,7 @@ async function addExercise(p, name) {
     const t = await mainText(p);
     check('못 한 지난 할 일이 오늘 보임', t.includes('테스트 할 일') && t.includes('미룬 할 일'));
     await nav(p, 'overview');
-    check('12/13 연속 0일 (11일 이후 기록 없음)', /0일 연속/.test(await mainText(p)));
+    check('12/13 연속 0일 (11일 이후 기록 없음)', (await p.evaluate(() => calcStreak())) === 0 && (await mainText(p)).includes('오늘 한 가지부터 시작해요'));
     await done(p);
 
     const q = await openApp(browser, '2026-12-12T10:00:00');
@@ -469,7 +470,9 @@ async function addExercise(p, name) {
 
     await p.locator('[data-body-memo]').first().fill('아침 공복');
     await p.locator('[data-body-memo]').first().dispatchEvent('change');
-    check('메모 저장', (await meta()).some(r => r.memo === '아침 공복'));
+    await p.waitForFunction(() => JSON.parse(localStorage.getItem('heo_taegyu_body_meta_v1')).some(r => r.memoBox));
+    const entries = await meta();
+    check('메모 암호화 저장', entries.some(r => r.memoBox) && !JSON.stringify(entries).includes('아침 공복'));
 
     await p.locator('.bc-thumb').first().dispatchEvent('click'); await settle();
     check('누르면 크게 보임', (await p.locator('#modalSheet .bc-view').count()) === 1);
@@ -568,6 +571,27 @@ async function addExercise(p, name) {
     await ctx.close();
   }
 
+  }
+
+  // 모든 테스트는 사용자 앱과 분리된 일회용 브라우저에서 실행한다.
+  const suites = ['dashboard', 'foodwork', 'moneyagenda', 'body'];
+  const assert = require('node:assert/strict');
+  const subset = process.env.CHECK_SECTION;
+  if (subset && !suites.includes(subset)) throw new Error('알 수 없는 테스트 묶음: ' + subset);
+  for (const suite of suites) {
+    if (subset && subset !== suite) continue;
+    const ctx = await browser.newContext({viewport: {width:375,height:812}, reducedMotion:'reduce'});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => allErrors.push(e.message));
+    p.setDefaultTimeout(6000);
+    await p.route(/cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    try {
+      await p.goto(APP);
+      await require('./' + suite + '-test.cjs')(p, assert);
+      check(suite + ' 개선 기능', true);
+    } catch (err) { check(suite + ' 개선 기능', false, err.stack); }
+    finally { await ctx.close(); }
+  }
   check('전체 테스트 중 페이지 오류 없음', allErrors.length === 0, allErrors.join(' | '));
   await browser.close();
   server.close();
