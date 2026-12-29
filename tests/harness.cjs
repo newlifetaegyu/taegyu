@@ -32,8 +32,8 @@ module.exports = function harness(seed = {}, sourceCode=source) {
     hidden:false, documentElement:read('root'), body:read('body'), getElementById:read,
     addEventListener(type, fn) { if(!handlers.has(type)) handlers.set(type,[]); handlers.get(type).push(fn); },
     querySelector:q=>q.startsWith('#') ? nodes.get(q.slice(1)) || null : null,
-    querySelectorAll: q=>q === '.topbar, #appMain, #storageIssue, #tabbar'
-      ? ['topbar','appMain','storageIssue','tabbar'].map(read) : [],
+    querySelectorAll: q=>q === '.topbar, #appMain, #storageIssue, #tabbar, #readPanel'
+      ? ['topbar','appMain','storageIssue','tabbar','readPanel'].map(read) : [],
     createElement:tag => read('test-'+tag)
   };
   const api = {console,document,localStorage, navigator:{}, location:{protocol:'file:'}, crypto:webcrypto,

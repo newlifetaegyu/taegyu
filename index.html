@@ -780,7 +780,7 @@
     .modal-sheet input, .modal-sheet select, .field, .grid-2 > *, .ov-row > * { min-width: 0; }
     .field input[type="date"], .field input[type="time"] { max-width:100%; }
     .drawer-dismiss { position:absolute; top:16px; right:14px; font-size:22px; }
-    .drawer { overscroll-behavior: contain; }
+    .drawer { overscroll-behavior: contain; overflow-y:auto; }
     body:has(.drawer.open), body:has(.modal-backdrop.open) { overflow:hidden; }
     :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
     #modalSheet:focus, #appMain:focus { outline:none; }
@@ -935,6 +935,70 @@
       .agenda-add .pill-btn { padding-inline: 9px; }
       .agenda-add .pill-btn svg { display: none; }
     }
+    /* 독서 · 서재 */
+    .shelf-lead { display:grid; grid-template-columns:80px minmax(0,1fr); gap:16px; align-items:center; }
+    .shelf-label { font-size:13px; color:var(--text-sub); }
+    .shelf-lead h2 { margin:3px 0 5px; font-size:23px; line-height:1.25; letter-spacing:-.035em; }
+    .shelf-lead p { font-size:14px; color:var(--text-sub); margin:0; overflow-wrap:anywhere; }
+    .shelf-lead button { grid-column:1/-1; width:100%; min-height:46px; font-size:15px; }
+    .shelf-list { padding-block:4px; }
+    .shelf-row { display:flex; align-items:center; width:100%; gap:13px; min-height:87px; padding:13px 0; border:0; background:none; cursor:pointer; color:var(--text); text-align:left; font:inherit; }
+    .shelf-row + .shelf-row { border-top:1px solid var(--border); }
+    .shelf-row>span:nth-child(2) { flex:1; min-width:0; }
+    .shelf-title { display:block; font-size:16px; letter-spacing:-.025em; line-height:1.35; }
+    .shelf-row .shelf-label { display:block; margin-top:4px; line-height:1.4; }
+    .shelf-row>svg { flex:none; color:var(--text-muted); }
+    .shelf-count { color:var(--text-sub); font-size:13px; }
+    .shelf-cap { display:flex; justify-content:space-between; align-items:center; margin:22px 3px 10px; }
+    .shelf-cap h3 { margin:0; font-size:18px; }
+    .shelf-jacket { position:relative; display:flex; flex:none; align-items:center; justify-content:center; width:44px; aspect-ratio:3/4; border-radius:3px 6px 6px 3px; border:1px solid var(--border); background:var(--paper); color:var(--ink); box-shadow:inset 3px 0 var(--border); }
+    .shelf-jacket::before { content:""; position:absolute; left:5px; top:0; bottom:0; border-left:1px solid var(--border); }
+    .shelf-jacket svg.ic { width:60%; height:auto; margin-left:6%; stroke-width:1.1; }
+    .shelf-lead .shelf-jacket { width:80px; }
+    .shelf-lead .shelf-jacket::before { left:8px; }
+    .shelf-pos { font-size:12px; color:var(--text-sub); flex:none; }
+    .shelf-track { display:block; height:4px; border-radius:4px; overflow:hidden; background:var(--surface-3); margin-top:9px; }
+    .shelf-track i { display:block; height:100%; background:var(--primary); }
+    .shelf-row:active, .read-tool:active, .read-jump:active { background:var(--surface-2); }
+    /* 화면에 한 쪽씩 보이는 본문. 메뉴를 숨겨도 글줄 위치는 바뀌지 않는다. */
+    body:has(#readPanel:not([hidden])) { overflow:hidden; }
+    body:has(#readPanel:not([hidden])) :is(.topbar,#appMain,#tabbar) { display:none; }
+    #readPanel:not([hidden]) { position:fixed; inset:0; z-index:72; background:var(--bg); display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+    #readPanel:focus { outline:none; }
+    #readPanel, #readPanel * { transition-property:none; }
+    .read-head, .read-foot { display:flex; width:100%; max-width:720px; align-items:center; margin:auto; gap:2px; min-width:0; padding:6px 12px; }
+    .read-head { border-bottom:1px solid var(--border); }
+    .read-head strong { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; font-size:16px; }
+    .read-tool { display:grid; place-items:center; cursor:pointer; background:none; color:var(--text); border:0; border-radius:12px; min-height:44px; min-width:44px; font:inherit; }
+    .read-tool .ic { width:21px; height:21px; }
+    .read-tool[aria-pressed="true"] { color:var(--primary); }
+    .read-tool:disabled { color:var(--text-muted); opacity:.38; cursor:default; }
+    .read-stage { min-width:0; min-height:0; padding:clamp(12px,3vh,30px) clamp(20px,6vw,38px) 12px; touch-action:pan-y pinch-zoom; -webkit-tap-highlight-color:transparent; cursor:pointer; }
+    #readerFlow { margin:0 auto; max-width:640px; width:100%; height:100%; overflow:hidden; column-count:1; column-gap:40px; column-fill:auto; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; font-synthesis:weight; font-size:var(--read-size); line-height:1.85; letter-spacing:-.014em; overflow-wrap:anywhere; word-break:normal; line-break:strict; }
+    #readerFlow.serif { font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Batang",serif; }
+    #readerFlow h2 { font-family:'Jua','JuaFill',sans-serif; font-size:1.21em; line-height:1.4; margin:0 0 .95em; word-break:keep-all; }
+    #readerFlow p { margin:0; white-space:pre-line; orphans:1; widows:1; }
+    #readerFlow p+p { margin-top:.87em; }
+    .read-foot { padding:2px 12px 8px; gap:4px; }
+    .read-foot-mid { min-width:0; flex:1; text-align:center; color:var(--text-sub); }
+    .read-foot-mid small { display:block; margin:2px 0 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
+    .read-foot-mid .shelf-track { height:3px; margin:5px 0; }
+    #readerPosition { font-size:12px; }
+    .read-quiet .read-head, .read-quiet .read-foot button { visibility:hidden; }
+    .read-quiet .shelf-track, .read-quiet .read-foot small { visibility:hidden; }
+    .read-error { text-align:center; align-self:center; color:var(--text-sub); padding:16px; }
+    .read-jump { width:100%; padding:12px 5px; border:0; border-bottom:1px solid var(--border); min-height:47px; font:inherit; text-align:left; background:none; color:var(--text); cursor:pointer; overflow-wrap:anywhere; }
+    .read-jump[aria-current="location"] { color:var(--primary); background:var(--primary-soft); border-radius:10px; padding-inline:10px; }
+    .read-jump small { display:block; color:var(--text-sub); font-size:13px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+    .read-opts { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:12px 0; }
+    .read-opts button { min-width:44px; padding:0 11px; min-height:44px; }
+    .read-opts button[aria-pressed=true] { background:var(--primary-soft); color:var(--primary); }
+    .read-source { margin-top:16px; color:var(--text-sub); font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
+    .read-source summary { padding-block:12px; min-height:44px; cursor:pointer; color:var(--text); }
+    .read-source a { display:inline-block; padding:10px 6px 10px 0; color:inherit; }
+    #readMemo { width:100%; line-height:1.6; }
+    @media (max-height:460px) { .read-head,.read-foot { padding-block:0; } .read-stage { padding-block:7px; } .read-foot-mid small { display:none; } }
+    @media (max-width:355px) { .read-head { padding-inline:4px; gap:0; } .shelf-row { gap:9px; } .shelf-lead { gap:12px; } }
   </style>
 </head>
 <body>
@@ -968,6 +1032,7 @@
     <button type="button" class="pill-btn" id="retryStorage" data-action="retry-storage">다시 저장</button>
   </div>
   <main class="container" id="appMain" tabindex="-1"></main>
+  <section id="readPanel" aria-label="책 읽기" tabindex="-1" hidden></section>
 
   <nav class="tabbar" id="tabbar" aria-label="주요 화면"></nav>
 
@@ -983,6 +1048,14 @@
   <script>
     // 1. SVG ICONS
     const SVG_PATHS = {
+      openBook: '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
+      toc: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
+      ridge: '<circle cx="16.5" cy="6.5" r="3"/><path d="M2 17 9 7l8 11m-4-6 2-1 7 8H2m0 3h20"/>',
+      horizon: '<path d="M2 14h20M5 14a7 7 0 1 1 14 0M4 17h16M8 20h8M12 1v2M2 5l2 2m16 0 2-2"/>',
+      orbit: '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><ellipse cx="12" cy="12" rx="10" ry="5"/>',
+      arches: '<path d="M3 21V11a9 9 0 0 1 18 0v10M6 21V11a6 6 0 0 1 12 0v10M9 21V11a3 3 0 0 1 6 0v10M2 21h20"/>',
+      prism: '<path d="M12 2 2 11l10 11 10-11Z M2 11h20L12 16 2 11m10 5V2m-5 9 5-9 5 9-5 11Z"/>',
+      summit: '<path d="M12 2 2 21h20Zm0 5-7 14m7-9-4 9m4-4-1 4M7 12h10"/>',
       lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
       camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
       menu: '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>',
@@ -1278,6 +1351,64 @@
       };
     })();
 
+    // 독서 기록에는 원문 대신 권별 위치와 메모만 남긴다.
+    const BOOKS = [
+      {id:'tao', title:'도덕경', author:'노자', topic:'삶의 태도', color:'green', art:'ridge',
+        question:'내가 힘을 덜 쏟았을 때 오히려 잘 풀린 일은 무엇이었을까?'},
+      {id:'peace', title:'평화의 길', author:'제임스 앨런', topic:'마음과 습관', color:'primary', art:'horizon',
+        question:'오늘 되풀이한 생각 하나가 내 행동을 어떻게 바꿨을까?'},
+      {id:'contract', title:'사회계약론', author:'장 자크 루소', topic:'자유와 공동체', color:'amber', art:'arches',
+        question:'내게 불리해도 모두가 따라야 한다고 생각하는 규칙은 무엇일까?'},
+      {id:'war', title:'손자병법', author:'손무', topic:'전략과 판단', color:'red', art:'summit',
+        question:'지금 하고 있는 경쟁을 피하면서도 목표를 이룰 방법이 있을까?'},
+      {id:'diamond', title:'금강경', author:'저자 미상', topic:'집착과 인식', color:'purple', art:'prism',
+        question:'내가 나에게 붙인 이름 중 어떤 것이 새로운 시도를 막고 있을까?'},
+      {id:'gita', title:'바가바드 기타', author:'비야사 전승', topic:'선택과 책임', color:'amber', art:'orbit',
+        question:'결과를 보장받을 수 없어도 계속할 만한 일은 무엇일까?'},
+      {id:'mind', title:'유식삼십송', author:'세친', topic:'인식과 마음', color:'primary', art:'orbit',
+        question:'최근에 내가 직접 본 것과 추측한 것을 뒤섞은 적이 있을까?'},
+      {id:'yoga', title:'요가수트라', author:'파탄잘리', topic:'집중과 수련', color:'green', art:'arches',
+        question:'집중이 흐트러지기 직전, 나는 어떤 생각을 하고 있었을까?'},
+      {id:'hegel', title:'헤겔 법철학 비판 서설', author:'카를 마르크스', topic:'비판과 사회', color:'purple', art:'summit',
+        question:'당연하다고 여긴 관습 하나가 누구에게 어떤 영향을 미칠까?'},
+      {id:'wage', title:'임노동과 자본', author:'카를 마르크스', topic:'노동과 가치', color:'red', art:'horizon',
+        question:'내가 일해서 만든 가치를 어떤 기준으로 나누는 게 공정할까?'}
+    ];
+    function validReading(r) {
+      const pos = p => isPlainObject(p) && Number.isSafeInteger(p.chapter) && p.chapter >= 0 &&
+        Number.isSafeInteger(p.offset) && p.offset >= 0;
+      const known = id => BOOKS.some(b => b.id === id);
+      return isPlainObject(r) && isPlainObject(r.books) && (!r.last || known(r.last)) &&
+        Number.isInteger(r.size) && r.size >= 15 && r.size <= 26 && typeof r.serif === 'boolean' &&
+        Object.entries(r.books).every(([id,p]) => known(id) && pos(p) && typeof p.note === 'string' &&
+          Number.isFinite(p.progress) && p.progress >= 0 && p.progress <= 100 && Array.isArray(p.marks) && p.marks.every(pos));
+    }
+    function renderReading() {
+      const {last,books} = state.reading;
+      const lead = BOOKS.find(b=>b.id===last) || BOOKS[0], record = books[lead.id];
+      const jacket = b => `<span aria-hidden="true" class="shelf-jacket" style="--paper:var(--${b.color}-soft);--ink:var(--${b.color})">${ic(b.art)}</span>`;
+      const started = Object.keys(books).length;
+      return `<section class="card shelf-lead rise">
+        ${jacket(lead)}
+        <div><span class="shelf-label">${record ? '최근 읽은 책 · '+record.progress+'%' : '오늘의 첫 책 · '+lead.author}</span>
+          <h2>${lead.title}</h2><p>${lead.question}</p>
+          ${record ? readTrack(record.progress) : ''}</div>
+        <button class="pill-btn primary" data-action="read-open" data-book="${lead.id}">${record?'이어서 읽기':'첫 장 읽기'} ${ic('arrowRight')}</button>
+      </section>
+      <div class="shelf-cap"><h3>철학 서재</h3><span class="shelf-count">${started?'읽기 시작한 책 '+started+' / ':''}${BOOKS.length}권</span></div>
+      <section class="card shelf-list rise">${BOOKS.map(b=>{
+        const rec = books[b.id];
+        return `<button class="shelf-row" data-action="read-open" data-book="${b.id}">
+          ${jacket(b)}<span><span class="shelf-title">${b.title}</span>
+          <span class="shelf-label">${b.author} · ${b.topic}</span>
+          ${rec ? readTrack(rec.progress) : ''}</span>
+          ${rec ? `<span class="shelf-pos">${rec.progress}%</span>` : ''}${ic('chevRight')}</button>`;
+      }).join('')}</section>`;
+    }
+    function readTrack(value) {
+      return `<span class="shelf-track" aria-hidden="true"><i style="width:${value}%"></i></span>`;
+    }
+
     function getDefaultState() {
       const t = getTodayStr(), ym = t.slice(0, 7);
       return {
@@ -1313,6 +1444,7 @@
           bodyLogs: []
         },
         workout: { selectedDate: t, selectedPrExercise: '', customExercises: [], routines: [], logs: {} },
+        reading: { size:18, serif:false, last:"", books:{} },
         review: { currentMonth: ym, notes: {} }
       };
     }
@@ -1445,6 +1577,7 @@
         Number.isFinite(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
       const logs = xs => isPlainObject(xs) && Object.entries(xs).every(([day, rows]) => date(day) && items(rows));
       if (!logs(diet.logs) || !logs(workout.logs)) return false;
+      if (data.reading !== undefined && !validReading(data.reading)) return false;
       if (review && (!isPlainObject(review) || (review.notes && !isPlainObject(review.notes)))) return false;
       if ([schedule.selectedDate,budget.selectedCalDate,diet.selectedDate,workout.selectedDate].some(d => d != null && !date(d))) return false;
       if ([schedule.calendarMonth,budget.currentMonth,review?.currentMonth].some(m => m != null && !/^\d{4}-(0[1-9]|1[0-2])$/.test(m))) return false;
@@ -1509,6 +1642,7 @@
         routines: Array.isArray(parsed.workout?.routines) ? parsed.workout.routines : [],
         logs: (parsed.workout?.logs && typeof parsed.workout.logs === 'object') ? parsed.workout.logs : {}
       };
+      s.reading = validReading(parsed.reading) ? parsed.reading : base.reading;
       s.review = {
         ...base.review,
         ...(parsed.review || {}),
@@ -1822,7 +1956,8 @@
     function backupBannerHtml() {
       const hasData = state.budget.transactions.length || Object.keys(state.diet.logs || {}).length || Object.keys(state.workout.logs || {}).length || state.schedule.events.length;
       const otherData = state.schedule.todos.length || state.schedule.repeats.length || state.diet.bodyLogs.length
-        || state.budget.accounts.length || Object.keys(state.review.notes).length;
+        || state.budget.accounts.length || Object.keys(state.review.notes).length
+        || Object.values(state.reading.books).some(b => b.note || b.marks.length);
       if ((!hasData && !otherData) || ui.liveSession || storageIssues.size) return '';
       const DAY = 86400000, now = Date.now();
       const last = state.meta.lastBackupAt ? new Date(state.meta.lastBackupAt).getTime() : 0;
@@ -1871,12 +2006,13 @@
       { id: 'schedule', label: '일정 · 할 일', icon: 'calendar' },
       { id: 'diet',     label: '식단 · 체중', icon: 'utensils' },
       { id: 'workout',  label: '운동 기록', icon: 'dumbbell' },
+      { id: 'reading',  label: '독서', icon: 'openBook' },
       { id: 'review',   label: '월간 결산', icon: 'chart' },
       { id: 'body',     label: '바디체크', icon: 'lock' }
     ];
 
     function setBackgroundInert(value) {
-      for (const node of document.querySelectorAll('.topbar, #appMain, #storageIssue, #tabbar')) node.inert = value;
+      for (const node of document.querySelectorAll('.topbar, #appMain, #storageIssue, #tabbar, #readPanel')) node.inert = value;
     }
     function openDrawer() {
       const drawer = document.getElementById('drawer');
@@ -3282,6 +3418,267 @@
         tasks: tasks.length + repeatDates.length, repeats: repeatDates.length
       };
     }
+    // 한 번에 한 장만 펼치고, 기기별 쪽 번호 대신 해당 장의 글자 위치를 기억한다.
+    let reader = null;
+    const readPanel = () => document.getElementById('readPanel');
+    function readTool(action,label,icon,extra='') {
+      return `<button type="button" class="read-tool" aria-label="${label}" title="${label}" data-action="read-${action}" ${extra}>${icon}</button>`;
+    }
+    function leaveBook() {
+      if (!reader) return;
+      const {book,observer,scroll} = reader;
+      observer?.disconnect();
+      reader = null;
+      const panel = readPanel();
+      panel.hidden = true;
+      panel.replaceChildren();
+      render();
+      window.scrollTo(0,scroll);
+      document.querySelector(`[data-action="read-open"][data-book="${book.id}"]`)?.focus({preventScroll:true});
+    }
+    async function openBook(id) {
+      const book = BOOKS.find(b => b.id === id);
+      if (!book) return;
+      const panel = readPanel();
+      const session = {book, scroll:reader?.scroll ?? window.scrollY};
+      reader = session;
+      panel.hidden = false;
+      panel.classList.remove('read-quiet');
+      const back = readTool('shelf','서재로 돌아가기',ic('chevLeft'));
+      panel.innerHTML = `<header class="read-head">${back}<strong>${book.title}</strong></header>
+        <div class="read-error" role="status">책을 펼치고 있어요…</div>`;
+      panel.focus({preventScroll:true});
+      let data;
+      try {
+        const res = await fetch(`./books/${id}.json`);
+        if (!res.ok) throw Error();
+        data = await res.json();
+        if (data.id !== id || !Array.isArray(data.chapters) || !data.chapters.length ||
+          !data.chapters.every(c => typeof c.title==='string' && Array.isArray(c.paragraphs) && c.paragraphs.length &&
+            c.paragraphs.every(p => typeof p==='string' && p.trim()))) throw Error();
+      } catch {
+        if (reader===session) panel.querySelector('.read-error').innerHTML = `<p>본문을 불러오지 못했어요.<br>인터넷 연결을 확인해 주세요.</p>
+          <button class="pill-btn" data-action="read-open" data-book="${id}">다시 시도</button>`;
+        return;
+      }
+      if (reader !== session) return;
+      const record = state.reading.books[id] ||= {chapter:0,offset:0,progress:0,note:'',marks:[]};
+      state.reading.last = id;
+      session.record = record;
+      session.data = data;
+      session.starts = [0];
+      for (const c of data.chapters) session.starts.push(session.starts.at(-1)+c.paragraphs.join('').length);
+      panel.innerHTML = `<header class="read-head">${back}<strong>${book.title}</strong>
+        ${readTool('toc','목차와 책갈피',ic('toc'))}
+        ${readTool('settings','글자와 화면 설정','가<span class="hidden"> 설정</span>')}
+        ${readTool('note','생각 메모',ic('note'))}
+        ${readTool('mark','책갈피 추가',ic('bookmark'))}</header>
+        <div class="read-stage" data-action="read-tap" aria-label="왼쪽은 이전 쪽, 가운데는 메뉴, 오른쪽은 다음 쪽">
+          <article id="readerFlow" aria-label="${book.title} 본문"></article>
+        </div>
+        <footer class="read-foot">${readTool('prev','이전 쪽',ic('chevLeft'))}
+          <div class="read-foot-mid"><small id="readerChapter"></small>
+            ${readTrack(0)}<div class="num" role="status" id="readerPosition"></div></div>
+          ${readTool('next','다음 쪽',ic('chevRight'))}</footer>`;
+      session.flow = document.getElementById('readerFlow');
+      const stage = session.flow.parentElement;
+      // 가벼운 터치는 click 하나로 처리한다. 스와이프 뒤에 따라오는 합성 클릭은 막는다.
+      let start = null;
+      stage.addEventListener('touchstart',e=>{
+        start = e.touches.length===1 ? e.touches[0] : null;
+      },{passive:true});
+      stage.addEventListener('touchend',e=>{
+        if (!start || !e.changedTouches.length) return;
+        const end = e.changedTouches[0], dx = end.clientX-start.clientX, dy = end.clientY-start.clientY;
+        start = null;
+        if (Math.abs(dx)<40 || Math.abs(dx)<Math.abs(dy)*1.3 || !window.getSelection().isCollapsed) return;
+        if (e.cancelable) e.preventDefault();
+        turnPage(dx<0 ? 1 : -1);
+      },{passive:false});
+      showChapter(record.chapter,record.offset);
+      session.observer = new ResizeObserver(()=>{
+        if (reader === session && session.flow.clientWidth && session.flow.clientHeight) layoutPage();
+      });
+      session.observer.observe(session.flow);
+      document.fonts.ready.then(()=>{ if (reader===session) layoutPage(); });
+    }
+    function showChapter(index,offset=0) {
+      const r=reader, flow=r.flow;
+      r.record.chapter=Math.min(r.data.chapters.length-1,Math.max(0,index));
+      const c=r.data.chapters[r.record.chapter];
+      flow.innerHTML=`<h2>${esc(c.title)}</h2>` + c.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('');
+      r.lines=[];
+      r.length=0;
+      for (const el of flow.querySelectorAll('p')) {
+        r.lines.push({node:el.firstChild,start:r.length});
+        r.length+=el.firstChild.length;
+      }
+      r.record.offset=Math.min(r.length-1,Math.max(0,offset));
+      layoutPage(true);
+    }
+    // 현재 글자에 해당하는 열과 각 열의 첫 글자를 브라우저가 배치한 행을 통해 찾는다.
+    function pageAt(offset) {
+      const r=reader;
+      if (offset<=0) return 0;
+      const line=r.lines.findLast(p=>p.start<=offset);
+      const range=document.createRange(), i=offset-line.start;
+      range.setStart(line.node,i);
+      range.setEnd(line.node,i+1);
+      const rect=range.getBoundingClientRect();
+      const x=rect.left-r.flow.getBoundingClientRect().left+r.flow.scrollLeft;
+      return Math.max(0,Math.floor((x+1)/r.stride));
+    }
+    function firstOnPage(page) {
+      const r=reader;
+      if (page<=0) return 0;
+      if (page>=r.pages) return r.length;
+      if (r.boundaries.has(page)) return r.boundaries.get(page);
+      let a=0,b=r.length-1;
+      while (a<b) {
+        const m=Math.floor((a+b)/2);
+        if (pageAt(m)<page) a=m+1; else b=m;
+      }
+      r.boundaries.set(page,a);
+      return a;
+    }
+    function layoutPage(save=false) {
+      const r=reader, f=r.flow;
+      f.classList.toggle('serif',state.reading.serif);
+      f.style.setProperty('--read-size',state.reading.size+'px');
+      f.scrollLeft=0;
+      r.stride=f.getBoundingClientRect().width+parseFloat(getComputedStyle(f).columnGap);
+      r.pages=pageAt(r.length-1)+1;
+      r.boundaries=new Map();
+      setPage(pageAt(r.record.offset),true,save);
+    }
+    function setPage(page,keepOffset=false,save=true) {
+      const r=reader, rec=r.record;
+      r.page=page;
+      r.flow.scrollLeft=Math.round(page*r.stride);
+      const start=firstOnPage(page),end=firstOnPage(page+1);
+      if (!keepOffset) rec.offset=start;
+      const total=r.starts.at(-1);
+      rec.progress=Math.floor((r.starts[rec.chapter]+start)*100/total);
+      const last=page===r.pages-1 && rec.chapter===r.data.chapters.length-1;
+      if (last) rec.progress=100;
+      const panel=readPanel();
+      panel.querySelector('[data-action="read-prev"]').disabled=page===0 && rec.chapter===0;
+      const next=panel.querySelector('[data-action="read-next"]');
+      next.innerHTML=ic(last?'check':'chevRight');
+      next.title=last?'마지막 쪽 · 독서 마치기':'다음 쪽';
+      next.setAttribute('aria-label',next.title);
+      const mark=panel.querySelector('[data-action="read-mark"]');
+      r.markIndex=rec.marks.findIndex(m=>m.chapter===rec.chapter && m.offset>=start && m.offset<end);
+      mark.setAttribute('aria-pressed',String(r.markIndex>=0));
+      mark.title=r.markIndex>=0?'책갈피 해제':'책갈피 추가';
+      mark.setAttribute('aria-label',mark.title);
+      mark.innerHTML=ic('bookmark','',r.markIndex>=0);
+      document.getElementById('readerChapter').textContent=r.data.chapters[rec.chapter].title;
+      document.getElementById('readerPosition').textContent=`이 장 ${page+1} / ${r.pages}쪽 · 전체 ${rec.progress}%`;
+      panel.querySelector('.shelf-track i').style.width=rec.progress+'%';
+      if (save && !saveState()) showToast('독서 위치를 저장하지 못했어요');
+    }
+    function turnPage(direction) {
+      const r=reader;
+      if (!r?.flow) return;
+      const next=r.page+direction;
+      if (next>=0 && next<r.pages) return setPage(next);
+      const index=r.record.chapter+direction;
+      if (index<0) return;
+      if (index===r.data.chapters.length) return readNote(true);
+      showChapter(index,direction<0 ? Infinity : 0);
+    }
+    function readerModal(title,body) {
+      openModal(`<div class="modal-head"><h3 class="modal-title">${title}</h3>
+        <button class="pill-btn sm" data-action="close-modal">닫기</button></div>${body}`);
+    }
+    function readToc() {
+      const {record,data}=reader;
+      const marks=record.marks.map(m=>{
+        const c=data.chapters[m.chapter];
+        if (!c) return '';
+        return `<button class="read-jump" data-action="read-jump" data-chapter="${m.chapter}" data-offset="${m.offset}">${ic('bookmark','ic-sm')} ${esc(c.title)}
+          <small>${esc(c.paragraphs.join('').slice(m.offset,m.offset+55))}</small></button>`;
+      }).join('');
+      readerModal('목차와 책갈피',`${marks?`<details open><summary class="shelf-label">책갈피 ${record.marks.length}개</summary>${marks}</details>`:''}
+        <div class="shelf-cap"><strong>${reader.book.title}</strong><span class="shelf-count">목차 ${data.chapters.length}</span></div>
+        ${data.chapters.map((c,i)=>`<button class="read-jump" data-action="read-jump" data-chapter="${i}" ${i===record.chapter?'aria-current="location"':''}>${esc(c.title)}</button>`).join('')}`);
+    }
+    function readSettings() {
+      const {data}=reader, r=state.reading;
+      const url='https://ko.wikisource.org/wiki/';
+      const sizeButton=(delta,label)=>`<button class="pill-btn" data-action="read-size" data-delta="${delta}" aria-label="${label}" ${r.size+delta<15||r.size+delta>26?'disabled':''}>${delta<0?'−':'+'}</button>`;
+      readerModal('읽기 설정',`<div class="read-opts">글자 크기
+        ${sizeButton(-1,'글자 줄이기')}<span class="num">${r.size}</span>${sizeButton(1,'글자 키우기')}</div>
+        <div class="read-opts">글꼴
+          <button class="pill-btn" aria-pressed="${!r.serif}" data-action="read-font" data-serif="no">고딕</button>
+          <button class="pill-btn" aria-pressed="${r.serif}" data-action="read-font" data-serif="yes">명조</button></div>
+        <div class="read-opts">화면
+          <button class="pill-btn" data-action="read-theme">${state.theme==='light'?'어둡게':'밝게'}</button></div>
+        <p class="shelf-label">본문의 오른쪽을 누르면 다음 쪽, 왼쪽을 누르면 이전 쪽으로 넘어가요. 가운데를 누르면 메뉴가 숨거나 다시 나타나요.</p>
+        <details class="read-source"><summary>번역과 출처 · ${reader.book.title}</summary>
+          <p>${esc(reader.book.author)} · ${esc(data.credit)}</p>
+          <p>한국어 위키문헌 기여자 · ${esc(data.edition)} 외국어 대역과 별도 각주를 제외하고 화면에 맞게 문단과 목차를 정리했습니다.</p>
+          ${data.license==='PD'?'원문 및 번역문은 해당 판본에 퍼블릭 도메인으로 표시되어 있습니다.':
+            `<a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/${data.license}/deed.ko">CC BY-SA ${data.license} · 저작자표시-동일조건변경허락</a>`}
+          <p>편집한 한글 본문은 위 라이선스를 따릅니다. 아래에서 판본과 기여 이력을 확인할 수 있습니다.</p>
+          ${data.sources.map(s=>`<div><a target="_blank" rel="noopener noreferrer" href="${url}Special:PermanentLink/${Number(s.rev)}">${esc(s.title)}</a>
+            <a target="_blank" rel="noopener noreferrer" href="${url}${encodeURIComponent(s.title.replaceAll(' ','_'))}?action=history">이력</a></div>`).join('')}
+        </details>`);
+    }
+    function readNote(done=false) {
+      const {book,record}=reader;
+      readerModal(done?'마지막 쪽까지 왔어요':'생각 메모',`<div class="shelf-label">${book.title} · 책 한 권에 메모 하나</div>
+        <label for="readMemo"><p>${book.question}</p></label>
+        <textarea id="readMemo" rows="5" class="textarea" placeholder="떠오른 생각을 적어 보세요">${esc(record.note)}</textarea>
+        <p class="shelf-label" role="status" id="readerNoteStatus">이 기기에 자동 저장돼요.</p>
+        ${done?'<button class="pill-btn primary" data-action="read-shelf">서재로 돌아가기</button>':''}`);
+    }
+
+    function readerAction(action,target,event) {
+      const data=target.dataset, r=reader;
+      if (action==='read-open') return openBook(data.book);
+      if (action==='read-shelf') { closeModal(); return leaveBook(); }
+      if (!r?.flow) return;
+      const rec=r.record;
+      if (action==='read-tap') {
+        if (!window.getSelection().isCollapsed) return;
+        const rect=target.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width;
+        if (x>=.64) return turnPage(1);
+        if (x<=.36) return turnPage(-1);
+        readPanel().classList.toggle('read-quiet');
+        return;
+      }
+      if (action==='read-next' || action==='read-prev') return turnPage(action==='read-next'?1:-1);
+      if (action==='read-toc') return readToc();
+      if (action==='read-note') return readNote();
+      if (action==='read-settings') return readSettings();
+      if (action==='read-jump') {
+        closeModal();
+        return showChapter(Number(data.chapter),Number(data.offset)||0);
+      }
+      if (action==='read-mark') {
+        if (r.markIndex<0) rec.marks.push({chapter:rec.chapter,offset:rec.offset});
+        else rec.marks.splice(r.markIndex,1);
+        setPage(r.page,true);
+        return;
+      }
+      if (action==='read-size') state.reading.size=Math.max(15,Math.min(26,state.reading.size+Number(data.delta)));
+      if (action==='read-font') state.reading.serif=data.serif==='yes';
+      if (action==='read-theme') { state.theme=state.theme==='light'?'dark':'light'; applyTheme(); }
+      layoutPage(true);
+      readSettings();
+    }
+    document.addEventListener('keydown',e=>{
+      if (!reader || document.querySelector('#modalBackdrop.open') || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key==='Escape') return leaveBook();
+      if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
+        e.preventDefault();
+        turnPage(e.key==='ArrowRight'?1:-1);
+      }
+    });
+
     function renderReview() {
       const ym = state.review.currentMonth || getCurYm();
       const thisMonth = ym === getCurYm();
@@ -4253,7 +4650,7 @@
           <button class="pill-btn sm" data-action="close-modal">닫기</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
-          <div class="backup-note">일정, 가계부, 식단·체중, 완료한 운동과 회고를 일반 파일로 저장해요. 다른 사람이 열어 볼 수 있으니 안전한 곳에 보관하세요.</div>
+          <div class="backup-note">일정, 가계부, 식단·체중, 완료한 운동, 회고와 독서 기록을 일반 파일로 저장해요. 다른 사람이 열어 볼 수 있으니 안전한 곳에 보관하세요.</div>
           <div class="backup-note warn">바디체크 사진·영상·메모와 진행 중인 운동은 제외돼요. 바디체크는 해당 메뉴에서 따로 백업하세요.</div>
           ${unreadableJournal ? '<button class="pill-btn" data-action="export-raw">읽지 못한 원본 내려받기</button>' : ''}
           <button class="pill-btn primary" style="height:46px;" data-action="export-json">${ic('download', 'ic-sm')} JSON 백업 저장</button>
@@ -4612,6 +5009,7 @@
       if (!target) return;
       const action = target.dataset.action;
 
+      if (action.startsWith('read-')) return readerAction(action,target,e);
       if (action === 'undo-delete') {
         if (!undoSnap.ready) return;
         state = mergeState(JSON.parse(undoSnap.ready));
@@ -5627,6 +6025,11 @@
         const upEl = document.getElementById(`up_${exIdx}_${sIdx}`);
         if (upEl) upEl.innerHTML = isOverload(st, pSet) ? '<span class="up-tag">+UP</span>' : '';
       }
+      if (inp.id==='readMemo' && reader?.record) {
+        reader.record.note=inp.value;
+        document.getElementById('readerNoteStatus').textContent=saveState()?'이 기기에 저장했어요.':'저장하지 못했어요. 저장 공간을 확인해 주세요.';
+        return;
+      }
       if (inp.dataset.review) {
         const ym = state.review.currentMonth;
         if (!isPlainObject(state.review.notes[ym])) state.review.notes[ym] = { good: '' };
@@ -5721,7 +6124,7 @@
       renderNavigation();
       const main = document.getElementById('appMain');
       const tab = state.activeTab || 'overview';
-      const pages = { overview: renderOverview, budget: renderBudget, schedule: renderSchedule, diet: renderDiet, workout: renderWorkout, review: renderReview, body: renderBody };
+      const pages = { overview: renderOverview, budget: renderBudget, schedule: renderSchedule, diet: renderDiet, workout: renderWorkout, review: renderReview, reading: renderReading, body: renderBody };
       main.innerHTML = backupBannerHtml() + (pages[tab] || renderOverview)();
       if (tab === 'body' && body.unlocked) bodyHydrate();
       const entering = tab !== lastRenderedTab;
