@@ -936,69 +936,80 @@
       .agenda-add .pill-btn svg { display: none; }
     }
     /* 독서 · 서재 */
-    .shelf-lead { display:grid; grid-template-columns:80px minmax(0,1fr); gap:16px; align-items:center; }
-    .shelf-label { font-size:13px; color:var(--text-sub); }
-    .shelf-lead h2 { margin:3px 0 5px; font-size:23px; line-height:1.25; letter-spacing:-.035em; }
-    .shelf-lead p { font-size:14px; color:var(--text-sub); margin:0; overflow-wrap:anywhere; }
-    .shelf-lead button { grid-column:1/-1; width:100%; min-height:46px; font-size:15px; }
-    .shelf-list { padding-block:4px; }
-    .shelf-row { display:flex; align-items:center; width:100%; gap:13px; min-height:87px; padding:13px 0; border:0; background:none; cursor:pointer; color:var(--text); text-align:left; font:inherit; }
-    .shelf-row + .shelf-row { border-top:1px solid var(--border); }
+    .shelf, .read-head, .read-foot, .read-jump, .read-opts, .read-preview {
+      font-family:"Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Noto Sans CJK KR",sans-serif;
+      font-synthesis:weight;
+    }
+    .shelf-cap { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:6px 3px 16px; }
+    .shelf-cap h2 { margin:0; font-size:25px; font-weight:750; letter-spacing:-.04em; }
+    .shelf-cap strong { font-size:17px; }
+    .shelf-count, .shelf-label, .shelf-pos { font-size:14px; color:var(--text-sub); }
+    .shelf-count { flex:none; }
+    .shelf-lead { display:grid; grid-template-columns:75px minmax(0,1fr); align-items:center; gap:16px; }
+    .shelf-lead strong { display:block; margin:4px 0; font-size:21px; line-height:1.35; letter-spacing:-.035em; }
+    .shelf-lead button { grid-column:1/-1; width:100%; min-height:46px; font-weight:600; font-family:inherit; font-size:16px; }
+    .shelf-list { padding-block:0; }
+    .shelf-row { display:flex; align-items:center; width:100%; gap:17px; padding:17px 0; border:0; background:none; cursor:pointer; color:var(--text); text-align:left; font:inherit; white-space:normal; word-break:keep-all; }
+    .shelf-row + .shelf-row { border-top:1px solid var(--border-strong); }
     .shelf-row>span:nth-child(2) { flex:1; min-width:0; }
-    .shelf-title { display:block; font-size:16px; letter-spacing:-.025em; line-height:1.35; }
-    .shelf-row .shelf-label { display:block; margin-top:4px; line-height:1.4; }
+    .shelf-title { display:block; font-size:19px; font-weight:700; letter-spacing:-.03em; line-height:1.4; overflow-wrap:anywhere; }
+    .shelf-row .shelf-label { display:block; margin-top:5px; line-height:1.5; }
     .shelf-row>svg { flex:none; color:var(--text-muted); }
-    .shelf-count { color:var(--text-sub); font-size:13px; }
-    .shelf-cap { display:flex; justify-content:space-between; align-items:center; margin:22px 3px 10px; }
-    .shelf-cap h3 { margin:0; font-size:18px; }
-    .shelf-jacket { position:relative; display:flex; flex:none; align-items:center; justify-content:center; width:44px; aspect-ratio:3/4; border-radius:3px 6px 6px 3px; border:1px solid var(--border); background:var(--paper); color:var(--ink); box-shadow:inset 3px 0 var(--border); }
-    .shelf-jacket::before { content:""; position:absolute; left:5px; top:0; bottom:0; border-left:1px solid var(--border); }
-    .shelf-jacket svg.ic { width:60%; height:auto; margin-left:6%; stroke-width:1.1; }
-    .shelf-lead .shelf-jacket { width:80px; }
+    .shelf-jacket { position:relative; display:flex; flex:none; align-items:center; justify-content:center; width:53px; aspect-ratio:3/4; border-radius:3px 6px 6px 3px; border:1px solid var(--border); background:var(--paper); color:var(--ink); box-shadow:inset 3px 0 var(--border); }
+    .shelf-jacket::before { content:""; position:absolute; left:5px; top:0; bottom:0; border-left:1px solid var(--border-strong); }
+    .shelf-jacket svg.ic { width:64%; height:auto; margin-left:8%; stroke-width:1.1; }
+    .shelf-lead .shelf-jacket { width:75px; }
     .shelf-lead .shelf-jacket::before { left:8px; }
-    .shelf-pos { font-size:12px; color:var(--text-sub); flex:none; }
-    .shelf-track { display:block; height:4px; border-radius:4px; overflow:hidden; background:var(--surface-3); margin-top:9px; }
+    .shelf-pos { flex:none; }
+    .shelf-track { display:block; height:4px; border-radius:4px; overflow:hidden; background:var(--surface-3); margin-top:10px; }
     .shelf-track i { display:block; height:100%; background:var(--primary); }
     .shelf-row:active, .read-tool:active, .read-jump:active { background:var(--surface-2); }
     /* 화면에 한 쪽씩 보이는 본문. 메뉴를 숨겨도 글줄 위치는 바뀌지 않는다. */
     body:has(#readPanel:not([hidden])) { overflow:hidden; }
     body:has(#readPanel:not([hidden])) :is(.topbar,#appMain,#tabbar) { display:none; }
-    #readPanel:not([hidden]) { position:fixed; inset:0; z-index:72; background:var(--bg); display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
+    #readPanel:not([hidden]) { position:fixed; inset:0; z-index:72; background:var(--surface); color:var(--text); display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px); }
     #readPanel:focus { outline:none; }
     #readPanel, #readPanel * { transition-property:none; }
-    .read-head, .read-foot { display:flex; width:100%; max-width:720px; align-items:center; margin:auto; gap:2px; min-width:0; padding:6px 12px; }
-    .read-head { border-bottom:1px solid var(--border); }
-    .read-head strong { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1; font-size:16px; }
-    .read-tool { display:grid; place-items:center; cursor:pointer; background:none; color:var(--text); border:0; border-radius:12px; min-height:44px; min-width:44px; font:inherit; }
-    .read-tool .ic { width:21px; height:21px; }
+    .read-head, .read-foot { width:100%; max-width:670px; margin:auto; min-width:0; padding:5px 12px; }
+    .read-head { display:grid; grid-template-columns:64px minmax(0,1fr) 64px; align-items:center; border-bottom:1px solid var(--border); }
+    .read-head strong { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center; font-size:16px; font-weight:650; }
+    .read-head button:last-child { justify-self:end; }
+    .read-tool { display:inline-flex; align-items:center; justify-content:center; gap:4px; cursor:pointer; background:none; color:var(--text); border:0; border-radius:12px; min-height:44px; min-width:44px; font:inherit; font-size:15px; }
+    .read-tool .ic { width:20px; height:20px; }
     .read-tool[aria-pressed="true"] { color:var(--primary); }
     .read-tool:disabled { color:var(--text-muted); opacity:.38; cursor:default; }
     .read-stage { min-width:0; min-height:0; padding:clamp(12px,3vh,30px) clamp(20px,6vw,38px) 12px; touch-action:pan-y pinch-zoom; -webkit-tap-highlight-color:transparent; cursor:pointer; }
-    #readerFlow { margin:0 auto; max-width:640px; width:100%; height:100%; overflow:hidden; column-count:1; column-gap:40px; column-fill:auto; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; font-synthesis:weight; font-size:var(--read-size); line-height:1.85; letter-spacing:-.014em; overflow-wrap:anywhere; word-break:normal; line-break:strict; }
-    #readerFlow.serif { font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Batang",serif; }
-    #readerFlow h2 { font-family:'Jua','JuaFill',sans-serif; font-size:1.21em; line-height:1.4; margin:0 0 .95em; word-break:keep-all; }
-    #readerFlow p { margin:0; white-space:pre-line; orphans:1; widows:1; }
-    #readerFlow p+p { margin-top:.87em; }
-    .read-foot { padding:2px 12px 8px; gap:4px; }
-    .read-foot-mid { min-width:0; flex:1; text-align:center; color:var(--text-sub); }
-    .read-foot-mid small { display:block; margin:2px 0 6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
-    .read-foot-mid .shelf-track { height:3px; margin:5px 0; }
-    #readerPosition { font-size:12px; }
-    .read-quiet .read-head, .read-quiet .read-foot button { visibility:hidden; }
-    .read-quiet .shelf-track, .read-quiet .read-foot small { visibility:hidden; }
+    #readerFlow, .read-preview {
+      font-family:"Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Noto Sans CJK KR",sans-serif;
+      font-synthesis:weight; font-size:var(--read-size); line-height:var(--read-leading); letter-spacing:-.01em;
+      color:color-mix(in srgb,var(--text) 83%,var(--text-sub)); overflow-wrap:anywhere; word-break:keep-all; line-break:strict;
+    }
+    #readerFlow { margin:0 auto; max-width:590px; width:100%; height:100%; overflow:hidden; column-count:1; column-gap:40px; column-fill:auto; }
+    #readerFlow.serif, .read-preview.serif { font-family:"AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR","Batang",serif; }
+    #readerFlow h2 { color:var(--text); font-size:1.13em; font-weight:700; line-height:1.45; margin:0 0 1.25em; letter-spacing:-.035em; text-wrap:balance; }
+    #readerFlow h2 span { display:block; color:var(--text-sub); font:500 14px/1.5 -apple-system,sans-serif; letter-spacing:.02em; margin-bottom:7px; }
+    #readerFlow p { margin:0; white-space:pre-line; orphans:2; widows:2; text-wrap:pretty; }
+    #readerFlow p+p { margin-top:1.05em; }
+    .read-position, .read-controls { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .read-position { font-size:13px; padding:0 10px 2px; color:var(--text-sub); }
+    .read-position .shelf-track { flex:1; height:3px; margin:0 6px; background:var(--border-strong); }
+    .read-quiet .read-head, .read-quiet .read-controls { visibility:hidden; }
     .read-error { text-align:center; align-self:center; color:var(--text-sub); padding:16px; }
-    .read-jump { width:100%; padding:12px 5px; border:0; border-bottom:1px solid var(--border); min-height:47px; font:inherit; text-align:left; background:none; color:var(--text); cursor:pointer; overflow-wrap:anywhere; }
-    .read-jump[aria-current="location"] { color:var(--primary); background:var(--primary-soft); border-radius:10px; padding-inline:10px; }
-    .read-jump small { display:block; color:var(--text-sub); font-size:13px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
-    .read-opts { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:12px 0; }
-    .read-opts button { min-width:44px; padding:0 11px; min-height:44px; }
-    .read-opts button[aria-pressed=true] { background:var(--primary-soft); color:var(--primary); }
-    .read-source { margin-top:16px; color:var(--text-sub); font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
+    .read-jump { width:100%; padding:14px 5px; border:0; border-bottom:1px solid var(--border-strong); min-height:48px; font-size:16px; line-height:1.55; text-align:left; background:none; color:var(--text); cursor:pointer; overflow-wrap:anywhere; }
+    .read-jump[aria-current="location"] { background:var(--primary-soft); border-radius:10px; padding-inline:10px; font-weight:700; }
+    .read-jump small { display:block; color:var(--text-sub); font-size:14px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+    .read-preview { background:var(--surface); padding:13px 15px; border:1px solid var(--border-strong); border-radius:14px; margin:4px 0 18px; }
+    .read-opts { display:grid; grid-template-columns:minmax(80px,1.25fr) repeat(3,minmax(0,1fr)); gap:6px; align-items:center; margin:12px 0; font-size:15px; }
+    .read-opts button { min-width:44px; padding:0 5px; min-height:44px; font-family:inherit; font-size:14px; white-space:nowrap; }
+    .read-opts button[aria-pressed=true] { background:var(--primary-soft); border-color:var(--primary); color:var(--text); }
+    .read-opts.fonts { grid-template-columns:minmax(80px,1.25fr) repeat(2,minmax(0,1.5fr)); }
+    .read-opts .num { text-align:center; }
+    .read-source { margin-top:16px; color:var(--text-sub); font-size:14px; line-height:1.7; overflow-wrap:anywhere; }
     .read-source summary { padding-block:12px; min-height:44px; cursor:pointer; color:var(--text); }
     .read-source a { display:inline-block; padding:10px 6px 10px 0; color:inherit; }
     #readMemo { width:100%; line-height:1.6; }
-    @media (max-height:460px) { .read-head,.read-foot { padding-block:0; } .read-stage { padding-block:7px; } .read-foot-mid small { display:none; } }
-    @media (max-width:355px) { .read-head { padding-inline:4px; gap:0; } .shelf-row { gap:9px; } .shelf-lead { gap:12px; } }
+    @media (max-height:460px) { .read-head,.read-foot { padding-block:0; } .read-stage { padding-block:7px; } .read-position { display:none; } #readerFlow h2 { margin-bottom:.6em; } }
+    @media (max-width:355px) { .read-controls { gap:0; } .read-foot .read-tool { padding-inline:4px; font-size:14px; } .shelf-row { gap:10px; } .shelf-lead { gap:12px; } .shelf-list { padding-inline:12px; } .shelf-row .shelf-jacket { width:43px; } }
   </style>
 </head>
 <body>
@@ -1380,22 +1391,24 @@
       const known = id => BOOKS.some(b => b.id === id);
       return isPlainObject(r) && isPlainObject(r.books) && (!r.last || known(r.last)) &&
         Number.isInteger(r.size) && r.size >= 15 && r.size <= 26 && typeof r.serif === 'boolean' &&
+        (r.leading===undefined || [1.6,1.8,2.05].includes(r.leading)) &&
+        (r.palette===undefined || ['auto','light','dark'].includes(r.palette)) &&
         Object.entries(r.books).every(([id,p]) => known(id) && pos(p) && typeof p.note === 'string' &&
           Number.isFinite(p.progress) && p.progress >= 0 && p.progress <= 100 && Array.isArray(p.marks) && p.marks.every(pos));
     }
     function renderReading() {
       const {last,books} = state.reading;
-      const lead = BOOKS.find(b=>b.id===last) || BOOKS[0], record = books[lead.id];
+      const lead = BOOKS.find(b=>b.id===last), record = books[last];
       const jacket = b => `<span aria-hidden="true" class="shelf-jacket" style="--paper:var(--${b.color}-soft);--ink:var(--${b.color})">${ic(b.art)}</span>`;
-      const started = Object.keys(books).length;
-      return `<section class="card shelf-lead rise">
+      return `<div class="shelf">
+      <div class="shelf-cap"><h2>철학 서재</h2><span class="shelf-count">총 ${BOOKS.length}권</span></div>
+      ${lead && record ? `<section class="card shelf-lead rise">
         ${jacket(lead)}
-        <div><span class="shelf-label">${record ? '최근 읽은 책 · '+record.progress+'%' : '오늘의 첫 책 · '+lead.author}</span>
-          <h2>${lead.title}</h2><p>${lead.question}</p>
-          ${record ? readTrack(record.progress) : ''}</div>
-        <button class="pill-btn primary" data-action="read-open" data-book="${lead.id}">${record?'이어서 읽기':'첫 장 읽기'} ${ic('arrowRight')}</button>
-      </section>
-      <div class="shelf-cap"><h3>철학 서재</h3><span class="shelf-count">${started?'읽기 시작한 책 '+started+' / ':''}${BOOKS.length}권</span></div>
+        <div><span class="shelf-label">최근 읽은 책 · ${record.progress}%</span>
+          <strong>${lead.title}</strong><span class="shelf-label">${lead.author}</span>
+          ${readTrack(record.progress)}</div>
+        <button class="pill-btn primary" data-action="read-open" data-book="${lead.id}">이어서 읽기 ${ic('arrowRight')}</button>
+      </section><div class="shelf-cap"><strong>전체 도서</strong></div>` : ''}
       <section class="card shelf-list rise">${BOOKS.map(b=>{
         const rec = books[b.id];
         return `<button class="shelf-row" data-action="read-open" data-book="${b.id}">
@@ -1403,7 +1416,7 @@
           <span class="shelf-label">${b.author} · ${b.topic}</span>
           ${rec ? readTrack(rec.progress) : ''}</span>
           ${rec ? `<span class="shelf-pos">${rec.progress}%</span>` : ''}${ic('chevRight')}</button>`;
-      }).join('')}</section>`;
+      }).join('')}</section></div>`;
     }
     function readTrack(value) {
       return `<span class="shelf-track" aria-hidden="true"><i style="width:${value}%"></i></span>`;
@@ -1444,7 +1457,7 @@
           bodyLogs: []
         },
         workout: { selectedDate: t, selectedPrExercise: '', customExercises: [], routines: [], logs: {} },
-        reading: { size:18, serif:false, last:"", books:{} },
+        reading: { size:19, serif:false, last:"", books:{} },
         review: { currentMonth: ym, notes: {} }
       };
     }
@@ -3444,7 +3457,7 @@
       reader = session;
       panel.hidden = false;
       panel.classList.remove('read-quiet');
-      const back = readTool('shelf','서재로 돌아가기',ic('chevLeft'));
+      const back = readTool('shelf','서재로 돌아가기',ic('chevLeft')+'서재');
       panel.innerHTML = `<header class="read-head">${back}<strong>${book.title}</strong></header>
         <div class="read-error" role="status">책을 펼치고 있어요…</div>`;
       panel.focus({preventScroll:true});
@@ -3469,17 +3482,22 @@
       session.starts = [0];
       for (const c of data.chapters) session.starts.push(session.starts.at(-1)+c.paragraphs.join('').length);
       panel.innerHTML = `<header class="read-head">${back}<strong>${book.title}</strong>
-        ${readTool('toc','목차와 책갈피',ic('toc'))}
-        ${readTool('settings','글자와 화면 설정','가<span class="hidden"> 설정</span>')}
-        ${readTool('note','생각 메모',ic('note'))}
         ${readTool('mark','책갈피 추가',ic('bookmark'))}</header>
         <div class="read-stage" data-action="read-tap" aria-label="왼쪽은 이전 쪽, 가운데는 메뉴, 오른쪽은 다음 쪽">
           <article id="readerFlow" aria-label="${book.title} 본문"></article>
         </div>
-        <footer class="read-foot">${readTool('prev','이전 쪽',ic('chevLeft'))}
-          <div class="read-foot-mid"><small id="readerChapter"></small>
-            ${readTrack(0)}<div class="num" role="status" id="readerPosition"></div></div>
-          ${readTool('next','다음 쪽',ic('chevRight'))}</footer>`;
+        <footer class="read-foot">
+          <div class="read-position num" role="status" id="readerPosition">
+            <span id="readerPage"></span>${readTrack(0)}<span id="readerProgress"></span>
+          </div>
+          <div class="read-controls">
+            ${readTool('prev','이전 쪽',ic('chevLeft'))}
+            ${readTool('toc','목차와 책갈피',ic('toc')+'목차')}
+            ${readTool('settings','글자와 화면 설정','글자')}
+            ${readTool('note','생각 메모',ic('note')+'메모')}
+            ${readTool('next','다음 쪽',ic('chevRight'))}
+          </div>
+        </footer>`;
       session.flow = document.getElementById('readerFlow');
       const stage = session.flow.parentElement;
       // 가벼운 터치는 click 하나로 처리한다. 스와이프 뒤에 따라오는 합성 클릭은 막는다.
@@ -3502,11 +3520,29 @@
       session.observer.observe(session.flow);
       document.fonts.ready.then(()=>{ if (reader===session) layoutPage(); });
     }
+    function readingParagraphs(text) {
+      // 쪽과 책갈피 기준이 어긋나지 않게 글자·공백을 유지하고 문장 경계에서만 나눈다.
+      if (text.length < 135 || text.includes('\n')) return [text];
+      const parts=[];
+      let start=0;
+      for (const stop of text.matchAll(/[.!?。？！]+[”’」』"')]*[ \t]+/gu)) {
+        const end=stop.index+stop[0].length;
+        if (end-start<58 || text.length-end<36) continue;
+        parts.push(text.slice(start,end));
+        start=end;
+      }
+      parts.push(text.slice(start));
+      return parts;
+    }
+    function readingHeading(title) {
+      const match=title.match(/^((?:제\d+권\s*·\s*)?제\d+\s*[장편])\s+(?:·\s*)?(.+)$/);
+      return match ? `<h2><span>${esc(match[1])}</span>${esc(match[2])}</h2>` : `<h2>${esc(title)}</h2>`;
+    }
     function showChapter(index,offset=0) {
       const r=reader, flow=r.flow;
       r.record.chapter=Math.min(r.data.chapters.length-1,Math.max(0,index));
       const c=r.data.chapters[r.record.chapter];
-      flow.innerHTML=`<h2>${esc(c.title)}</h2>` + c.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('');
+      flow.innerHTML=readingHeading(c.title)+c.paragraphs.flatMap(readingParagraphs).map(p=>`<p>${esc(p)}</p>`).join('');
       r.lines=[];
       r.length=0;
       for (const el of flow.querySelectorAll('p')) {
@@ -3524,6 +3560,8 @@
       const range=document.createRange(), i=offset-line.start;
       range.setStart(line.node,i);
       range.setEnd(line.node,i+1);
+      // 문단 끝에서 접힌 공백은 바로 앞 글자와 같은 쪽으로 계산한다.
+      if (i>0 && i+1===line.node.length && /\s/.test(line.node.data[i])) range.setStart(line.node,i-1);
       const rect=range.getBoundingClientRect();
       const x=rect.left-r.flow.getBoundingClientRect().left+r.flow.scrollLeft;
       return Math.max(0,Math.floor((x+1)/r.stride));
@@ -3545,6 +3583,8 @@
       const r=reader, f=r.flow;
       f.classList.toggle('serif',state.reading.serif);
       f.style.setProperty('--read-size',state.reading.size+'px');
+      f.style.setProperty('--read-leading',state.reading.leading || 1.8);
+      readPanel().dataset.theme=readingPalette();
       f.scrollLeft=0;
       r.stride=f.getBoundingClientRect().width+parseFloat(getComputedStyle(f).columnGap);
       r.pages=pageAt(r.length-1)+1;
@@ -3573,8 +3613,8 @@
       mark.title=r.markIndex>=0?'책갈피 해제':'책갈피 추가';
       mark.setAttribute('aria-label',mark.title);
       mark.innerHTML=ic('bookmark','',r.markIndex>=0);
-      document.getElementById('readerChapter').textContent=r.data.chapters[rec.chapter].title;
-      document.getElementById('readerPosition').textContent=`이 장 ${page+1} / ${r.pages}쪽 · 전체 ${rec.progress}%`;
+      document.getElementById('readerPage').textContent=`이 장 ${page+1} / ${r.pages}쪽`;
+      document.getElementById('readerProgress').textContent=`전체 ${rec.progress}%`;
       panel.querySelector('.shelf-track i').style.width=rec.progress+'%';
       if (save && !saveState()) showToast('독서 위치를 저장하지 못했어요');
     }
@@ -3604,17 +3644,26 @@
         <div class="shelf-cap"><strong>${reader.book.title}</strong><span class="shelf-count">목차 ${data.chapters.length}</span></div>
         ${data.chapters.map((c,i)=>`<button class="read-jump" data-action="read-jump" data-chapter="${i}" ${i===record.chapter?'aria-current="location"':''}>${esc(c.title)}</button>`).join('')}`);
     }
+    function readingPalette() {
+      const palette=state.reading.palette;
+      return palette && palette!=='auto' ? palette : state.theme;
+    }
     function readSettings() {
       const {data}=reader, r=state.reading;
       const url='https://ko.wikisource.org/wiki/';
       const sizeButton=(delta,label)=>`<button class="pill-btn" data-action="read-size" data-delta="${delta}" aria-label="${label}" ${r.size+delta<15||r.size+delta>26?'disabled':''}>${delta<0?'−':'+'}</button>`;
-      readerModal('읽기 설정',`<div class="read-opts">글자 크기
-        ${sizeButton(-1,'글자 줄이기')}<span class="num">${r.size}</span>${sizeButton(1,'글자 키우기')}</div>
-        <div class="read-opts">글꼴
-          <button class="pill-btn" aria-pressed="${!r.serif}" data-action="read-font" data-serif="no">고딕</button>
-          <button class="pill-btn" aria-pressed="${r.serif}" data-action="read-font" data-serif="yes">명조</button></div>
-        <div class="read-opts">화면
-          <button class="pill-btn" data-action="read-theme">${state.theme==='light'?'어둡게':'밝게'}</button></div>
+      const choices=(action,selected,items)=>items.map(([val,label])=>
+        `<button class="pill-btn" data-action="read-${action}" data-value="${val}" aria-pressed="${selected===val}">${label}</button>`).join('');
+      readerModal('읽기 설정',`
+        <div class="read-preview ${r.serif?'serif':''}" data-theme="${readingPalette()}" style="--read-size:${r.size}px;--read-leading:${r.leading||1.8}">${reader.book.question}</div>
+        <div class="read-opts">글자 크기
+          ${sizeButton(-1,'글자 줄이기')}<span class="num">${r.size}</span>${sizeButton(1,'글자 키우기')}</div>
+        <div class="read-opts fonts">글꼴
+          ${choices('font',r.serif,[[false,'고딕'],[true,'명조']])}</div>
+        <div class="read-opts">줄 간격
+          ${choices('leading',r.leading||1.8,[[1.6,'좁게'],[1.8,'기본'],[2.05,'넓게']])}</div>
+        <div class="read-opts">책 배경
+          ${choices('theme',r.palette||'auto',[['auto','앱 설정'],['light','밝게'],['dark','어둡게']])}</div>
         <p class="shelf-label">본문의 오른쪽을 누르면 다음 쪽, 왼쪽을 누르면 이전 쪽으로 넘어가요. 가운데를 누르면 메뉴가 숨거나 다시 나타나요.</p>
         <details class="read-source"><summary>번역과 출처 · ${reader.book.title}</summary>
           <p>${esc(reader.book.author)} · ${esc(data.credit)}</p>
@@ -3665,8 +3714,9 @@
         return;
       }
       if (action==='read-size') state.reading.size=Math.max(15,Math.min(26,state.reading.size+Number(data.delta)));
-      if (action==='read-font') state.reading.serif=data.serif==='yes';
-      if (action==='read-theme') { state.theme=state.theme==='light'?'dark':'light'; applyTheme(); }
+      if (action==='read-font') state.reading.serif=data.value==='true';
+      if (action==='read-leading') state.reading.leading=Number(data.value);
+      if (action==='read-theme') state.reading.palette=data.value;
       layoutPage(true);
       readSettings();
     }
