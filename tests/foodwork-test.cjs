@@ -18,22 +18,22 @@ module.exports = async function foodworkTest(page, assert) {
 
   await nav('diet');
   await act('focus-meal-search','[data-meal="아침"]');
-  await page.fill('#foodSearchBox', '바나나 1개 (120g)');
+  await page.fill('#foodSearchBox', '바나나 · 생것');
   await click('#foodDbList .feed-row[data-action="pick-db-food"]');
   await act('set-pick-qty', '[data-qty="0.5"]');
   await act('set-pick-mode', '[data-mode="gram"]');
-  assert.equal(await page.inputValue('#pickGramInput'), '60');
-  assert.match(await page.textContent('#pickTitlePreview'), /바나나 0\.5개 \(60g\)/);
-  assert.match(await page.textContent('#pickMacroPreview'), /53\s*kcal/);
+  assert.equal(await page.inputValue('#pickGramInput'), '50');
+  assert.match(await page.textContent('#pickTitlePreview'), /바나나 · 생것 \(50g\)/);
+  assert.match(await page.textContent('#pickMacroPreview'), /39\s*kcal/);
   await act('set-pick-mode', '[data-mode="count"]');
   assert.equal(await page.inputValue('#pickQtyInput'), '0.5');
   await act('confirm-pick-food');
   const breakfast = (await saved()).diet.logs[today][0];
   assert.equal(breakfast.mealType, '아침');
-  assert.equal(breakfast.cal, 53);
-  assert.match(breakfast.name, /0\.5개 \(60g\)/);
+  assert.equal(breakfast.cal, 39);
+  assert.match(breakfast.name, /생것 \(50g\)/);
   await nav('overview');
-  assert.match(await page.innerText('#appMain'), /53\s*kcal/);
+  assert.match(await page.innerText('#appMain'), /39\s*kcal/);
 
   await nav('diet');
   await act('focus-meal-search','[data-meal="간식"]');
@@ -43,12 +43,12 @@ module.exports = async function foodworkTest(page, assert) {
   assert.equal(meals.length, 2);
   assert.equal(meals[1].mealType, '간식');
   assert.equal(meals[1].name, breakfast.name);
-  assert.equal(meals[1].cal, 53);
+  assert.equal(meals[1].cal, 39);
   await selectDate('diet', tomorrow);
   await act('copy-last-meals');
   await act('dialog-ok');
   const copy = (await saved()).diet.logs[tomorrow];
-  assert.deepEqual(copy.map(m => [m.mealType,m.cal]), [['아침',53],['간식',53]]);
+  assert.deepEqual(copy.map(m => [m.mealType,m.cal]), [['아침',39],['간식',39]]);
   assert.equal(new Set([...meals,...copy].map(m=>m.id)).size,4);
   assert.equal(await page.locator('[data-action="copy-last-meals"]').count(),0);
 
